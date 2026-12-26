@@ -28,12 +28,19 @@ const journal = 'https://doi.org/10.25073/2588-1086/vnucsce.7020';
 
     <section id="research">
       <h2>Selected Publications</h2>
-      <article id="beyond-frames"><div class="eyebrow">SOICT 2026 · First author · Oral presentation</div>
+      <article class="illustrated" id="beyond-frames">
+        <PaperFigure src="/figures/beyond-frames.png" width={1396} height={1024}
+          caption="Fig. 1 · Video retrieval pipeline"
+          alt="Offline indexing combines keyframe features and object tracking. Online retrieval uses text or image queries to rank video matches." />
+        <div>
+        <div class="eyebrow">SOICT 2026 · Co-first author · Oral presentation</div>
         <h3><a href={program}>Beyond Frames: A Unified System for Multimodal Video and CCTV Event Retrieval</a></h3>
-        <p><strong>Hoang Nguyen</strong>, Huy Le, Hoang Vu, Huy Duong, Vy Ho</p>
+        <p><strong>Minh-Hoang Nguyen</strong><sup>⋆</sup>, Bao-Huy Le<sup>⋆</sup>, Huy-Hoang Vu, Quoc-Huy Duong, Khanh-Vy Ho-Lam</p>
 
+        <p class="muted">⋆ Equal contribution</p>
         <p>Our system lets users search edited video and traffic footage with text or images, then inspect the sequence of events in the original clips.</p>
         <div class="links"><a href={program}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3z M7 3v4m10-4v4M3 10h18M7 14h2m4 0h3M7 17h2" /></svg>Conference program</a></div>
+        </div>
       </article>
       <article class="illustrated">
         <PaperFigure src="/figures/vnu-spelling.png" width={1576} height={1024}
