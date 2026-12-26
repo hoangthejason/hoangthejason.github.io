@@ -1,5 +1,14 @@
 const phase2 = {
 2: {
+pages:['32–35','35–37','37–41','41–45','46–48','48–54'],
+checks:[
+['Đặc điểm nổi bật của GCCN là gì?', 'Phương thức lao động công nghiệp. Tính tổ chức và kỷ luật là phẩm chất được rèn luyện từ phương thức ấy.'],
+['Một nhà máy vừa tăng năng suất vừa giáo dục lối sống mới. Có mấy nội dung?', 'Hai. Năng suất thuộc kinh tế, lối sống thuộc văn hóa – tư tưởng.'],
+['Sách nêu mấy điều kiện chủ quan trước khi bàn riêng về liên minh?', 'Hai. Sự phát triển của GCCN và vai trò của Đảng. Liên minh là điều kiện quan trọng không thể thiếu, được nhắc thêm ở đầu trang PDF 41.'],
+['Có cổ phần thì đương nhiên quyết định được phân chia lợi nhuận?', 'Sai. Phải xét tỷ lệ sở hữu và quyền kiểm soát thực tế.'],
+['Hỏi khu vực kinh tế tiêu biểu, nòng cốt, chủ đạo ở Việt Nam thì chọn gì?', 'Đội ngũ công nhân trong khu vực kinh tế nhà nước. Nếu hỏi cơ cấu nghề nghiệp và kỹ năng, đọc lại đoạn về công nhân tri thức và công nhân trẻ.'],
+['Từ nào phân biệt vai trò của Đảng và Nhà nước với công đoàn trong xây dựng GCCN?', 'Đảng lãnh đạo, Nhà nước quản lý có vai trò quyết định. Công đoàn có vai trò quan trọng trực tiếp.']
+],
 title: "Sứ mệnh lịch sử của giai cấp công nhân",
 lessons: [
   [
@@ -8,7 +17,7 @@ lessons: [
     "Theo quan điểm Mác – Lênin, giai cấp công nhân (GCCN) hình thành và phát triển cùng nền công nghiệp hiện đại. Khi gặp một tình huống, hãy xét cả cách người đó lao động và vị trí của họ trong quan hệ sản xuất.",
     "① Kinh tế – xã hội · Họ trực tiếp hoặc gián tiếp vận hành công cụ sản xuất có tính công nghiệp, ngày càng hiện đại và xã hội hóa. Ví dụ, người vận hành dây chuyền và người giám sát dây chuyền từ phòng điều khiển đều có thể tham gia cùng quá trình sản xuất.",
     "② Chính trị – xã hội · Trong quan hệ sản xuất tư bản chủ nghĩa, công nhân về cơ bản không nắm tư liệu sản xuất chủ yếu, phải bán sức lao động và bị chiếm đoạt giá trị thặng dư. Trong xã hội xã hội chủ nghĩa, công nhân cùng nhân dân lao động làm chủ những tư liệu sản xuất chủ yếu.",
-    "Lao động công nghiệp rèn tính tổ chức, kỷ luật và hợp tác. Giai cấp công nhân đại diện cho lực lượng sản xuất tiên tiến. Giáo trình còn nhấn mạnh tính cách mạng triệt để và tinh thần quốc tế.",
+    "Lao động công nghiệp rèn tính tổ chức, kỷ luật và hợp tác. Giai cấp công nhân đại diện cho lực lượng sản xuất tiên tiến. Trong mục đặc điểm, sách nhóm ba ý chính gồm phương thức lao động công nghiệp, đại diện lực lượng và phương thức sản xuất tiên tiến, phẩm chất do đại công nghiệp rèn luyện. Cụm “đặc điểm nổi bật” chỉ phương thức lao động công nghiệp.",
     "Phương thức lao động|Làm bằng cách nào? Trực tiếp hoặc gián tiếp, theo phương thức công nghiệp.|Địa vị trong chủ nghĩa tư bản|Nắm tư liệu sản xuất chủ yếu hay phải bán sức lao động?",
     "Có lương chưa đủ để kết luận. Cũng đừng loại người lao động trí óc chỉ vì họ không trực tiếp đứng máy."
   ],
@@ -26,10 +35,11 @@ lessons: [
     "Điều kiện và vai trò của Đảng",
     "Vì sao được quy định, nhờ đâu thực hiện?",
     "Khách quan · Địa vị kinh tế của công nhân gắn với đại công nghiệp và sản xuất xã hội hóa cao. Địa vị chính trị – xã hội khiến lợi ích cơ bản của họ đối lập với giai cấp tư sản và thống nhất với lợi ích cơ bản của đông đảo người lao động. Hai địa vị này giải thích cơ sở của sứ mệnh.",
-    "Chủ quan · Bản thân giai cấp phải phát triển cả số lượng và chất lượng, gồm tay nghề, giác ngộ và năng lực tổ chức. Cần có Đảng Cộng sản lãnh đạo và liên minh với nông dân cùng các tầng lớp lao động khác. Đảng là nhân tố chủ quan quan trọng nhất.",
-    "GCCN là cơ sở xã hội và nguồn bổ sung lực lượng cho Đảng. Đảng là đội tiên phong chính trị, bộ phận giác ngộ và có tổ chức, đại biểu cho lợi ích của giai cấp. Phân biệt toàn bộ giai cấp với bộ phận lãnh đạo.",
-    "Quy luật chung · Chủ nghĩa Mác – Lênin kết hợp với phong trào công nhân. Khi hỏi sự ra đời của Đảng Cộng sản Việt Nam theo Hồ Chí Minh, cần thêm phong trào yêu nước. Đảng ra đời năm 1930 đánh dấu bước trưởng thành về chính trị của GCCN Việt Nam.",
-    "Khách quan quy định|Địa vị kinh tế và địa vị chính trị – xã hội.|Chủ quan để thực hiện|Sự trưởng thành của công nhân, Đảng lãnh đạo và liên minh.",
+    "Bẫy nguyên nhân · Giáo trình gắn bản chất cách mạng với việc GCCN đại diện cho xu thế đi lên của lịch sử. Nghèo khổ có thể thúc đẩy đấu tranh nhưng không phải căn cứ quyết định bản chất cách mạng.",
+    "Hai điều kiện chủ quan · Thứ nhất, bản thân giai cấp phải phát triển cả số lượng và chất lượng, gồm tay nghề, giác ngộ và năng lực tổ chức. Thứ hai, Đảng Cộng sản lãnh đạo. Đây là nhân tố chủ quan quan trọng nhất. Sau hai điều kiện trên, sách nêu thêm liên minh với nông dân và các tầng lớp lao động khác dưới sự lãnh đạo của Đảng là điều kiện quan trọng không thể thiếu.",
+    "GCCN là cơ sở xã hội và nguồn bổ sung lực lượng quan trọng nhất cho Đảng. Đảng là đội tiên phong chính trị, bộ phận giác ngộ và có tổ chức, đại biểu cho lợi ích của giai cấp. Phân biệt toàn bộ giai cấp với bộ phận lãnh đạo.",
+    "Quy luật chung · Chủ nghĩa xã hội khoa học (ở đây được hiểu là chủ nghĩa Mác – Lênin) kết hợp với phong trào công nhân. Khi hỏi sự ra đời của Đảng Cộng sản Việt Nam theo Hồ Chí Minh, cần thêm phong trào yêu nước. Đảng ra đời năm 1930 đánh dấu bước trưởng thành về chính trị của GCCN Việt Nam.",
+    "Khách quan quy định|Địa vị kinh tế và địa vị chính trị – xã hội.|Chủ quan để thực hiện|Sự trưởng thành của GCCN và vai trò của Đảng. Đọc thêm điều kiện liên minh ngay sau hai ý này.",
     "“Quan trọng nhất” chỉ có nghĩa trong nhóm đang xét. Đảng là đáp án khi đề hỏi nhân tố chủ quan, còn địa vị kinh tế thuộc nhóm khách quan."
   ],
   [
@@ -46,9 +56,9 @@ lessons: [
     "Việt Nam · Khái niệm và đặc điểm",
     "Đọc đủ điều kiện trong Nghị quyết 20",
     "Hội nghị Trung ương 6 khóa X ban hành Nghị quyết 20-NQ/TW ngày 28/01/2008. Khi nhận diện GCCN Việt Nam, kiểm tra ba cụm cùng lúc. Lao động chân tay và trí óc. Làm công hưởng lương. Làm trong sản xuất, kinh doanh hoặc dịch vụ công nghiệp hay có tính chất công nghiệp.",
-    "Ở Việt Nam, GCCN hình thành trong quá trình khai thác thuộc địa của thực dân Pháp, ra đời trước giai cấp tư sản Việt Nam. Họ trực tiếp đối kháng với tư bản thực dân Pháp và tay sai, sớm gắn đấu tranh giai cấp với đấu tranh dân tộc.",
+    "Ở Việt Nam, GCCN ra đời đầu thế kỷ XX trong quá trình khai thác thuộc địa của thực dân Pháp, ra đời trước giai cấp tư sản Việt Nam. Họ trực tiếp đối kháng với tư bản thực dân Pháp và tay sai, sớm gắn đấu tranh giai cấp với đấu tranh dân tộc.",
     "Phần đông xuất thân từ nông dân, gắn bó mật thiết với các tầng lớp lao động. Truyền thống yêu nước và sự tiếp thu chủ nghĩa Mác – Lênin giúp giải thích vai trò chính trị của giai cấp dù lúc đầu còn ít về số lượng.",
-    "Hiện nay cơ cấu ngành nghề và thành phần kinh tế đa dạng. Phân biệt góc nhìn theo khu vực kinh tế với góc nhìn theo trình độ. Giáo trình nhấn mạnh vai trò nòng cốt của công nhân khu vực nhà nước và vai trò ngày càng lớn của công nhân tri thức, công nhân trẻ được đào tạo.",
+    "Hiện nay cơ cấu ngành nghề và thành phần kinh tế đa dạng. Phân biệt góc nhìn theo khu vực kinh tế với góc nhìn theo trình độ. Giáo trình nhấn mạnh vai trò nòng cốt của công nhân khu vực nhà nước và vai trò chủ đạo trong cơ cấu lao động và phong trào công đoàn của công nhân tri thức, công nhân trẻ được đào tạo theo chuẩn nghề nghiệp.",
     "Lý luận chung|Đại công nghiệp và địa vị trong quan hệ sản xuất.|Việt Nam năm 2008|Chân tay và trí óc, làm công hưởng lương, công việc có tính công nghiệp.",
     "“Ra đời trước” phải có vế so sánh là giai cấp tư sản Việt Nam. Không mở rộng thành trước mọi giai cấp tư sản trên thế giới."
   ],
@@ -59,6 +69,7 @@ lessons: [
     "Kinh tế · Nâng năng suất, làm chủ công nghệ, phát triển kinh tế thị trường định hướng xã hội chủ nghĩa, gắn công nghiệp hóa với kinh tế tri thức và phát triển bền vững. Liên minh còn thể hiện ở việc đưa công nghệ vào nông nghiệp, nông thôn.",
     "Chính trị – xã hội · Củng cố vai trò lãnh đạo của Đảng, giữ vững bản chất giai cấp công nhân của Đảng và tham gia xây dựng, chỉnh đốn Đảng. Văn hóa – tư tưởng · Xây dựng văn hóa tiên tiến, đậm đà bản sắc dân tộc, bảo vệ chủ nghĩa Mác – Lênin và tư tưởng Hồ Chí Minh, giáo dục lý tưởng độc lập dân tộc gắn với chủ nghĩa xã hội.",
     "Phương hướng là xây dựng đội ngũ hiện đại, lớn mạnh. Nhóm giải pháp gồm nâng nhận thức, củng cố liên minh và hợp tác quốc tế, gắn tăng trưởng với công bằng và hài hòa lợi ích, đào tạo và trí thức hóa công nhân, phát huy trách nhiệm cả hệ thống chính trị. Ví dụ cụ thể là nhà ở, phúc lợi, đào tạo lại và đổi mới hoạt động công đoàn.",
+    "Đọc theo từ khóa · Điểm then chốt để thực hiện sứ mệnh là xây dựng, chỉnh đốn Đảng. Một điều kiện tiên quyết để đổi mới và công nghiệp hóa thành công là sự lớn mạnh của GCCN. Khi trình bày giải pháp thứ hai, sách còn nêu doanh nhân bên cạnh công nhân, nông dân và trí thức. Nếu đề hỏi liên minh trong đoạn sứ mệnh, giữ bộ ba công nhân – nông dân – trí thức.",
     "Vai trò quyết định trong xây dựng GCCN Việt Nam|Sự lãnh đạo của Đảng và quản lý của Nhà nước.|Vai trò quan trọng, trực tiếp|Công đoàn đại diện, chăm lo và bảo vệ quyền lợi người lao động.",
     "Đề hỏi “đi đầu” tìm GCCN. Hỏi “đội tiên phong” tìm Đảng. Hỏi “đại diện trực tiếp bảo vệ quyền lợi ở nơi làm việc” tìm công đoàn."
   ]
@@ -118,7 +129,7 @@ Bán sức lao động|Địa vị của công nhân dưới chủ nghĩa tư b�
 Ba nội dung sứ mệnh|Kinh tế, chính trị – xã hội, văn hóa – tư tưởng
 Nhân tố chủ quan quan trọng nhất|Đảng Cộng sản
 Cơ sở xã hội của Đảng|Giai cấp công nhân
-Quy luật chung về sự ra đời của Đảng|Chủ nghĩa Mác – Lênin kết hợp với phong trào công nhân
+Quy luật chung về sự ra đời của Đảng|CNXH khoa học (chủ nghĩa Mác – Lênin) kết hợp với phong trào công nhân
 Yếu tố thêm ở Việt Nam|Phong trào yêu nước
 1930|Đảng Cộng sản Việt Nam ra đời
 28/01/2008|Nghị quyết 20, Trung ương 6 khóa X
@@ -127,13 +138,22 @@ Lực lượng nòng cốt trong liên minh|Giai cấp công nhân
 Chính trị ở nước tư bản|Trước mắt chống bất công và bất bình đẳng, lâu dài giành chính quyền`,
 scope: [9,23,24,25,26,33,36,39,41,44,46,48,49],
 comparison: `Câu hỏi|Lý luận chung|Việt Nam
-Đảng ra đời|Mác – Lênin + phong trào công nhân|Thêm phong trào yêu nước
+Đảng ra đời|CNXH khoa học (chủ nghĩa Mác – Lênin) + phong trào công nhân|Thêm phong trào yêu nước
 Nhận diện công nhân|Phương thức lao động và địa vị xã hội|Chân tay và trí óc, làm công hưởng lương, tính công nghiệp
 Kinh tế|Phát triển lực lượng sản xuất, xây dựng quan hệ sản xuất mới|Đi đầu công nghiệp hóa, hiện đại hóa
 Chính trị|Giành và sử dụng chính quyền tùy giai đoạn|Xây dựng, chỉnh đốn Đảng, củng cố vai trò lãnh đạo
 Văn hóa|Xây dựng hệ giá trị và ý thức mới|Văn hóa tiên tiến, đậm đà bản sắc dân tộc`
 },
 3: {
+pages:['55–57','57–66','66–69','69–70','70–72','72–80'],
+checks:[
+['Có mấy giai đoạn của hình thái cộng sản và mấy loại hình quá độ?', 'Đều là hai, nhưng cặp thứ nhất là thấp và cao. Cặp thứ hai là trực tiếp và gián tiếp.'],
+['Cùng có sáu đặc trưng, lý luận chung và Cương lĩnh 1991 khác nhau ngay ở mục đầu thế nào?', 'Lý luận chung mở đầu bằng giải phóng. Cương lĩnh 1991 mở đầu bằng nhân dân lao động làm chủ.'],
+['Thời kỳ quá độ chấm dứt ngay sau khi giành chính quyền?', 'Sai. Giành chính quyền là mốc mở đầu. Sách lấy mốc kết thúc là xây dựng thành công CNXH.'],
+['Có thể chọn 5 thành phần kinh tế cho mọi nước trong thời kỳ quá độ?', 'Không. Năm là con số Lênin dùng khi bàn về nước Nga. Lý luận chung chỉ nêu nền kinh tế nhiều thành phần.'],
+['Trong quá độ ở Việt Nam, phân phối theo lao động là duy nhất hay chủ đạo?', 'Chủ đạo. Vẫn còn phân phối theo đóng góp và qua quỹ phúc lợi xã hội.'],
+['Định hướng thứ 12 tại Đại hội XIII có phải là 12 mối quan hệ lớn?', 'Không. Có 12 định hướng, trong đó mục cuối nêu 10 mối quan hệ. Cương lĩnh 2011 nêu 8 mối quan hệ lớn.']
+],
 title: "Chủ nghĩa xã hội và thời kỳ quá độ lên chủ nghĩa xã hội",
 lessons: [
   [
@@ -149,6 +169,7 @@ lessons: [
     "Điều kiện ra đời và sáu đặc trưng",
     "Lý luận chung mô tả xã hội mới như thế nào?",
     "Kinh tế · Chủ nghĩa tư bản phát triển lực lượng sản xuất, nhưng tính xã hội hóa ngày càng cao mâu thuẫn với chiếm hữu tư nhân tư bản chủ nghĩa về tư liệu sản xuất. Chính trị – xã hội · Mâu thuẫn ấy biểu hiện trong quan hệ công nhân và tư sản. Sự trưởng thành của công nhân, sự ra đời của Đảng Cộng sản và cuộc cách mạng xã hội chủ nghĩa là những mắt xích chính trị quan trọng.",
+    "Đọc sát câu hỏi · Sự ra đời của Đảng đánh dấu bước trưởng thành về chính trị của công nhân. Theo sách, điều kiện kinh tế và chính trị tạo tiền đề, còn cách mạng vô sản do Đảng lãnh đạo là con đường hình thành xã hội mới. Phân biệt khả năng hòa bình về lý thuyết với con đường bạo lực cách mạng mà giáo trình mô tả trong thực tế lịch sử.",
     "Sáu đặc trưng theo lý luận chung, nhóm theo ba cặp để nhớ đúng thứ tự.",
     "① Giải phóng giai cấp, dân tộc, xã hội và con người, tạo điều kiện phát triển toàn diện. ② Kinh tế phát triển cao, lực lượng sản xuất hiện đại và công hữu về tư liệu sản xuất chủ yếu.",
     "③ Nhân dân lao động làm chủ. ④ Nhà nước kiểu mới mang bản chất giai cấp công nhân, đại biểu cho lợi ích, quyền lực và ý chí của nhân dân lao động.",
@@ -159,9 +180,10 @@ lessons: [
   [
     "Thời kỳ quá độ · Tính tất yếu",
     "Trực tiếp và gián tiếp khác ở điểm xuất phát",
-    "Giành chính quyền tạo điều kiện chính trị để bắt đầu cải biến sâu sắc xã hội cũ. Quá trình này kéo dài đến khi xây dựng được những cơ sở của CNXH. Tàn dư cũ và nhân tố mới cùng tồn tại, tác động và đấu tranh với nhau.",
+    "Giai cấp công nhân (GCCN) giành chính quyền tạo điều kiện chính trị để bắt đầu cải biến sâu sắc xã hội cũ. Mốc đầu là khi GCCN cùng nhân dân lao động giành chính quyền. Mốc cuối theo sách là khi xây dựng thành công CNXH. Tàn dư cũ và nhân tố mới cùng tồn tại, tác động và đấu tranh với nhau.",
     "Vì sao cần thời gian? Hai chế độ khác nhau về chất. Cơ sở vật chất dù đã phát triển vẫn phải được tổ chức lại, nơi còn lạc hậu phải tiến hành công nghiệp hóa. Các quan hệ xã hội mới cần được xây dựng có ý thức. Đây cũng là công việc mới và phức tạp, cần tích lũy kinh nghiệm.",
     "Quá độ trực tiếp được đặt ra với nước đã trải qua chủ nghĩa tư bản phát triển cao. Quá độ gián tiếp áp dụng với nước chưa trải qua chủ nghĩa tư bản phát triển. Theo cách trình bày trong tài liệu học, loại hình trực tiếp chưa diễn ra trong thực tế lịch sử được khảo sát.",
+    "Rút ngắn quá trình phát triển · Khi bàn về các nước lạc hậu, tài liệu nhấn mạnh điều kiện hỗ trợ từ giai cấp vô sản đã giành thắng lợi ở các nước tiên tiến. Vẫn phải trải qua những bước phát triển nhất định.",
     "Trực tiếp|Điểm xuất phát là chủ nghĩa tư bản phát triển cao.|Gián tiếp|Chưa trải qua chủ nghĩa tư bản phát triển. Việt Nam thuộc loại này.",
     "“Trực tiếp” vẫn có thời kỳ quá độ. Độ dài thời gian và tốc độ tăng trưởng không phải tiêu chí phân loại."
   ],
@@ -169,7 +191,8 @@ lessons: [
     "Bốn lĩnh vực trong thời kỳ quá độ",
     "Nhìn dấu hiệu để xác định lĩnh vực",
     "Kinh tế · Nhiều thành phần kinh tế cùng tồn tại, có cả những thành phần đối lập. Sản xuất và các hình thức phân phối đa dạng. Đây là đặc điểm của thời kỳ chuyển tiếp.",
-    "Chính trị · Theo lý luận Mác – Lênin, giai cấp công nhân nắm chính quyền, thực hiện chuyên chính vô sản, mở rộng dân chủ cho nhân dân lao động và tổ chức xây dựng xã hội mới. Đấu tranh giai cấp tiếp tục trong điều kiện và hình thức mới.",
+    "Ví dụ riêng của Lênin về nước Nga · Năm thành phần gồm kinh tế gia trưởng, hàng hóa nhỏ, tư bản, tư bản nhà nước và xã hội chủ nghĩa. Khi đề chuyển sang lý luận chung, chỉ kết luận có nhiều thành phần, kể cả thành phần đối lập. Không áp số 5 cho Việt Nam.",
+    "Chính trị · Theo lý luận Mác – Lênin, giai cấp công nhân nắm chính quyền, thực hiện chuyên chính vô sản, mở rộng dân chủ cho nhân dân lao động và tổ chức xây dựng xã hội mới. Đấu tranh giai cấp có điều kiện mới là GCCN đã cầm quyền, nội dung mới là xây dựng toàn diện xã hội mới, hình thức cơ bản là hòa bình tổ chức xây dựng.",
     "Tư tưởng – văn hóa · Nhiều hệ tư tưởng cùng tồn tại, có sự đấu tranh giữa tư tưởng cũ và mới. Xây dựng văn hóa mới đi cùng tiếp thu di sản văn hóa dân tộc và tinh hoa nhân loại.",
     "Xã hội · Còn nhiều giai cấp, tầng lớp với lợi ích vừa thống nhất vừa khác biệt. Chênh lệch giữa thành thị và nông thôn, lao động trí óc và chân tay cần được khắc phục dần.",
     "Đặc điểm thời kỳ quá độ|Nhiều thành phần kinh tế, nhiều giai cấp và nhiều hệ tư tưởng.|Đặc trưng của CNXH|Mô tả xã hội hướng tới, chẳng hạn nền sản xuất hiện đại.",
@@ -179,9 +202,9 @@ lessons: [
     "Việt Nam · Bỏ qua chế độ tư bản chủ nghĩa",
     "Bỏ qua điều gì và kế thừa điều gì?",
     "Việt Nam đi lên từ một xã hội thuộc địa, nửa phong kiến, lực lượng sản xuất thấp và chịu hậu quả chiến tranh. Bối cảnh cách mạng khoa học – công nghệ, toàn cầu hóa và hợp tác quốc tế vừa tạo cơ hội vừa đặt ra thách thức. Con đường này được lý giải từ điều kiện lịch sử, mục tiêu cách mạng và nguyện vọng của nhân dân.",
-    "Mốc phạm vi · Miền Bắc bước vào thời kỳ quá độ sau thắng lợi năm 1954. Cả nước cùng đi lên CNXH sau thắng lợi năm 1975. Năm 1976 gắn với hoàn thành thống nhất đất nước về mặt nhà nước. Năm 1986 mở đầu Đổi mới.",
-    "Đại hội IX (2001) làm rõ nội hàm “bỏ qua”. Từ khóa bắt buộc là vị trí thống trị, áp dụng cho cả quan hệ sản xuất và kiến trúc thượng tầng tư bản chủ nghĩa. Trong thời kỳ quá độ vẫn có nhiều hình thức sở hữu và thành phần kinh tế.",
-    "Vẫn tiếp thu thành tựu nhân loại đạt được dưới chủ nghĩa tư bản, đặc biệt khoa học và công nghệ, để phát triển lực lượng sản xuất, xây dựng nền kinh tế hiện đại. Đây là quá trình biến đổi toàn diện, lâu dài, nhiều bước đi và hình thức tổ chức trung gian.",
+    "Liên hệ lịch sử bổ trợ ngoài mục III · Miền Bắc bước vào thời kỳ quá độ sau thắng lợi năm 1954. Cả nước cùng đi lên CNXH sau thắng lợi năm 1975. Năm 1976 gắn với hoàn thành thống nhất đất nước về mặt nhà nước. Năm 1986 mở đầu Đổi mới.",
+    "Bốn ý ở mục III.1 · ① Tính tất yếu khách quan của con đường đã chọn. ② Đại hội IX (2001) làm rõ nội hàm “bỏ qua”. Từ khóa bắt buộc là vị trí thống trị, áp dụng cho cả quan hệ sản xuất và kiến trúc thượng tầng tư bản chủ nghĩa. Trong thời kỳ quá độ vẫn có nhiều hình thức sở hữu và thành phần kinh tế.",
+    "Phân phối theo lao động giữ vai trò chủ đạo, đồng thời còn phân phối theo đóng góp và qua quỹ phúc lợi xã hội. ③ Tiếp thu thành tựu nhân loại đạt được dưới chủ nghĩa tư bản, đặc biệt khoa học, công nghệ và quản lý phát triển xã hội. ④ Đây là quá trình biến đổi toàn diện, lâu dài, nhiều bước đi và hình thức tổ chức trung gian.",
     "Bỏ qua|Việc xác lập vị trí thống trị của quan hệ sản xuất và kiến trúc thượng tầng tư bản chủ nghĩa.|Kế thừa|Thành tựu của nhân loại, đặc biệt khoa học và công nghệ.",
     "“Bỏ qua chế độ” không đồng nghĩa bỏ qua thời kỳ quá độ, xóa ngay mọi kinh tế tư nhân hay bỏ qua công nghiệp hóa."
   ],
@@ -189,11 +212,14 @@ lessons: [
     "Việt Nam · Cương lĩnh và phương hướng",
     "Hai danh sách cùng có tám mục",
     "Cương lĩnh 1991 (Đại hội VII) nêu 6 đặc trưng và 7 phương hướng. Sáu đặc trưng xoay quanh nhân dân lao động làm chủ, kinh tế dựa trên lực lượng sản xuất hiện đại và công hữu về tư liệu sản xuất chủ yếu, văn hóa, con người, dân tộc và quan hệ quốc tế.",
+    "Bảy phương hướng 1991 theo thứ tự · Xây dựng nhà nước → phát triển lực lượng sản xuất và công nghiệp hóa → từng bước thiết lập quan hệ sản xuất mới → cách mạng tư tưởng, văn hóa → đại đoàn kết và đối ngoại → xây dựng CNXH gắn bảo vệ Tổ quốc → xây dựng Đảng. Mục thứ hai được xác định là nhiệm vụ trung tâm.",
     "Cương lĩnh bổ sung, phát triển năm 2011 (Đại hội XI) nêu 8 đặc trưng. ① Dân giàu, nước mạnh, dân chủ, công bằng, văn minh. ② Do nhân dân làm chủ. ③ Kinh tế phát triển cao, lực lượng sản xuất hiện đại và quan hệ sản xuất tiến bộ phù hợp. ④ Văn hóa tiên tiến, đậm đà bản sắc dân tộc.",
     "⑤ Con người ấm no, tự do, hạnh phúc, có điều kiện phát triển toàn diện. ⑥ Các dân tộc trong cộng đồng Việt Nam bình đẳng, đoàn kết, tôn trọng, giúp nhau phát triển. ⑦ Nhà nước pháp quyền XHCN của nhân dân, do nhân dân, vì nhân dân, do Đảng Cộng sản lãnh đạo. ⑧ Hữu nghị và hợp tác với các nước trên thế giới.",
     "Tám phương hướng năm 2011 trả lời “làm gì?”. ① Đẩy mạnh công nghiệp hóa, hiện đại hóa gắn kinh tế tri thức và bảo vệ môi trường. ② Phát triển kinh tế thị trường định hướng XHCN. ③ Xây dựng văn hóa, con người, nâng đời sống và thực hiện công bằng xã hội. ④ Bảo đảm quốc phòng, an ninh và trật tự an toàn xã hội.",
     "⑤ Đối ngoại độc lập, tự chủ, hòa bình, hữu nghị, hợp tác và hội nhập quốc tế. ⑥ Xây dựng dân chủ XHCN, thực hiện đại đoàn kết, củng cố và mở rộng mặt trận dân tộc thống nhất. ⑦ Xây dựng Nhà nước pháp quyền XHCN. ⑧ Xây dựng Đảng trong sạch, vững mạnh.",
+    "Ba danh sách đều có 8 mục năm 2011 · Đặc trưng mô tả đích đến, phương hướng nêu việc làm, còn các mối quan hệ lớn nêu những mặt phải xử lý cùng nhau. Ví dụ quan hệ giữa đổi mới, ổn định và phát triển. Đến Đại hội XIII, sách liệt kê 10 mối quan hệ trong định hướng thứ 12, gồm cả quan hệ giữa thực hành dân chủ với tăng cường pháp chế, bảo đảm kỷ cương xã hội.",
     "Đại hội XIII (2021) · Phân biệt 12 định hướng phát triển giai đoạn 2021–2030 với 8 phương hướng của Cương lĩnh 2011. Các mục tiêu đề ra khi đó gồm 2025 trở thành nước đang phát triển có công nghiệp theo hướng hiện đại, vượt mức thu nhập trung bình thấp. Năm 2030 là nước đang phát triển có công nghiệp hiện đại, thu nhập trung bình cao. Năm 2045 là nước phát triển, thu nhập cao. Đây là mục tiêu theo văn kiện, không phải báo cáo kết quả.",
+    "Mười hai định hướng 2021–2030, rút gọn theo thứ tự để tra cứu · ① Tư duy và thể chế phát triển. ② Kinh tế thị trường định hướng XHCN. ③ Giáo dục, khoa học và công nghệ. ④ Con người và văn hóa. ⑤ Quản lý phát triển xã hội. ⑥ Khí hậu, tài nguyên và môi trường. ⑦ Quốc phòng, an ninh. ⑧ Đối ngoại. ⑨ Dân chủ và đoàn kết. ⑩ Nhà nước pháp quyền. ⑪ Đảng và hệ thống chính trị. ⑫ Xử lý các mối quan hệ lớn.",
     "Đặc trưng 2011 · 8|Xã hội có những thuộc tính nào? Ví dụ có Nhà nước pháp quyền XHCN.|Phương hướng 2011 · 8|Phải làm gì? Ví dụ xây dựng Nhà nước pháp quyền XHCN.",
     "Cùng nói về nhà nước, “có” mô tả đặc trưng và “xây dựng” diễn đạt phương hướng. Đọc cả câu trước khi chọn."
   ]
@@ -266,6 +292,8 @@ comparison: `Tiêu chí|Lý luận chung|Việt Nam 1991|Việt Nam 2011
 Làm chủ|Nhân dân lao động|Nhân dân lao động|Nhân dân
 Kinh tế, sau cụm “lực lượng sản xuất hiện đại”|Công hữu về tư liệu sản xuất chủ yếu|Công hữu về tư liệu sản xuất chủ yếu|Quan hệ sản xuất tiến bộ phù hợp
 Mục đầu|Giải phóng|Làm chủ|Dân giàu, nước mạnh, dân chủ, công bằng, văn minh
-Phương hướng của Cương lĩnh|Không áp dụng|7|8`
+Phương hướng của Cương lĩnh|Không áp dụng|7|8
+Nhà nước kiểu mới hoặc pháp quyền|Mục 4|Không tách thành đặc trưng riêng|Mục 7
+Dân tộc và đối ngoại|Gộp ở mục 6|Mục 5 và 6|Mục 6 và 8`
 },
 };
