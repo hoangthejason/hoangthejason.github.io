@@ -1,76 +1,96 @@
 ---
 import BaseLayout from '../components/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
-import { getEntry, render } from 'astro:content';
-import { getLatestBlogPosts, getFeaturedNotes, getCollectionLabel } from '../lib/content';
-
-const home = await getEntry('pages', 'home');
-const { Content: HomeContent } = home ? await render(home) : { Content: null };
-const latestPosts = await getLatestBlogPosts(3);
-const featuredNotes = await getFeaturedNotes(4);
+const program = 'https://easychair.org/smart-program/SOICT2026/index.html';
+const journal = 'https://doi.org/10.25073/2588-1086/vnucsce.7020';
 ---
-
-<BaseLayout title={home?.data.title || 'Home'} description={home?.data.description}>
-  <section class="max-w-4xl">
-    <p class="text-sm uppercase tracking-[0.18em] text-[var(--color-muted)]">Academic notebook</p>
-    <h1 class="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
-      {home?.data.intro || 'A minimalist, text-first space for technical writing and research notes.'}
-    </h1>
-    {HomeContent && (
-      <div class="prose prose-neutral mt-6 max-w-none">
-        <HomeContent />
+<BaseLayout title="Minh-Hoang Nguyen" description="Computer Science undergraduate at HCMUT working on Vietnamese NLP, multimodal video retrieval and independent research in mechanistic interpretability.">
+  <div class="profile">
+    <div class="intro">
+      <div>
+        <h1>Minh-Hoang Nguyen</h1>
+        <p class="role">Computer Science · HCMUT, VNU-HCM</p>
+        <p class="muted">Ho Chi Minh City, Vietnam</p>
+        <div class="links">
+          <a href="mailto:hoang.nguyen2701@hcmut.edu.vn">Email</a>
+          <a href="https://github.com/hoangthejason">GitHub</a>
+        </div>
       </div>
-    )}
-  </section>
-
-  <section class="mt-14 grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-    <div>
-      <div class="flex items-center justify-between gap-4">
-        <h2 class="text-3xl font-semibold">Latest blog posts</h2>
-        <a href="/blog" class="text-sm font-medium text-[var(--color-brand)]">View all</a>
-      </div>
-      <div class="mt-6 space-y-4">
-        {latestPosts.map((post) => (
-          <PostCard
-            href={`/blog/${post.slug}`}
-            title={post.data.title}
-            description={post.data.description}
-            date={post.data.date}
-            tags={post.data.tags}
-            meta={post.data.category}
-          />
-        ))}
+      <div>
+        <p>I'm a third-year Computer Science student at Ho Chi Minh City University of Technology (HCMUT), specializing in Artificial Intelligence. I expect to complete my Bachelor of Engineering in 2028.</p>
+        <p>Since July 2025, I've been a member of the <a href="https://ura.hcmut.edu.vn/">URA Research Group</a>, where I work under the supervision of <a href="https://cse.hcmut.edu.vn/qttho/doku.php?id=research">Quan Thanh Tho</a>.</p>
+        <p>My work spans Vietnamese spelling correction and multimodal video retrieval. I also study mechanistic interpretability independently.</p>
       </div>
     </div>
 
-    <div>
-      <h2 class="text-3xl font-semibold">Research interests</h2>
-      <ul class="mt-6 space-y-3">
-        {(home?.data.researchInterests || []).map((item) => (
-          <li class="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3 text-sm leading-7 text-[var(--color-text)]">
-            {item}
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+    <section>
+      <h2>News</h2>
+      <p class="row"><time datetime="2026-12-15">Dec 15, 2026</time><span>Our team earned a Top 30 spot in the MoMo Tech Contest with <a href="#gop">góp.</a></span></p>
+      <p class="row"><time datetime="2026-12-04">Dec 4, 2026</time><span>I gave an oral presentation of <a href="#beyond-frames">Beyond Frames</a> at SOICT 2026.</span></p>
+      <p class="row"><time datetime="2026-10">Oct 2026</time><span>Our team won a Consolation Prize at the Ho Chi Minh City AI Challenge.</span></p>
+    </section>
 
-  <section class="mt-14">
-    <div class="flex items-center justify-between gap-4">
-      <h2 class="text-3xl font-semibold">Featured notes</h2>
-      <a href="/research" class="text-sm font-medium text-[var(--color-brand)]">Explore research</a>
-    </div>
-    <div class="mt-6 grid gap-4 md:grid-cols-2">
-      {featuredNotes.map(({ collection, entry }) => (
-        <PostCard
-          href={`/${collection}/${entry.slug}`}
-          title={entry.data.title}
-          description={entry.data.description}
-          date={entry.data.date}
-          tags={entry.data.tags}
-          meta={getCollectionLabel(collection)}
-        />
-      ))}
-    </div>
-  </section>
+    <section>
+      <h2>Selected Publications</h2>
+      <article id="beyond-frames">
+        <h3><a href={program}>Beyond Frames: A Unified System for Multimodal Video and CCTV Event Retrieval</a></h3>
+        <p><strong>Hoang Nguyen</strong>, Huy Le, Hoang Vu, Huy Duong, Vy Ho</p>
+        <p class="muted">SOICT 2026 · First author · Oral presentation</p>
+        <p>Our system lets users search edited video and traffic footage with text or images, then inspect the sequence of events in the original clips.</p>
+        <div class="links"><a href={program}>Conference program</a></div>
+      </article>
+      <article>
+        <h3><a href={journal}>A Two-Stage Vietnamese Spelling Correction Pipeline Combining Underthesea and BARTpho</a></h3>
+        <p>Hao T. N. Huynh, Long S. T. Nguyen, Nam H. Nguyen, <strong>Hoang M. Nguyen</strong>, Tho T. Quan</p>
+        <p class="muted">VNU Journal of Science: Computer Science and Communication Engineering · 2026</p>
+        <p>We use Underthesea to identify potential spelling errors in Vietnamese text before BARTpho corrects them in context.</p>
+        <div class="links"><a href="https://jcsce.vnu.edu.vn/index.php/jcsce/article/download/7020/222">PDF</a><a href={journal}>DOI</a></div>
+      </article>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+      <article id="gop">
+        <h3>góp. — Quỹ Nhóm Assistant</h3>
+        <p>Our team built a Vietnamese-language assistant for people managing shared funds. It calculates how much remains after commitments, drafts ledger entries from messages and flags suspicious deposit requests. The treasurer reviews each entry before it is recorded. The prototype uses simulated funds.</p>
+      </article>
+      <article>
+        <h3>Smart Parking System</h3>
+        <p>I built FastAPI modules for real-time parking availability, reservations and vehicle check-ins and check-outs, along with role-based access controls for administrators.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Honors &amp; Awards</h2>
+      <p class="row"><time datetime="2026-12">Dec 2026</time><span><strong>Top 30</strong> · MoMo Tech Contest, Student Track. Over 500 teams registered for the contest.</span></p>
+      <p class="row"><time datetime="2026-10">Oct 2026</time><span><strong>Consolation Prize</strong> · Ho Chi Minh City AI Challenge, Track A (Students and Youth)</span></p>
+    </section>
+    <section>
+      <h2>Leadership</h2>
+      <p><strong>RoadToAI Study Group</strong> · Co-founder &amp; Technical Lead · Oct 2025 – Mar 2026</p>
+      <p>I organized study sessions on machine learning, deep learning and NLP, and maintained our shared wiki on AWS.</p>
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .profile {max-width: 56rem; margin: auto; line-height: 1.7;}
+  .intro {display:grid; gap:1.5rem;}
+  h1 {font-size:2.3rem; letter-spacing:-.035em; line-height:1.14;}
+  h2 {font-size:1.8rem; margin-bottom:1rem;}
+  h3 {font-size:1.26rem; line-height:1.35;}
+  h1,h2,h3 {font-weight:600;}
+  section {margin-top:2.2rem; border-top:1px solid var(--color-border); padding-top:1.3rem;}
+  article {scroll-margin-top:2rem;}
+  article + article {margin-top:1.6rem;}
+  p + p, h3 + p, .links, .role {margin-top:.55rem;}
+  .muted,time {color:var(--color-muted); font-size:.92rem;}
+  .role + p {margin-top:0;}
+  .links {display:flex; gap:1rem; font-size:.93rem; font-weight:500;}
+  a {color:var(--color-accent); text-decoration:underline; text-underline-offset:.2em;}
+  :global(.dark) a {color:#93c5fd;}
+  h3 a {text-decoration:none;}
+  a:hover {text-decoration:underline; text-decoration-thickness:2px;}
+  .row {display:grid;}
+  @media(min-width:40rem) {.row {grid-template-columns:8rem 1fr;}}
+  @media(min-width:54rem) {.intro {grid-template-columns: 20rem 1fr; gap:2rem;}}
+</style>
