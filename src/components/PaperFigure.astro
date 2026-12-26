@@ -1,0 +1,49 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+const { src, alt, caption, width, height } = Astro.props;
+---
+<figure>
+  <a href={src} aria-label={'Enlarge ' + caption}>
+    <img {src} {alt} {width} {height} loading="lazy" />
+    <span>{caption}
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7" /><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>
+    </span>
+  </a>
+  <dialog aria-label={caption}>
+    <div><strong>{caption}</strong><form method="dialog"><button autofocus aria-label="Close figure">×</button></form></div>
+    <a href={src} target="_blank" rel="noopener" aria-label="Open full resolution image in a new tab"><img {src} {alt} {width} {height} loading="lazy" /></a>
+  </dialog>
+</figure>
+<script>
+  document.querySelectorAll('figure > dialog').forEach(dialog => {
+    if (!(dialog instanceof HTMLDialogElement) || !dialog.showModal) return;
+    dialog.previousElementSibling?.addEventListener('click', event => {
+      if (event instanceof MouseEvent && (event.ctrlKey || event.metaKey || event.shiftKey)) return;
+      event.preventDefault();
+      dialog.showModal();
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  });
+</script>
+<style>
+  figure {margin:0;align-self:center;width:100%;max-width:26rem;justify-self:center;}
+  a {display:block;cursor:zoom-in;}
+  img {width:100%;height:auto;background:white;}
+  figure > a img {border:1px solid var(--color-border);border-radius:.45rem;}
+  figure > a:hover img {border-color:var(--green);}
+  span,dialog div {display:flex;align-items:center;justify-content:space-between;gap:.6rem;}
+  span {color:var(--green);font-size:.83rem;font-weight:600;padding:.45rem .15rem 0;}
+  dialog {margin:auto;width: min(95vw,70rem);max-height:94dvh;border-radius:.6rem;background:white;color:#143251;}
+  dialog div {padding:.35rem 1rem;}
+  dialog img {max-height:80dvh;object-fit:contain;}
+  button {font-size:1.6rem;cursor:pointer;width:2.6rem;}
+  dialog::backdrop {background:rgba(4,15,29,.8);}
+</style>
