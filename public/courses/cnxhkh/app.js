@@ -1,5 +1,5 @@
 const selected=Number(new URLSearchParams(location.search).get('chuong'));
-const chapter=[2,3,4,5].includes(selected)?selected:1;
+const chapter=[2,3,4,5,6,7].includes(selected)?selected:1;
 const content=updatedChapters[chapter] || phase2[chapter];
 const topics=content.lessons || lessons;
 const questions=content.questions?content.questions.split('\n').map((row,id)=>{
