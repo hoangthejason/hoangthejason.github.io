@@ -27,6 +27,14 @@ const courses = Object.entries(groups).sort(([left], [right]) =>
     </p>
 
     <div class="mt-10 space-y-10">
+      <section>
+        <h2 class="text-2xl font-semibold">CNXHKH</h2>
+        <div class="mt-4" lang="vi">
+          <PostCard href="/courses/cnxhkh/" title="Chủ nghĩa xã hội khoa học"
+            description="Lộ trình 7 chương · Chương 1 — Nhập môn. Ôn lý thuyết, lật thẻ từ khóa và luyện 50 câu trắc nghiệm có giải thích."
+            meta="Ôn thi · Giáo trình 2021" />
+        </div>
+      </section>
       {courses.map(([course, entries]) => (
         <section>
           <h2 class="text-2xl font-semibold">{course}</h2>
