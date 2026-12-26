@@ -1,13 +1,13 @@
 export const SITE = {
-  title: 'Hoang The Jason',
+  title: 'Minh-Hoang Nguyen',
   description: 'Personal academic blog and knowledge hub for research notes, papers, datasets, and technical writing.',
   url: 'https://hoangthejason.github.io',
-  author: 'Hoang The Jason',
+  author: 'Minh-Hoang Nguyen',
   locale: 'en-US',
   ogImage: '/social-card.png'
 } as const;
 
-export const NAV_ITEMS = [
+export const ARCHIVE_NAV_ITEMS = [
   { href: '/', label: 'Home' },
   { href: '/blog', label: 'Blog' },
   { href: '/courses', label: 'Courses' },
@@ -25,3 +25,12 @@ export const COLLECTION_LABELS = {
   papers: 'Paper Note',
   datasets: 'Dataset Note'
 } as const;
+
+export const NAV_ITEMS = [
+  { href: '/', label: 'Home' },
+  { href: '/#research', label: 'Research' },
+  { href: '/#projects', label: 'Projects' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/courses', label: 'Courses' },
+  { href: '/cv.pdf', label: 'CV' }
+] as const;
