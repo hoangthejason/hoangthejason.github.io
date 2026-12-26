@@ -6,7 +6,7 @@ const journal = 'https://doi.org/10.25073/2588-1086/vnucsce.7020';
 <BaseLayout title="Minh-Hoang Nguyen" description="Computer Science undergraduate at HCMUT working on Vietnamese NLP, multimodal video retrieval and independent research in mechanistic interpretability.">
   <div class="profile">
     <div class="intro">
-      <div>
+      <div class="identity">
         <div class="eyebrow">Undergraduate student</div><h1>Minh-Hoang Nguyen</h1>
         <p class="role">Computer Science · HCMUT, VNU-HCM</p>
         <p class="muted">Ho Chi Minh City, Vietnam</p>
@@ -15,11 +15,12 @@ const journal = 'https://doi.org/10.25073/2588-1086/vnucsce.7020';
           <a href="https://github.com/hoangthejason">GitHub</a><a href="/cv.pdf">CV (PDF)</a>
         </div>
       </div>
-      <div>
+      <div class="bio">
         <p>I'm a third-year Computer Science student at Ho Chi Minh City University of Technology (HCMUT), specializing in Artificial Intelligence. I expect to complete my Bachelor of Engineering in 2028.</p>
         <p>Since July 2025, I've been a member of the <a href="https://ura.hcmut.edu.vn/">URA Research Group</a>, where I work under the supervision of <a href="https://cse.hcmut.edu.vn/qttho/doku.php?id=research">Quan Thanh Tho</a>.</p>
         <p>My work spans Vietnamese spelling correction and multimodal video retrieval. I also study <strong>mechanistic interpretability</strong> independently.</p>
       </div>
+      <img class="portrait" src="/images/minh-hoang-portrait.webp" alt="Illustrated portrait of Minh-Hoang Nguyen" width="640" height="640" loading="eager" decoding="async" fetchpriority="high" />
     </div>
 
     <section>
@@ -86,7 +87,14 @@ const journal = 'https://doi.org/10.25073/2588-1086/vnucsce.7020';
 
 <style>
   .profile {max-width: 60rem; margin: auto; line-height: 1.7;}
-  .intro {display:grid; gap:1.5rem;}
+  .intro {display:grid; grid-template-areas:"portrait" "identity" "bio"; gap:1.35rem;}
+  .identity {grid-area:identity; min-width:0;}
+  .bio {grid-area:bio; min-width:0;}
+  .portrait {grid-area:portrait; display:block; width:clamp(9rem,35vw,12rem); height:auto; aspect-ratio:1; object-fit:cover; border-radius:50%; justify-self:center; border:1px solid var(--color-border); box-shadow:var(--shadow-soft);}
+  @media(min-width:40rem) {
+    .intro {grid-template-columns:minmax(0,1fr) clamp(11rem,24vw,15rem); grid-template-areas:"identity portrait" "bio portrait"; column-gap:clamp(1.5rem,4vw,3rem); row-gap:1rem;}
+    .portrait {width:100%; align-self:center;}
+  }
   h1 {font-size:2.06rem; letter-spacing:-.035em; line-height:1.14;}
   h2 {font-size:1.8rem; margin-bottom:1rem;}
   h3 {font-size:1.26rem; line-height:1.35;}
@@ -104,7 +112,6 @@ const journal = 'https://doi.org/10.25073/2588-1086/vnucsce.7020';
   a:hover {text-decoration:underline; text-decoration-thickness:2px;}
   .row {display:grid;}
   @media(min-width:40rem) {.row {grid-template-columns:8rem 1fr;}}
-  @media(min-width:54rem) {.intro {grid-template-columns: 22rem 1fr; gap:2rem;}}
   .profile {--green:#126354;--ink:#143251;--wash:#f1f6f6;color:#27394a;}
   :global(.dark) .profile {--green:#7ddbc7;--ink:#edf4ff;--wash:#162739;color:#d8e3ef;}
   h1,h2,h3 {color:var(--ink);}
@@ -112,7 +119,7 @@ const journal = 'https://doi.org/10.25073/2588-1086/vnucsce.7020';
   h2::after {content:"";flex:1;height:1px;background:var(--color-border);}
   section {border:0;padding:0;margin-top:2.8rem;scroll-margin-top:1.6rem;}
   .intro {align-items:center;}
-  .intro>div:first-child {padding:1.3rem 0 1.3rem 1.3rem;border-left:4px solid var(--green);}
+  .identity {padding:.6rem 0 .6rem 1.1rem;border-left:4px solid var(--green);}
   .eyebrow,time {color:var(--green);font-weight:600;}
   .eyebrow {font-size:.77rem;text-transform:uppercase;letter-spacing:.095em;margin-bottom:.45rem;}
   .role {font-weight:600;}
