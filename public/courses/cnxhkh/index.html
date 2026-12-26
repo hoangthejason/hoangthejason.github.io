@@ -32,6 +32,11 @@ footer{margin-top:26px}dialog{width:min(94%,600px);color:inherit}dialog::backdro
 .card{display:block;width:100%;min-height:205px;margin:20px 0;background:#eef6f1;color:#164c3d;font-size:23px;padding:22px}.card small{display:block;margin-top:20px;font-weight:450}
 .option{padding:14px;font-weight:500}.option b{min-width:22px}#view>article{max-width:815px;margin:auto}
 @media(max-width:800px){.grid{grid-template-columns:1fr}aside{padding:12px}aside button{margin:0;padding:8px}.hero svg{opacity:.16;width:65%}h1{max-width:100%}.hero{padding:22px}main{padding:0 13px 36px}nav button{padding:9px}nav{margin:14px 0}header{font-size:14px}.pair{grid-template-columns:1fr}header button{padding:8px}aside details{margin:0}}
+.chapters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.chapters a{padding:6px 12px;font-size:14px;font-weight:650;text-decoration:none;border:1px solid var(--line);border-radius:9px;background:white}
+.chapters a[aria-current],.chapters a:hover{background:#d6ebe0;border-color:#82ae9c}
+.scope{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:10px;text-align:left;border:1px solid var(--line);vertical-align:top}th{background:#edf6f0}
+@media(max-width:600px){.chapters a{font-size:13px;padding:7px}.chapters{gap:5px}th,td{font-size:13px;padding:6px}nav{gap:1px}}
 </style>
 <main>
 <header><a href="/courses/">← Courses</a><strong>CNXHKH</strong><button onclick="document.querySelector('dialog').showModal()">7 chương ☰</button></header>
@@ -49,20 +54,27 @@ footer{margin-top:26px}dialog{width:min(94%,600px);color:inherit}dialog::backdro
 <h1>Nhập môn chủ nghĩa xã hội khoa học</h1>
 <small>Hệ không chuyên lý luận chính trị · 2021</small>
 </section>
+<div class="chapters" aria-label="Chọn chương">
+<a href="./">01 · Nhập môn</a><a href="?chuong=2">02 · Giai cấp công nhân</a><a href="?chuong=3">03 · CNXH và quá độ</a>
+</div>
 <nav aria-label="Nội dung"></nav>
 <div id="view"></div>
 <footer><details><summary>Nguồn đối chiếu và phạm vi ôn tập</summary>
-<p>Khung chương theo <a href="https://www.nxbctqg.org.vn/giao-trinh-chu-nghia-xa-hoi-khoa-hoc-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri-.html">Giáo trình Chủ nghĩa xã hội khoa học</a>, Bộ GD&ĐT, Hoàng Chí Bảo chủ biên, NXB Chính trị quốc gia Sự thật, 6/2021. Bài học diễn giải theo <a href="https://www.scribd.com/document/780981258/">đề cương cập nhật tháng 7/2021</a> và <a href="https://tulieuvankien.dangcongsan.vn/van-kien-tu-lieu-ve-dang/gioi-thieu-van-kien-dang/ve-cac-dac-trung-cua-chu-nghia-xa-hoi-qua-cuong-linh-1991-va-cuong-linh-2011-cua-dang-cong-san-viet-nam-865">đối chiếu Cương lĩnh 1991 và 2011</a>. Chưa đối chiếu từng chữ với toàn văn bản in. Phần Cương lĩnh là liên hệ trước Chương 3. Câu hỏi tự biên soạn để luyện tập.</p></details>
+<p>Khung chương theo <a href="https://www.nxbctqg.org.vn/giao-trinh-chu-nghia-xa-hoi-khoa-hoc-danh-cho-bac-dai-hoc-he-khong-chuyen-ly-luan-chinh-tri-.html">Giáo trình Chủ nghĩa xã hội khoa học</a>, Bộ GD&ĐT, Hoàng Chí Bảo chủ biên, NXB Chính trị quốc gia Sự thật, 6/2021. Bài học diễn giải theo <a href="https://www.scribd.com/document/780981258/">đề cương cập nhật tháng 7/2021</a> và <a href="https://tulieuvankien.dangcongsan.vn/van-kien-tu-lieu-ve-dang/gioi-thieu-van-kien-dang/ve-cac-dac-trung-cua-chu-nghia-xa-hoi-qua-cuong-linh-1991-va-cuong-linh-2011-cua-dang-cong-san-viet-nam-865">đối chiếu Cương lĩnh 1991 và 2011</a>. Chưa đối chiếu từng chữ với toàn văn bản in. Tham khảo thêm <a href="https://tulieuvankien.dangcongsan.vn/van-kien-tu-lieu-ve-dang/hoi-nghi-bch-trung-uong/khoa-x/nghi-quyet-so-20-nqtw-ngay-28012008-hoi-nghi-lan-thu-sau-ban-chap-hanh-trung-uong-dang-khoa-x-ve-tiep-tuc-xay-dung-giai-609?categoryId=104000072">Nghị quyết 20-NQ/TW</a>. Câu hỏi tự biên soạn để luyện tập.</p></details>
 <span id="status">Tiến độ và câu sai được lưu trên trình duyệt này.</span></footer>
 <dialog><form method="dialog"><button style="float:right">Đóng</button></form><h2>Lộ trình 7 chương</h2>
-<a href="#bai-1" onclick="document.querySelector('dialog').close()">01 · Nhập môn CNXHKH</a>
+<p><a href="./">01 · Nhập môn CNXHKH</a></p>
+<strong>Giai đoạn 2 · Chủ thể và mục tiêu</strong>
+<p><a href="?chuong=2">02 · Sứ mệnh lịch sử của giai cấp công nhân</a></p>
+<p><a href="?chuong=3">03 · Chủ nghĩa xã hội và thời kỳ quá độ lên chủ nghĩa xã hội</a></p>
 <p class="muted">Các chương sau đang chờ biên soạn</p>
-<strong>Giai đoạn 2 · Chủ thể và mục tiêu</strong><p>02 · Sứ mệnh lịch sử của giai cấp công nhân<br>03 · Chủ nghĩa xã hội và thời kỳ quá độ lên chủ nghĩa xã hội</p>
 <strong>Giai đoạn 3 · Tổ chức xã hội</strong><p>04 · Dân chủ xã hội chủ nghĩa và nhà nước xã hội chủ nghĩa<br>05 · Cơ cấu xã hội – giai cấp và liên minh giai cấp, tầng lớp trong thời kỳ quá độ lên chủ nghĩa xã hội</p>
 <strong>Giai đoạn 4 · Cộng đồng và gia đình</strong><p>06 · Vấn đề dân tộc và tôn giáo trong thời kỳ quá độ lên chủ nghĩa xã hội<br>07 · Vấn đề gia đình trong thời kỳ quá độ lên chủ nghĩa xã hội</p>
 </dialog>
 </main>
 <script src="lesson.js"></script>
 <script src="quiz.js"></script>
-<script src="app.js"></script>
+<script src="phase2.js"></script>
+<script src="app.js?v=2"></script>
 </html>
+
