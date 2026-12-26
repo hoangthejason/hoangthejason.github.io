@@ -1,0 +1,154 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IM1025 · Risk Management</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:0;background:#f4f6fb;color:#1a2846;font:16px/1.65 system-ui,sans-serif}header{background:#162442;color:white}header div,main,nav{max-width:940px;margin:auto;padding:18px 24px}header div,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:#4347b0;text-decoration:none;font-weight:650}header a{color:white}nav{position:sticky;top:0;background:#f4f6fbf7;z-index:1;padding-block:10px;border-bottom:1px solid #d4dbee}button,select,.btn{font:600 15px system-ui;cursor:pointer;border:1px solid #c7d0e8;border-radius:10px;padding:11px;background:white;color:#26396c}.btn,.active{background:#474bc0;color:white;border:0}h1,h2,h3{line-height:1.28;letter-spacing:-.5px;margin:9px 0}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(21px,3vw,27px)}h3{font-size:19px;margin-top:22px}small{color:#4e5890;letter-spacing:.7px;font-weight:700}article{background:white;border-radius:18px;border:1px solid #dde3ef;padding:clamp(16px,3vw,30px);margin:19px 0}p{margin:12px 0}aside,.eq{padding:14px 17px;margin:15px 0;border-radius:10px;background:#eef0ff}.eq{color:#115745;background:#e4f7f1;font-weight:650;font-variant-numeric:tabular-nums}.wrap{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px;border-bottom:1px solid #dfe4f0}th{background:#eef1f9}td:first-child{font-weight:650}tr.crit{background:#e4f7f1}summary{cursor:pointer;color:#4146ae;font-weight:650}details{padding:14px 0;border-bottom:1px solid #dfe4f0}li{margin:7px 0}ul,ol{padding-left:22px}input{accent-color:#474bc0;max-width:100%}input[type=range]{width:100%;height:24px}input[type=number]{width:98px;font:inherit;padding:6px;border-radius:7px;border:1px solid #bac5de}.box{background:#f6f8fd;padding:16px;border-radius:12px;margin:16px 0}.box svg{display:block;width:100%;max-width:600px;margin:auto}#matrix td,#matrix th{text-align:center;padding:6px}#matrix td{border:2px solid white}.m0{background:#cef3df}.m1{background:#ffeaac}.m2{background:#fec9ca}.hit{outline:3px solid #26396c;outline-offset:-4px}.sub{color:#526282;font-size:14px}.jump{display:flex;gap:8px;flex-wrap:wrap}.jump a{padding:6px 10px;background:#e6eaf9;border-radius:9px;font-size:14px}.num td,.num th{text-align:center;white-space:nowrap}.col{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-weight:600}section{scroll-margin-top:6px}@media(max-width:600px){main,header div,nav{padding:12px}nav{font-size:14px;gap:4px}body{font-size:15px}td,th{padding:7px 5px}table{font-size:13px}article{padding:15px}.col{grid-template-columns:1fr}.btn,button,select{font-size:14px;padding:9px}.box{padding:11px}}@media print{nav,button,header,.jump{display:none}article{break-inside:auto}body{background:white}}
+</style>
+<header><div><a href="../">← IM1025</a><b>Project Management for Engineers</b></div></header>
+<nav><a href="#calc">01 · Bài tính</a><a href="#theory">02 · Concept</a><a class="btn" href="quiz/">03 · Quiz 30 câu</a></nav>
+<main><small>CHAPTER 06 · FINAL REVIEW</small><h1>Risk Management</h1><p>Quản lý rủi ro · Học từ ví dụ trong slide, thử thay số rồi luyện cách đọc đề tiếng Anh. Các số 7.x trong slide là số mục của giáo trình.</p>
+<div class="jump"><a href="#calc">FMEA</a><a href="#budget">Budget</a><a href="#pert">PERT</a><a href="#ex">Bài 39</a><a href="#normal">Tra Z</a><a href="#theory">Lý thuyết</a><a href="#terms">Từ khóa</a></div>
+<section id="calc"><article><small>01 · CALCULATION / SLIDE 10–13</small><h2>1. Risk Severity Matrix & FMEA</h2>
+<p><b>Which risk should receive the highest priority?</b> Rủi ro nào cần ưu tiên xử lý? Trước tiên đọc xem đề yêu cầu tra ma trận màu hay tính điểm có xét khả năng phát hiện.</p>
+<h3>1A · Impact scale — Thang mức độ ảnh hưởng</h3>
+<p>Chọn đúng mục tiêu bị tác động rồi mới quy đổi phần trăm sang điểm. Theo slide 11, tăng 15% <b>cost</b> thuộc mức 3, nhưng tăng 15% <b>time</b> thuộc mức 4.</p>
+<div class="wrap"><table><tr><th>Impact</th><th>Cost · Chi phí</th><th>Time · Thời gian</th><th>Scope / Quality</th></tr>
+<tr><td>1 · Very low</td><td>Không đáng kể</td><td>Không đáng kể</td><td>Hầu như không nhận thấy</td></tr>
+<tr><td>2 · Low</td><td>&lt;10%</td><td>&lt;5%</td><td>Phần nhỏ / ứng dụng đòi hỏi cao</td></tr>
+<tr><td>3 · Moderate</td><td>10–20%</td><td>5–10%</td><td>Phần lớn / cần sponsor duyệt</td></tr>
+<tr><td>4 · High</td><td>20–40%</td><td>10–20%</td><td>Sponsor không chấp nhận</td></tr>
+<tr><td>5 · Very high</td><td>&gt;40%</td><td>&gt;20%</td><td>Sản phẩm mất công dụng</td></tr></table></div>
+<p class="sub">Slide ghi các khoảng liền nhau có chung mốc. Nếu đề cho đúng mốc biên, ưu tiên quy ước trong đề.</p>
+<h3>1B · Severity matrix — Ma trận mức độ nghiêm trọng</h3>
+<p>Đọc trục ngang <b>Impact (I)</b> và trục dọc <b>Likelihood (P)</b>. Dùng màu tại giao điểm theo slide 13. Thử chọn I = 5, P = 2 rồi đổi P xuống 1.</p>
+<div class="box"><div class="row" id="ratings"></div><table id="matrix"></table><p id="riskOut" aria-live="polite"></p></div>
+<h3>1C · Failure Mode and Effects Analysis — Phân tích dạng lỗi và tác động</h3>
+<div class="eq">Risk Value = Impact × Probability × Detection Difficulty<br>Điểm rủi ro = Mức tác động × Khả năng xảy ra × Độ khó phát hiện</div>
+<p>Ở đây các số là điểm 1–5. Điểm D cao nghĩa là khó phát hiện. Tính từng hàng từ slide 12 rồi xếp giảm dần.</p>
+<div class="wrap"><table><tr><th>Risk event · Sự kiện</th><th>P</th><th>I</th><th>D</th><th>Zone</th><th>FMEA</th></tr>
+<tr><td>Interface problems · Lỗi giao tiếp</td><td>4</td><td>4</td><td>4</td><td class="m2">Red</td><td>64</td></tr>
+<tr><td>System freezing · Treo hệ thống</td><td>2</td><td>5</td><td>5</td><td class="m2">Red</td><td>50</td></tr>
+<tr><td>User backlash · Người dùng phản đối</td><td>4</td><td>3</td><td>3</td><td class="m1">Yellow</td><td>36</td></tr>
+<tr><td>Hardware malfunction · Hỏng phần cứng</td><td>1</td><td>5</td><td>5</td><td class="m1">Yellow</td><td>25</td></tr></table></div>
+<aside>System freezing có P × I = 10, thấp hơn 12 của User backlash. Khi nhân D, thứ tự đảo thành 50 &gt; 36. Đừng suy màu từ ngưỡng tự đặt cho tích P × I. Điểm 64 cũng không phải xác suất 64%.</aside>
+<details><summary>Tự thử · Nếu D của Interface problems giảm từ 4 xuống 2?</summary><p>4 × 4 × 2 = 32. System freezing đứng đầu với 50. Vị trí của Interface problems trên ma trận vẫn đỏ vì P và I giữ nguyên.</p></details></article></section>
+<article id="budget"><small>SLIDE 19–20 · TABLE 7.1</small><h2>2. Budget Estimate — Dự toán ngân sách</h2><p><b>What is the total project budget including management reserve?</b> Từ “including” yêu cầu cộng cả dự phòng quản lý.</p>
+<div class="wrap"><table class="num"><tr><th>Activity</th><th>Baseline</th><th>Reserve</th><th>Budget</th></tr>
+<tr><td>Design</td><td>500,000</td><td>15,000</td><td>515,000</td></tr><tr><td>Code</td><td>900,000</td><td>80,000</td><td>980,000</td></tr><tr><td>Test</td><td>20,000</td><td>2,000</td><td>22,000</td></tr><tr class="crit"><td>Subtotal</td><td>1,420,000</td><td>97,000</td><td>1,517,000</td></tr></table></div>
+<ol><li><b>Budget baseline</b> theo cột slide 20 là tổng chi phí gốc $1,420,000.</li><li><b>Budget reserve</b> theo từng phần việc là $15,000 + $80,000 + $2,000 = $97,000. Cộng với baseline được $1,517,000.</li><li><b>Management reserve</b> ở cấp dự án là $50,000. Chỉ cộng một lần.</li></ol>
+<div class="eq">Total project budget = $1,517,000 + $50,000 = $1,567,000</div>
+<details><summary>Nếu hỏi total reserves hoặc tìm ngược management reserve?</summary><p>Tổng dự phòng = 97,000 + 50,000 = $147,000. Để tìm riêng dự phòng quản lý, lấy 1,567,000 − 1,517,000 = $50,000. Số $1,517,000 đã bao gồm dự phòng từng phần việc.</p></details></article>
+<article id="pert"><small>SLIDE 28–36 · PROGRAM EVALUATION AND REVIEW TECHNIQUE</small><h2>3. PERT — Từ ba ước lượng đến Critical Path</h2>
+<p>Chapter 5 cho một duration cố định. Ở đây mỗi việc có ba khả năng. Ta quy thành thời gian kỳ vọng để chạy Forward Pass, đồng thời giữ phương sai để đo độ bất định.</p>
+<ul><li><b>a · Optimistic time</b> — thời gian lạc quan, rất ít khả năng hoàn thành sớm hơn.</li><li><b>m · Most likely time</b> — thời gian có khả năng xảy ra cao nhất.</li><li><b>b · Pessimistic time</b> — thời gian bi quan, rất ít khả năng hoàn thành muộn hơn.</li></ul>
+<div class="eq">Expected time · Thời gian kỳ vọng &nbsp; tₑ = (a + 4m + b) / 6<br>Standard deviation · Độ lệch chuẩn &nbsp; σ = (b − a) / 6<br>Variance · Phương sai &nbsp; σ² = [(b − a) / 6]²</div>
+<p>Trọng số 1–4–1 làm m có ảnh hưởng lớn nhất. Khoảng b − a càng rộng thì độ bất định càng cao. Nếu duration tính bằng ngày, σ cũng tính bằng ngày và σ² tính bằng ngày².</p>
+<div class="box"><b>Thử một activity · Dữ liệu đầu tiên từ slide 33</b><div id="three" class="row"></div><p id="one"></p><button onclick="resetOne()">Khôi phục (17, 29, 47)</button></div>
+<h3>3A · Activity times and variances — Slide 33</h3>
+<p>Với A, tₑ = (17 + 4 × 29 + 47) / 6 = 30. Độ lệch chuẩn là (47 − 17) / 6 = 5, nên phương sai là 25. Bảng dưới nối ký hiệu cạnh ở slide 33 với tên activity trên AON slide 35.</p>
+<div class="wrap"><table class="num"><tr><th>ID</th><th>(a, m, b)</th><th>tₑ</th><th>σ²</th><th>ES</th><th>EF</th></tr>
+<tr class="crit"><td>A · 1–2</td><td>17, 29, 47</td><td>30</td><td>25</td><td>0</td><td>30</td></tr>
+<tr class="crit"><td>B · 2–3</td><td>6, 12, 24</td><td>13</td><td>9</td><td>30</td><td>43</td></tr>
+<tr><td>C · 2–4</td><td>16, 19, 28</td><td>20</td><td>4</td><td>30</td><td>50</td></tr>
+<tr class="crit"><td>D · 3–5</td><td>13, 16, 19</td><td>16</td><td>1</td><td>43</td><td>59</td></tr>
+<tr><td>E · 4–5</td><td>2, 5, 14</td><td>6</td><td>4</td><td>50</td><td>56</td></tr>
+<tr class="crit"><td>F · 5–6</td><td>2, 5, 8</td><td>5</td><td>1</td><td>59</td><td>64</td></tr></table></div>
+<h3>3B · Project variance — Phương sai dự án</h3>
+<p>A → B → D → F mất 30 + 13 + 16 + 5 = <b>64</b>. Nhánh A → C → E → F mất 61. F phải chờ max(59, 56) nên nhánh đầu là Critical Path, tô xanh trong bảng.</p>
+<div class="eq">Tᴇ = 64 &nbsp; · &nbsp; σ² dự án = 25 + 9 + 1 + 1 = 36<br>σ dự án = √36 = 6</div>
+<aside>Chọn đường dài nhất theo tₑ trước. Sau đó cộng <b>phương sai</b> các việc trên đường đó rồi mới lấy căn. Cách PERT trong slide giả định thời lượng độc lập và dùng một đường găng đại diện. Nếu nhiều đường gần găng, xác suất thực tế có thể khác.</aside>
+<h3>4. Probability of completion — Cho deadline, tìm xác suất</h3>
+<p>Gọi T là thời gian hoàn thành thực tế, Tᴇ là thời gian kỳ vọng theo đường găng, Tꜱ là deadline. Z cho biết deadline cách trung bình bao nhiêu độ lệch chuẩn. Φ(Z) là diện tích bên trái trên đường cong chuẩn.</p>
+<div class="eq">Z = (Tꜱ − Tᴇ) / σ dự án &nbsp; · &nbsp; P(T ≤ Tꜱ) ≈ Φ(Z)</div>
+<p><b>By 67 units</b> — chậm nhất mốc 67. Z = (67 − 64)/6 = 0.5. Tra Φ(0.5) ≈ 0.6915, được <b>69.15%</b>.</p>
+<p><b>By 60 units</b> — Z = (60 − 64)/6 = −0.6667. Dùng số chưa làm tròn cho kết quả <b>25.25%</b>. Slide 36 ghi xấp xỉ 26%. Nếu đề yêu cầu dùng bảng cho sẵn, ghi rõ mức xấp xỉ.</p>
+<details><summary>Đề đổi từ “by” thành “after” hoặc “between” thì sao?</summary><p><b>After 67 / miss the deadline</b> — trễ hạn. Lấy phần bên phải 1 − 0.6915 ≈ 30.85%.</p><p><b>Between 60 and 67</b> — lấy xác suất tích lũy cận trên trừ cận dưới. 0.69146 − 0.25249 ≈ 43.90%.</p></details></article>
+<article id="ex"><small>SLIDE 39 · EXERCISE – PERT</small><h2>5. Bài tổng hợp A–H và tìm ngược deadline</h2>
+<p>Quan hệ phụ thuộc giống Exercise 2 của Chapter 5. Thử tự tính trước khi mở cột lời giải. Bảng giữ phân số để tránh cộng dồn sai số.</p>
+<button id="reveal" onclick="toggleSteps()">Ẩn cột lời giải</button>
+<div class="wrap"><table class="num" id="exercise"></table></div>
+<p><b>Bước 1.</b> A có tₑ = (2 + 4 × 3 + 5)/6 = 19/6. Phương sai là [(5 − 2)/6]² = 9/36. Lặp lại cho B–H.</p>
+<p><b>Bước 2.</b> Forward Pass. A và B đều bắt đầu tại 0. C sau A, D sau B. E và F cùng chờ C. Khi tới G cần đợi cả D và E.</p>
+<div class="eq">ES(G) = max(49/6, 56/6) = 56/6<br>EF(G) = (56 + 35)/6 = 91/6<br>ES(H) = max(56/6, 91/6) = 91/6<br>EF(H) = (91 + 14)/6 = 17.5 ngày</div>
+<p><b>Bước 3.</b> Lần ngược H chờ G, G chờ E, E chờ C và C chờ A. Đường găng là <b>A → C → E → G → H</b>.</p>
+<div class="eq">Tᴇ = (19 + 13 + 24 + 35 + 14)/6 = 17.5<br>σ² = (9 + 9 + 16 + 9 + 16)/36 = 59/36<br>σ = √59 / 6 ≈ 1.28019 ngày</div>
+<h3>Question 1 · Probability of finishing in 16 days?</h3>
+<p>Hiểu là hoàn thành trong vòng 16 ngày. Z = (16 − 17.5)/1.28019 ≈ −1.1717. Tra xác suất tích lũy được <b>12.07%</b>. Vì 16 sớm hơn 17.5 nên kết quả phải dưới 50%.</p>
+<h3>Question 2 · Given 40% probability, identify the project duration.</h3>
+<p>Lần này đã biết diện tích bên trái. Đổi 40% thành 0.40, tìm Z sao cho Φ(Z) = 0.40. Suy ra Z ≈ −0.25335. Chuyển vế công thức Z để tìm deadline.</p>
+<div class="eq">Tꜱ = Tᴇ + Z × σ<br>= 17.5 + (−0.25335) × 1.28019 ≈ 17.18 ngày</div>
+<p>Nếu câu hỏi yêu cầu <b>minimum whole days for at least 40%</b>, chọn 18 ngày. Nếu hỏi giá trị liên tục như slide, giữ 17.18. Có thể thay 17 và 18 ở công cụ dưới để tự kiểm tra.</p>
+<details><summary>Chỉ có bảng Z thưa ở slide 37 thì tra thế nào?</summary><p>Tìm 0.400 trong cột Probability. Nó nằm giữa 0.345 (Z = −0.4) và 0.421 (Z = −0.2). Nội suy tuyến tính cho Z ≈ −0.4 + 0.2 × (0.400 − 0.345)/(0.421 − 0.345) ≈ −0.255. Thay vào vẫn ra khoảng 17.17–17.18 ngày.</p><p>Chiều thuận, −1.172 nằm giữa −1.2 (0.115) và −1.0 (0.159). Kết quả xấp xỉ 0.121. Bảng này đã cho diện tích bên trái, không cần cộng thêm 0.5.</p></details></article>
+<article id="normal"><small>INTERACTIVE · NORMAL APPROXIMATION</small><h2>Thử thay deadline hoặc xác suất</h2>
+<div class="row"><select id="sample" aria-label="Bài mẫu"><option value="39">Slide 39 · A–H</option><option value="36">Slide 36 · A–F</option></select><select id="way" aria-label="Chiều tính"><option value="by">By · Đúng hạn</option><option value="after">After · Trễ hạn</option><option value="inverse">Given P · Tìm hạn</option></select></div>
+<div class="box"><div class="row"><label for="target" id="lab"></label><input id="target" type="number" step="any"></div><input id="scrub" type="range" aria-label="Thay đổi dữ liệu"><svg viewBox="0 0 540 214" id="curve" role="img" aria-label="Phân phối chuẩn, phần màu xanh là xác suất đang tính"></svg><div id="output" aria-live="polite"></div></div>
+<p class="sub">Đường đứt nét là Tᴇ, đường liền là Tꜱ. Với mô hình chuẩn, Tꜱ = Tᴇ tương ứng 50%. Đồ thị hiển thị từ −4σ tới +4σ.</p>
+<details><summary>Bảng Z tích lũy · Φ(z) tại các mốc slide 37</summary><div class="wrap"><table class="num" id="ztable"></table></div><p>Giá trị chuẩn làm tròn ba chữ số. Dùng Φ(−z) = 1 − Φ(z) nếu bảng chỉ cho z dương.</p></details>
+</article>
+<section id="theory"><small>02 · CONCEPT REVIEW / SLIDE 3–27</small><h2>Managing Risk · Quản lý rủi ro</h2>
+<div class="jump"><a href="#identify">Identify</a><a href="#assess">Assess</a><a href="#respond">Respond</a><a href="#reserve">Reserves</a><a href="#control">Control</a><a href="#change">Change control</a></div>
+<article id="identify"><small>SLIDE 3–9</small><h2>1. Risk Identification — Nhận diện rủi ro</h2>
+<p><b>Risk</b> là sự kiện hoặc điều kiện chưa chắc xảy ra, có thể gây tác động âm (<b>threat</b> · mối đe dọa) hoặc dương (<b>opportunity</b> · cơ hội). Khi rủi ro đã xảy ra, đó là vấn đề hiện hữu cần xử lý (<b>issue</b>).</p>
+<p>Ví dụ PhotoBooth cần giao trước Noel. “Kịp Noel” là <b>objective</b> (mục tiêu). “Trình duyệt có thể chặn camera” là <b>risk event</b> (sự kiện). “Người dùng bỏ phiên chụp” là <b>consequence</b> (hậu quả).</p>
+<aside><b>Risk Event Graph · Slide 4.</b> Đầu dự án còn nhiều bất định nhưng sửa thiết kế thường rẻ. Về cuối, cơ hội phát sinh rủi ro nhìn chung giảm trong khi chi phí khắc phục tăng. Vì vậy nên <b>proactive</b> (chủ động dự liệu) thay vì chỉ <b>reactive</b> (phản ứng sau sự cố). Lập kế hoạch tốt vẫn còn rủi ro.</aside>
+<p><b>Thứ tự bốn bước</b> · Identify (nhận diện) → Assess (đánh giá) → Develop responses (lập phương án) → Control (theo dõi và thực thi).</p>
+<p>Bắt đầu bằng <b>brainstorming</b> (động não), tìm <b>macro risks</b> (rủi ro tổng thể) rồi đi vào từng phần việc. Tập trung mô tả sự kiện có thể xảy ra.</p>
+<table><tr><th>Công cụ</th><th>Nhận diện qua đề</th></tr>
+<tr><td>WBS · Phân rã công việc</td><td>What must be delivered? Ví dụ module camera.</td></tr>
+<tr><td>RBS · Risk Breakdown Structure</td><td>Sources of risk theo nhóm kỹ thuật, chi phí, bên ngoài… Ghép với WBS để tìm rủi ro cho từng đầu ra.</td></tr>
+<tr><td>Risk profile · Bộ câu hỏi rà soát</td><td>List of questions. Ví dụ “Have we tested every supported browser?”</td></tr>
+<tr><td>Risk register · Sổ rủi ro</td><td>Danh sách rủi ro thực tế đã nhận diện, người phụ trách và trạng thái. Cập nhật suốt dự án.</td></tr></table></article>
+<article id="assess"><small>SLIDE 10–13, 28–30</small><h2>2. Risk Assessment — Đánh giá rủi ro</h2>
+<ul><li><b>Scenario analysis · Phân tích kịch bản.</b> Sự kiện có dễ xảy ra không và nếu xảy ra thì hậu quả lớn thế nào?</li><li><b>Risk assessment form · Phiếu đánh giá.</b> Mỗi dòng ghi event, likelihood, impact, detection difficulty và when (giai đoạn có thể xảy ra).</li><li><b>Risk severity matrix · Ma trận ưu tiên.</b> Đỏ là major (lớn), vàng là moderate (vừa), xanh là minor (nhỏ). FMEA thêm độ khó phát hiện.</li><li><b>Probability analysis · Phân tích xác suất.</b> Slide liệt kê decision trees (cây quyết định), NPV (giá trị hiện tại ròng), PERT và mô phỏng PERT. Phần bài tính chi tiết tập trung vào PERT.</li></ul>
+<aside><b>Beta vs Normal.</b> Slide giả định từng activity có thời gian theo phân phối beta. Khi tính xác suất hoàn tất dự án, dùng xấp xỉ chuẩn cho tổng thời gian đường găng. <b>PERT simulation</b> lấy mẫu nhiều lần và tính lại network mỗi lần, nên có thể phản ánh việc đổi đường găng.</aside></article>
+<article id="respond"><small>SLIDE 14–18</small><h2>3. Risk Response Development — Lập phương án ứng phó</h2>
+<p>Đọc xem tình huống tạo thiệt hại hay lợi ích, sau đó xác định hành động thực sự thay đổi điều gì.</p>
+<table><tr><th>Threat · Bất lợi</th><th>Opportunity · Có lợi</th></tr>
+<tr><td>Avoid · Né tránh<br><span class="sub">Đổi kế hoạch để loại bỏ nguồn đe dọa.</span></td><td>Exploit · Khai thác triệt để<br><span class="sub">Làm cho cơ hội chắc chắn thành hiện thực.</span></td></tr>
+<tr><td>Mitigate · Giảm thiểu<br><span class="sub">Giảm xác suất hoặc thiệt hại. Ví dụ thử prototype.</span></td><td>Enhance · Gia tăng<br><span class="sub">Tăng khả năng hoặc lợi ích, vẫn còn bất định.</span></td></tr>
+<tr><td>Transfer · Chuyển giao<br><span class="sub">Bảo hiểm, bảo hành, hợp đồng giá cố định, BOOT trong phạm vi thỏa thuận.</span></td><td>Share · Chia sẻ<br><span class="sub">Trao một phần quyền khai thác cho đối tác có năng lực tốt hơn.</span></td></tr>
+<tr><td>Escalate · Chuyển cấp<br><span class="sub">Đưa đe dọa vượt quyền PM lên cấp có thẩm quyền.</span></td><td>Escalate · Chuyển cấp<br><span class="sub">Báo cấp có thẩm quyền về cơ hội vượt phạm vi dự án.</span></td></tr>
+<tr><td>Retain · Chấp nhận rủi ro<br><span class="sub">Biết và chủ động giữ phần rủi ro.</span></td><td>Accept · Đón nhận<br><span class="sub">Tận dụng khi có cơ hội, không chủ động theo đuổi.</span></td></tr></table>
+<h3>Contingency planning · Kế hoạch dự phòng</h3>
+<p>Chuẩn bị phương án trước, chỉ kích hoạt khi điều kiện đã định xảy ra. Thiếu phương án dễ khiến PM trì hoãn, hoảng loạn hoặc vội chọn giải pháp đầu tiên dù tốn kém.</p>
+<aside><b>Risk response matrix · Slide 16.</b> System freezing (treo hệ thống) → thử prototype trước khi triển khai là <b>mitigation</b>. Vẫn treo sau 1 giờ là <b>trigger</b> (điều kiện kích hoạt). Cài lại OS là <b>contingency plan</b>. Emmylou là <b>owner</b> (người chịu trách nhiệm).</aside>
+<details><summary>Slide 17 · Chọn dự phòng cho bốn loại rủi ro</summary><p><b>Technical</b> (kỹ thuật) có công nghệ dự phòng. <b>Schedule</b> (tiến độ) có thể crash, chạy song song, dùng SS lag hoặc giao việc rủi ro cao cho người giỏi. <b>Cost</b> (chi phí) rà lại giá theo từng khoản thay vì một khoản chung. <b>Funding</b> (nguồn vốn) tính trước ảnh hưởng nếu tài trợ bị cắt.</p></details></article>
+<article id="reserve"><small>SLIDE 19–20</small><h2>Contingency Funding & Time Buffers</h2>
+<p><b>Contingency reserves · Dự phòng cho rủi ro đã nhận diện.</b> Gắn với một phần việc hay deliverable cụ thể. Ví dụ đã dự trù khoản thay camera nếu hỏng.</p>
+<p><b>Management reserves · Dự phòng quản lý.</b> Dành cho rủi ro chưa nhận diện, quản lý ở cấp toàn dự án. Từ khóa là unidentified / unforeseen.</p>
+<p><b>Time buffers · Khoảng đệm thời gian.</b> Có thể đặt ở việc rủi ro cao, merge activity dễ phải chờ, việc noncritical gần trở thành critical hoặc công việc cần scarce resources (nguồn lực khan hiếm).</p></article>
+<article id="control"><small>SLIDE 21</small><h2>4. Risk Response Control — Kiểm soát ứng phó</h2>
+<p><b>Risk register</b> lưu mô tả, nhóm, xác suất, tác động, phản ứng, kế hoạch dự phòng, owner và trạng thái hiện tại. Khi triển khai cần thực thi chiến lược, theo dõi trigger, kích hoạt dự phòng và phát hiện rủi ro mới.</p>
+<p>Nếu đề nhắc <b>monitor, track, report, repeat assessment</b> thì nghĩ tới Control. Khuyến khích báo sớm tin xấu, ghi rõ người chịu trách nhiệm và đánh giá lại định kỳ.</p></article>
+<article id="change"><small>SLIDE 22–26</small><h2>Change Control — Kiểm soát thay đổi</h2>
+<p>Ba nguồn thay đổi gồm <b>scope changes</b> (đổi phạm vi), <b>implementation of contingency plans</b> (thực thi dự phòng) và <b>improvements</b> (cải tiến).</p>
+<ol><li><b>Identify</b> · Ghi nhận đề xuất.</li><li><b>Assess effects</b> · Ước lượng ảnh hưởng tới lịch và ngân sách.</li><li><b>Review and decide</b> · Đánh giá, chính thức duyệt hoặc bác bỏ.</li><li><b>Negotiate</b> · Giải quyết xung đột điều kiện và chi phí.</li><li><b>Communicate</b> · Báo cho các bên bị ảnh hưởng.</li><li><b>Assign responsibility</b> · Giao người triển khai.</li><li><b>Adjust schedule and budget</b> · Cập nhật lịch tổng và ngân sách.</li><li><b>Track implementation</b> · Theo dõi đến khi hoàn tất.</li></ol>
+<p><b>Change request</b> mô tả một đề xuất và tác động. <b>Change request log</b> theo dõi nhiều yêu cầu, chi phí, quyết định và trạng thái. Quy trình giúp hạn chế thay đổi vụn vặt, bảo toàn WBS, theo dõi dự phòng, làm rõ trách nhiệm và cập nhật baseline để đo đúng hiệu suất.</p></article>
+<article id="terms"><small>EXAM ENGLISH</small><h2>Nhìn từ khóa, chọn cách xử lý</h2><table><tr><th>English cue</th><th>Ý nghĩa khi làm bài</th></tr>
+<tr><td>By / within / no later than</td><td>Chậm nhất mốc đã cho → Φ(Z)</td></tr><tr><td>Exceed / later than / miss</td><td>Vượt hạn → 1 − Φ(Z)</td></tr><tr><td>At least 90% confidence</td><td>Tìm deadline từ xác suất 0.9</td></tr><tr><td>Hard to detect</td><td>Khó phát hiện → D cao</td></tr><tr><td>Eliminate vs reduce</td><td>Loại bỏ → Avoid. Giảm → Mitigate.</td></tr><tr><td>Ensure vs increase the chance</td><td>Bảo đảm → Exploit. Tăng cơ hội → Enhance.</td></tr><tr><td>Beyond authority</td><td>Vượt thẩm quyền → Escalate</td></tr><tr><td>Known vs unidentified</td><td>Phân biệt hai loại reserve</td></tr></table>
+<p>Quiz gồm 30 câu tiếng Anh. Phần giải thích tiếng Việt và số slide hiện sau khi chọn trong chế độ luyện tập hoặc sau khi nộp trong chế độ thi thử.</p><a href="quiz/" class="btn">Làm quiz Chapter 6 →</a></article></section></main>
+<script>
+const $=id=>document.getElementById(id),fmt=(n,k=4)=>Number(n.toFixed(k)).toString();
+const zone=['Green · Nhỏ','Yellow · Vừa','Red · Lớn'],grid=['00011','00112','00112','01122','01122'];
+$('ratings').innerHTML=['I · Impact','P · Likelihood','D · Difficulty'].map((t,i)=>'<label>'+t+' <select id="r'+i+'">'+[1,2,3,4,5].map(x=>'<option '+(x===[5,2,5][i]?'selected':'')+'>'+x+'</option>').join('')+'</select></label>').join('');
+function paint(){let [I,P,D]=[0,1,2].map(i=>+$('r'+i).value);$('matrix').innerHTML='<tr><th>P ↓ / I →</th>'+[1,2,3,4,5].map(n=>'<th>'+n+'</th>').join('')+'</tr>'+[5,4,3,2,1].map(p=>'<tr><th>'+p+'</th>'+[1,2,3,4,5].map(i=>'<td class="m'+grid[p-1][i-1]+(i===I&&p===P?' hit':'')+'">'+(i===I&&p===P?'●':'·')+'</td>').join('')+'</tr>').join('');$('riskOut').textContent=zone[grid[P-1][I-1]]+' | FMEA = '+I+' × '+P+' × '+D+' = '+I*P*D}
+$('ratings').onchange=paint;paint();
+$('three').innerHTML=['a','m','b'].map(k=>'<label>'+k+' <input type="number" min="0" step="any" id="t'+k+'"></label>').join('');
+function single(){let a=+$('ta').value,m=+$('tm').value,b=+$('tb').value,d=(b-a)/6;$('one').textContent=['a','m','b'].every(k=>$('t'+k).value!=='')&&0<=a&&a<=m&&m<=b?'tₑ = ('+a+' + 4 × '+m+' + '+b+') / 6 = '+fmt((a+4*m+b)/6)+' · σ = '+fmt(d)+' · σ² = '+fmt(d*d):'Nhập đủ 0 ≤ a ≤ m ≤ b.'}
+function resetOne(){['a','m','b'].forEach((k,i)=>$('t'+k).value=[17,29,47][i]);single()}
+$('three').oninput=single;resetOne();
+let shown=false;
+function toggleSteps(){shown=!shown;$('reveal').textContent=shown?'Ẩn cột lời giải':'Hiện cột lời giải';let ef={},rows=[['ID','Trước','a,m,b','tₑ','σ²','ES','EF']];
+[[2,3,5],[3,4,5],[1,2,4],[3,4,6],[2,4,6],[3,4,5],[4,6,7],[1,2,5]].forEach(([a,m,b],i)=>{let id='ABCDEFGH'[i],p=['','','A','B','C','C','DE','FG'][i],t=a+4*m+b,es=Math.max(0,...[...p].map(k=>ef[k]));ef[id]=es+t;rows.push([id,[...p].join(',')||'–',[a,m,b].join(', '),t+'/6',(b-a)**2+'/36',fmt(es/6,3),fmt(ef[id]/6,3)])});
+$('exercise').innerHTML=rows.map((row,i)=>'<tr class="'+(shown&&i&&'ACEGH'.includes(row[0])?'crit':'')+'">'+row.slice(0,shown?7:3).map(v=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')}
+toggleSteps();
+function phi(z){if(!z)return .5;let x=Math.abs(z),t=1/(1+.2316419*x),u=.3989422804*Math.exp(-x*x/2)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z<0?u:1-u}
+function inv(p){let l=-9,h=9;for(let i=0;i<60;i++){let m=(l+h)/2;if(phi(m)<p)l=m;else h=m}return(l+h)/2}
+let mu,sd;const tar=$('target'),bar=$('scrub'),way=$('way');
+function setup(){let ex=$('sample').value==='39',back=way.value==='inverse';mu=ex?17.5:64;sd=ex?Math.sqrt(59)/6:6;bar.min=back?.1:Math.ceil(mu-4*sd);bar.max=back?99.9:Math.floor(mu+4*sd);bar.step=back?.1:.01;tar.value=back?40:ex?16:67;$('lab').textContent=back?'Xác suất đúng hạn (%)':'Deadline Tꜱ';plot()}
+function plot(){let v=+tar.value,back=way.value==='inverse',right=way.value==='after';if(!tar.value||v<0||back&&(v<.01||v>99.99)){$('output').textContent=back?'Nhập từ 0.01 đến 99.99%.':'Nhập deadline không âm.';$('curve').innerHTML='';return}
+bar.value=v;let z=back?inv(v/100):(v-mu)/sd,t=back?mu+sd*z:v,prob=phi(right?-z:z),cut=Math.max(-4,Math.min(4,z)),X=x=>270+60*x,Y=x=>170-145*Math.exp(-x*x/2);
+function path(a,b){return Array.from({length:161},(_,i)=>{let x=a+i*(b-a)/160;return X(x).toFixed(2)+','+Y(x).toFixed(2)}).join(' ')}
+let a=right?cut:-4,b=right?4:cut,x=X(cut);$('curve').innerHTML='<polygon fill="#a7e7d6" points="'+X(a)+',170 '+path(a,b)+' '+X(b)+',170"/><path d="M30 170H510 M270 18V170" stroke="#586387" stroke-dasharray="5 4"/><polyline fill="none" stroke="#313f90" stroke-width="3" points="'+path(-4,4)+'"/><path stroke="#a83617" stroke-width="3" d="M'+x+' 35V170"/><g text-anchor="middle" font-size="16" fill="#182846">'+[-3,-2,-1,0,1,2,3].map(i=>'<text x="'+X(i)+'" y="196">'+i+'σ</text>').join('')+'</g>';
+$('output').innerHTML='Tᴇ = '+mu+' · σ = '+fmt(sd)+' · Z = '+fmt(z)+'<br><b>'+(back?'Deadline ≈ '+fmt(t)+' đơn vị thời gian':(right?'P(T &gt; ':'P(T ≤ ')+fmt(t)+') ≈ '+fmt(100*prob,2)+'%')+'</b>'+(Math.abs(z)>4?' · Mốc nằm ngoài khung đồ thị.':'')}
+bar.oninput=()=>{tar.value=bar.value;plot()};tar.oninput=plot;way.onchange=$('sample').onchange=setup;setup();
+$('ztable').innerHTML='<tr><th>Z</th><th>Φ(Z)</th><th>Z</th><th>Φ(Z)</th></tr>'+Array.from({length:15},(_,i)=>[i/5-3,i/5].map(z=>'<td>'+z.toFixed(1)+'</td><td>'+phi(z).toFixed(3)+'</td>').join('')).map(r=>'<tr>'+r+'</tr>').join('')
+</script></html>

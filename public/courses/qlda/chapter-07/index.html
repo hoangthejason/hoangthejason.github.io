@@ -1,0 +1,161 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IM1025 · Reducing Project Duration</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:0;background:#f4f6fb;color:#1a2846;font:16px/1.65 system-ui,sans-serif}header{background:#162442;color:white}header div,main,nav{max-width:940px;margin:auto;padding:18px 24px}header div,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:#4347b0;text-decoration:none;font-weight:650}header a{color:white}nav{position:sticky;top:0;background:#f4f6fbf7;z-index:1;padding-block:10px;border-bottom:1px solid #d4dbee}button,select,.btn{font:600 15px system-ui;cursor:pointer;border:1px solid #c7d0e8;border-radius:10px;padding:11px;background:white;color:#26396c}.btn,.active{background:#474bc0;color:white;border:0}h1,h2,h3{line-height:1.28;letter-spacing:-.5px;margin:9px 0}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(21px,3vw,27px)}h3{font-size:19px;margin-top:22px}small{color:#4e5890;letter-spacing:.7px;font-weight:700}article{background:white;border-radius:18px;border:1px solid #dde3ef;padding:clamp(16px,3vw,30px);margin:19px 0}p{margin:12px 0}aside,.eq{padding:14px 17px;margin:15px 0;border-radius:10px;background:#eef0ff}.eq{color:#115745;background:#e4f7f1;font-weight:650;font-variant-numeric:tabular-nums}.wrap{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px;border-bottom:1px solid #dfe4f0}th{background:#eef1f9}td:first-child{font-weight:650}tr.crit{background:#e4f7f1}summary{cursor:pointer;color:#4146ae;font-weight:650}details{padding:14px 0;border-bottom:1px solid #dfe4f0}li{margin:7px 0}ul,ol{padding-left:22px}input{accent-color:#474bc0;max-width:100%}input[type=range]{width:100%;height:24px}input[type=number]{width:98px;font:inherit;padding:6px;border-radius:7px;border:1px solid #bac5de}.box{background:#f6f8fd;padding:16px;border-radius:12px;margin:16px 0}.box svg{display:block;width:100%;max-width:600px;margin:auto}#matrix td,#matrix th{text-align:center;padding:6px}#matrix td{border:2px solid white}.m0{background:#cef3df}.m1{background:#ffeaac}.m2{background:#fec9ca}.hit{outline:3px solid #26396c;outline-offset:-4px}.sub{color:#526282;font-size:14px}.jump{display:flex;gap:8px;flex-wrap:wrap}.jump a{padding:6px 10px;background:#e6eaf9;border-radius:9px;font-size:14px}.num td,.num th{text-align:center;white-space:nowrap}.col{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-weight:600}section{scroll-margin-top:6px}@media(max-width:600px){main,header div,nav{padding:12px}nav{font-size:14px;gap:4px}body{font-size:15px}td,th{padding:7px 5px}table{font-size:13px}article{padding:15px}.col{grid-template-columns:1fr}.btn,button,select{font-size:14px;padding:9px}.box{padding:11px}}@media print{nav,button,header,.jump{display:none}article{break-inside:auto}body{background:white}}
+.steps{display:flex;flex-wrap:wrap;gap:7px}.steps button{flex:1;min-width:44px}.steps .active{background:#4147b6;color:white}.metric{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}.metric div{background:#edf1ff;border-radius:10px;padding:10px 12px;font-size:14px}.metric b{display:block;font-size:24px;line-height:1.4;color:#283894}.track{background:#e4e9f4;border-radius:5px;overflow:hidden}.track div{height:12px;background:#a3b1ce}.pathline{display:grid;grid-template-columns:105px 1fr 25px;align-items:center;gap:8px;margin:7px 0;font-variant-numeric:tabular-nums}.pathline.hot{font-weight:700;color:#006c58}.hot .track div{background:#128570}.edits{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:9px}.edits label{font-size:14px;border:1px solid #d3ddef;padding:10px;border-radius:12px;background:white}.edits select{width:100%;margin-top:5px}.edits span{float:right;color:#495c79;font-weight:500}#net{max-width:640px}.amber{background:#fff3d9;color:#764500}.note{font-size:14px;color:#596584}.diagram{max-width:630px;margin:0 auto;display:block;width:100%}strong,b{font-weight:680}a.btn{display:inline-block}#answer{min-height:48px}.wrap table{min-width:390px}summary{padding:4px 0}.tight td:first-child{width:36%}@media(max-width:540px){.edits{grid-template-columns:1fr 1fr}.metric div{font-size:12px;padding:8px}.metric b{font-size:21px}.edits label{padding:7px;font-size:13px}.pathline{grid-template-columns:93px 1fr 22px}.steps button{padding:10px 5px}.num td,.num th{padding:7px 4px}nav a{white-space:nowrap}}
+</style></head><body>
+<header><div><a href="../">← IM1025</a><b>Project Management for Engineers</b></div></header>
+<nav><a href="#calc">01 · Bài tính</a><a href="#theory">02 · Concept</a><a class="btn" href="quiz/">03 · Quiz 30 câu</a></nav>
+<main><small>CHAPTER 07 · FINAL REVIEW</small><h1>Reducing Project Duration</h1>
+<p>Rút ngắn dự án · Học cách chọn công việc cần rút, tính số tiền phải trả thêm và kiểm tra khi nào đường găng thay đổi.</p>
+<div class="jump"><a href="#calc">Slope</a><a href="#data">Bảng A–G</a><a href="#lab">Mô phỏng</a><a href="#rounds">Giải 4 vòng</a><a href="#target">Deadline</a><a href="#extra">Đọc thêm</a><a href="#theory">Lý thuyết</a></div>
+<aside class="amber"><b>Phạm vi final · Slide 1</b><br>Ghi chú “don’t consider indirect cost” cho biết bỏ chi phí gián tiếp khi làm bài tính final. Hãy tập trung vào <b>direct cost</b> và <b>additional cost</b>. Phần đồ thị tổng chi phí ở slide 14–15 được tách riêng để đối chiếu.</aside>
+<article id="calc"><small>01 · CALCULATION / SLIDE 8–9</small><h2>Dạng 1 · Cost slope của một activity</h2>
+<p>Giả sử thuê thêm người giúp giảm thời lượng từ 10 xuống 5 đơn vị, còn chi phí từ $400 lên $800. Nếu chỉ cần làm trong 8 đơn vị, phải trả thêm bao nhiêu?</p>
+<div class="wrap"><table><tr><th>English term</th><th>Ý nghĩa</th><th>Ví dụ</th></tr>
+<tr><td>Normal time · NT</td><td>Thời gian theo cách làm thông thường</td><td>10</td></tr>
+<tr><td>Normal cost · NC</td><td>Chi phí ứng với NT</td><td>$400</td></tr>
+<tr><td>Crash time · CT</td><td>Thời gian ngắn nhất khả thi</td><td>5</td></tr>
+<tr><td>Crash cost · CC</td><td>Tổng chi phí của activity tại CT</td><td>$800</td></tr></table></div>
+<p><b>Bước 1 · Maximum reduction.</b> Có thể rút tối đa NT − CT = 10 − 5 = 5 đơn vị. Trong bảng slide 10, cột “Maximum crash time” chỉ số đơn vị có thể rút.</p>
+<p><b>Bước 2 · Unit crash cost.</b> Chi phí tăng $400 để tiết kiệm 5 đơn vị. Giả định tuyến tính cho phép chia đều.</p>
+<div class="eq">Slope = (CC − NC) / (NT − CT)<br>= (800 − 400) / (10 − 5) = $80 / đơn vị</div>
+<p><b>Bước 3 · Crash to 8.</b> Giảm còn 8 tức rút 2. Additional cost = 2 × $80 = <b>$160</b>. Chi phí mới = $400 + $160 = <b>$560</b>.</p>
+<div class="box"><label for="dur">Thời lượng sau khi rút · <output id="durVal">8</output></label><input type="range" min="5" max="10" value="8" id="dur">
+<svg viewBox="0 0 420 193" role="img" aria-label="Chi phí activity theo thời lượng"><path d="M57 12V151H399" fill="none" stroke="#8695ac"/><path d="M70 24L380 134" stroke="#4852bd" stroke-width="3"/><g fill="#233555" font-size="13"><text x="9" y="28">$800</text><text x="9" y="138">$400</text><text x="67" y="171">5</text><text x="372" y="171">10</text><text x="85" y="18">Crash</text><text x="318" y="120">Normal</text><text x="178" y="186">Duration</text></g><path id="guide" stroke="#09826d" stroke-dasharray="4 3" fill="none"/><circle id="dot" r="6" fill="#09826d"/></svg><div id="unit" aria-live="polite"></div></div>
+<details><summary>Nếu đề cho slope và hỏi ngược crash cost?</summary><p>CC = NC + slope × (NT − CT). Ví dụ 400 + 80 × 5 = $800. Nếu NT = CT thì không còn thời gian rút, loại activity đó trước khi so sánh slope.</p></details></article>
+<article id="data"><small>SLIDE 10–11 · FIGURE 9.3</small><h2>Dạng 2 · Lập bảng và tìm đường găng ban đầu</h2>
+<p>Với đề A–G, hãy tính trước hai cột cuối. Chọn cùng đơn vị thời gian cho tất cả các hàng.</p>
+<div class="wrap"><table class="num"><tr><th>ID</th><th>NT</th><th>NC</th><th>CT</th><th>CC</th><th>Rút tối đa</th><th>Slope</th></tr>
+<tr><td>A</td><td>3</td><td>$50</td><td>2</td><td>$70</td><td>1</td><td>$20</td></tr>
+<tr><td>B</td><td>6</td><td>$80</td><td>4</td><td>$160</td><td>2</td><td>$40</td></tr>
+<tr><td>C</td><td>10</td><td>$60</td><td>9</td><td>$90</td><td>1</td><td>$30</td></tr>
+<tr><td>D</td><td>11</td><td>$50</td><td>7</td><td>$150</td><td>4</td><td>$25</td></tr>
+<tr><td>E</td><td>8</td><td>$100</td><td>6</td><td>$160</td><td>2</td><td>$30</td></tr>
+<tr><td>F</td><td>5</td><td>$40</td><td>4</td><td>$70</td><td>1</td><td>$30</td></tr>
+<tr><td>G</td><td>6</td><td>$70</td><td>6</td><td>$70</td><td>0</td><td>—</td></tr></table></div>
+<p><b>D</b> có thể giảm 11 − 7 = 4 đơn vị, mỗi đơn vị tốn (150 − 50)/4 = $25. <b>G</b> có NT = CT = 6. Số 0 ở cột slope trong slide là ký hiệu không thể rút. Phép chia 0/0 không xác định.</p>
+<div class="eq">Normal direct cost = 50 + 80 + 60 + 50 + 100 + 40 + 70 = $450</div>
+<p>Cộng chi phí của <b>tất cả</b> activity, mỗi việc một lần. Còn thời gian dự án lấy <b>MAX</b> trong ba đường từ đầu đến cuối.</p>
+<table><tr><th>Path</th><th>Duration</th><th>Tổng</th></tr><tr><td>A → B → E → G</td><td>3 + 6 + 8 + 6</td><td>23</td></tr><tr><td>A → C → F → G</td><td>3 + 10 + 5 + 6</td><td>24</td></tr><tr class="crit"><td>A → D → F → G</td><td>3 + 11 + 5 + 6</td><td>25</td></tr></table>
+<p>F phải chờ C và D. G phải chờ E và F. Ban đầu đường găng duy nhất là <b>A–D–F–G</b>.</p></article>
+<article id="lab"><small>INTERACTIVE · SLIDE 11–13</small><h2>Thử làm Project Manager</h2>
+<p>Chọn một mốc để xem lời giải theo slide. Sau đó tự đổi số đơn vị đã rút ở từng activity. Màu xanh đánh dấu các đường găng hiện tại.</p>
+<div class="steps" id="steps"></div><div class="metric"><div>Duration<b id="time"></b></div><div>Chi thêm<b id="delta"></b></div><div>Direct cost<b id="total"></b></div></div>
+<div class="box"><svg id="net" viewBox="0 0 440 234" role="img" aria-label="AON với thời lượng mới của A đến G"></svg><div id="paths"></div></div>
+<div id="answer" aria-live="polite"></div>
+<h3>Crash by · Số đơn vị đã rút</h3><p class="note">Các ô là mức rút tích lũy tính từ normal time. G luôn bằng 6 nên không có ô điều chỉnh.</p>
+<div id="edits" class="edits"></div><div id="audit" class="eq" aria-live="polite"></div>
+<div class="row"><button onclick="preset(0)">Đặt lại</button><button onclick="preset(25-current)">Xem phương án rẻ nhất</button></div>
+<details><summary>Thử thách · Tại sao rút D thêm vẫn mất 23?</summary><p>Chọn mốc 23, đổi D từ 1 lên 2. A–D–F–G giảm còn 22 nhưng A–C–F–G vẫn mất 23. Bạn vừa chi thêm $25 mà ngày hoàn thành không đổi. Trở về mốc 23 rồi thử rút F một đơn vị để thấy cả hai nhánh cùng giảm.</p></details>
+<details><summary>Cách kiểm tra phương án rẻ nhất</summary><p>Mỗi activity có các lựa chọn nguyên từ 0 đến mức rút tối đa. Trang thử 2 × 3 × 2 × 5 × 3 × 2 × 1 = 360 tổ hợp, tính thời lượng lớn nhất của ba đường và giữ chi phí thấp nhất ở mỗi mốc. Kết quả đối chiếu riêng cho dữ liệu A–G trong slide.</p></details></article>
+<article id="rounds"><small>SLIDE 11–13 · WORKED SOLUTION</small><h2>Dạng 3 · Chọn activity để crash qua từng vòng</h2>
+<aside><b>Quy tắc.</b> Muốn dự án giảm một đơn vị, mỗi đường găng hiện tại đều phải giảm ít nhất một đơn vị. So sánh chi phí của các phương án thỏa điều kiện này. Một activity chung chỉ trả tiền một lần. Sau mỗi vòng tính lại độ dài các đường.</aside>
+<h3>Vòng 1 · 25 → 24</h3>
+<p>Đường găng A–D–F–G. Các lựa chọn còn rút được là A ($20), D ($25), F ($30). Chọn <b>A từ 3 xuống 2</b>. A nằm trên cả ba đường nên cả ba cùng giảm một đơn vị.</p>
+<div class="eq">Độ dài mới (ABEG, ACFG, ADFG) = (22, 23, 24)<br>Direct cost = $450 + $20 = $470</div>
+<h3>Vòng 2 · 24 → 23</h3>
+<p>A–D–F–G vẫn dài nhất. A đã chạm CT, G không rút được. So sánh D ($25) với F ($30). Chọn <b>D từ 11 xuống 10</b>. D còn có thể giảm thêm 3, nhưng phải dừng để kiểm tra vì A–C–F–G đã bắt kịp.</p>
+<div class="eq">Độ dài mới = (22, 23, 23)<br>Direct cost = $470 + $25 = $495</div>
+<h3>Vòng 3 · 23 → 22</h3>
+<p>Có hai đường găng A–C–F–G và A–D–F–G. A, F, G là các việc chung nhưng chỉ F còn rút được.</p>
+<table><tr><th>Phương án</th><th>Thời gian mới</th><th>Chi thêm</th></tr><tr><td>Chỉ D</td><td>23</td><td>$25</td></tr><tr><td>C và D</td><td>22</td><td>$30 + $25 = $55</td></tr><tr class="crit"><td>Chỉ F</td><td>22</td><td>$30</td></tr></table>
+<p>Chọn <b>F từ 5 xuống 4</b>. Chi thêm $30 một lần dù F tác động lên hai đường.</p>
+<div class="eq">Độ dài mới = (22, 22, 22)<br>Direct cost = $495 + $30 = $525</div>
+<h3>Vòng 4 · 22 → 21</h3>
+<p>Lúc này cả ba đường đều găng. A và G chung cho cả ba nhưng đều hết khả năng rút. F cũng đã hết.</p>
+<ul><li><b>ABEG</b> còn B ($40) hoặc E ($30). Chọn E từ 8 xuống 7.</li><li><b>ACFG</b> chỉ còn C. Rút C từ 10 xuống 9, trả $30.</li><li><b>ADFG</b> chỉ còn D. Rút D từ 10 xuống 9, trả $25.</li></ul>
+<div class="eq">Độ dài mới = (21, 21, 21)<br>Chi phí vòng này = $30 + $30 + $25 = $85<br>Direct cost = $525 + $85 = $610</div>
+<h3>Vì sao dừng ở 21 dù D vẫn còn rút được?</h3>
+<p>Đường A–C–F–G đã đạt 2 + 9 + 4 + 6 = <b>21</b>. Đây là tổng crash time của cả đường. Dù B, D hay E có ngắn đến đâu thì G vẫn phải chờ nhánh này. Vì đã đạt 21 với $610, ta có cả thời lượng tối thiểu lẫn direct cost thấp nhất để đạt mốc đó.</p>
+<details><summary>Nếu crash tất cả activity tới giới hạn?</summary><p>Tổng crash costs = 70 + 160 + 90 + 150 + 160 + 70 + 70 = $770. Ba đường lần lượt dài 18, 21 và 19. Dự án vẫn mất 21, tốn dư $160 so với phương án $610.</p></details></article>
+<article id="target"><small>SLIDE 14 · EXAM PRACTICE</small><h2>Dạng 4 · Đọc đề theo deadline và ngân sách</h2>
+<div class="wrap"><table class="num"><tr><th>Time</th><th>Crash thêm</th><th>Vòng này</th><th>Tích lũy</th><th>Direct cost</th></tr>
+<tr><td>25</td><td>—</td><td>—</td><td>$0</td><td>$450</td></tr><tr><td>24</td><td>A</td><td>$20</td><td>$20</td><td>$470</td></tr><tr><td>23</td><td>D</td><td>$25</td><td>$45</td><td>$495</td></tr><tr><td>22</td><td>F</td><td>$30</td><td>$75</td><td>$525</td></tr><tr><td>21</td><td>C, D, E</td><td>$85</td><td>$160</td><td>$610</td></tr></table></div>
+<p>Tự luyện theo bảng, giả sử chỉ rút theo đơn vị nguyên. Bấm mỗi câu để xem lời giải.</p>
+<details><summary>What is the minimum additional cost to finish by time 22?</summary><p>Additional = phần tăng so với mức gốc. 525 − 450 = <b>$75</b>. Nếu đề hỏi total direct cost, chọn $525.</p></details>
+<details><summary>How much more would it cost to move from 22 to 21?</summary><p>Điểm xuất phát là 22. Lấy 610 − 525 = <b>$85</b>. Mức $160 là chênh lệch từ 25 đến 21.</p></details>
+<details><summary>What is the shortest duration with an extra budget of $60?</summary><p>Trần direct cost = 450 + 60 = $510. Mốc 23 cần $495, mốc 22 cần $525. Chọn <b>23</b>, còn dư $15.</p></details>
+<details><summary>Can the project be completed in 20 units with unlimited funds?</summary><p>Không. Nhánh ACFG có tổng thời gian tối thiểu bằng 21. Muốn ngắn hơn cần thay đổi giả định, công nghệ hoặc logic mạng.</p></details></article>
+<article id="extra"><small>SLIDE 5–7, 14–15 · ĐỌC THÊM</small><h2>Dạng 5 · Cost–Duration Graph</h2>
+<details><summary>Mở phần có indirect cost · Ghi chú final cho phép bỏ qua</summary>
+<p>Với từng duration, cộng direct cost và indirect cost tương ứng. Trên đồ thị, trục ngang là thời lượng, trục đứng là chi phí. Điểm thấp nhất của đường Total cho biết thời lượng tối ưu về tổng chi phí.</p>
+<table class="num"><tr><th>Time</th><th>Direct</th><th>Indirect</th><th>Total</th></tr>
+<tr><td>25</td><td>450</td><td>400</td><td>850</td></tr><tr><td>24</td><td>470</td><td>350</td><td>820</td></tr><tr><td>23</td><td>495</td><td>300</td><td>795</td></tr><tr class="crit"><td>22</td><td>525</td><td>250</td><td>775</td></tr><tr><td>21</td><td>610</td><td>200</td><td>810</td></tr></table>
+<svg class="diagram" viewBox="0 0 410 250" role="img" aria-label="Tổng chi phí đạt cực tiểu $775 tại 22"><path d="M42 18V200H380 M42 120H380 M42 40H380" stroke="#bbc3d5" fill="none"/><g font-size="12" fill="#26395e"><text x="9" y="44">800</text><text x="9" y="124">400</text><text x="24" y="204">0</text><text x="52" y="218">21</text><text x="127" y="218">22</text><text x="202" y="218">23</text><text x="277" y="218">24</text><text x="352" y="218">25</text><text x="148" y="242">Duration</text></g>
+<g fill="none" stroke-width="3"><polyline points="60,38 135,45 210,41 285,36 360,30" stroke="#484bc1"/><polyline points="60,78 135,95 210,101 285,106 360,110" stroke="#08775e" stroke-dasharray="8 3"/><polyline points="60,160 135,150 210,140 285,130 360,120" stroke="#a55411" stroke-dasharray="3 4"/></g><circle cx="135" cy="45" r="5" fill="#484bc1"/><text x="110" y="29" font-size="13" fill="#484bc1">$775</text></svg>
+<p><b style="color:#484bc1">Total · Tím</b> / <b style="color:#08775e">Direct · Xanh</b> / <b style="color:#a55411">Indirect · Nâu</b></p>
+<p>Từ 22 xuống 21, direct cost tăng $85 còn indirect cost giảm $50. Tổng tăng $35. Do đó <b>minimum total cost = $775 tại 22</b>, trong khi <b>minimum duration = 21</b>.</p></details></article>
+<section id="theory"><small>02 · CONCEPT REVIEW / SLIDE 3–17</small><h2>Lý thuyết song ngữ</h2>
+<article><small>9.1 · RATIONALE FOR REDUCING PROJECT DURATION</small><h2>Vì sao cần rút ngắn dự án?</h2>
+<p><b>Crashing</b> là rút ngắn thời lượng so với cách thực hiện thông thường. Trong bài cost–duration, PM chọn hoạt động cần tăng cường hoặc thay đổi nguồn lực để đạt deadline với phần chi phí tăng thấp nhất.</p>
+<table class="tight"><tr><th>English cue</th><th>Tình huống</th></tr>
+<tr><td>Time-to-market pressure</td><td>Đưa sản phẩm ra thị trường trước đối thủ.</td></tr>
+<tr><td>Unforeseen delays</td><td>Bù lại thời gian đã mất do sự cố bất ngờ.</td></tr>
+<tr><td>Incentive contracts</td><td>Được thưởng nếu hoàn thành sớm.</td></tr>
+<tr><td>Imposed deadlines & contractual commitments</td><td>Ngày bàn giao do bên ngoài ấn định hoặc hợp đồng ràng buộc.</td></tr>
+<tr><td>Overhead costs</td><td>Giảm thời gian trả chi phí vận hành, giám sát.</td></tr>
+<tr><td>Reassign resources</td><td>Giải phóng người hoặc thiết bị để chuyển sang dự án khác.</td></tr></table></article>
+<article><small>9.2 · OPTIONS FOR ACCELERATING PROJECT COMPLETION</small><h2>Chọn cách tăng tốc theo nguồn lực</h2>
+<p>Ví dụ nhóm PhotoBooth cần ra mắt trước lễ. Thuê thêm tester để kiểm thử nhanh hơn là <b>crashing</b>. Bắt đầu kiểm thử từng module khi phần còn lại vẫn đang code là <b>fast tracking</b>.</p>
+<table><tr><th>Tiêu chí</th><th>Crashing</th><th>Fast tracking</th></tr>
+<tr><td>Cách làm</td><td>Đổi hoặc tăng nguồn lực để rút duration</td><td>Cho các công việc nối tiếp chồng lấn</td></tr>
+<tr><td>Keyword</td><td>Extra staff, overtime, cost slope</td><td>Overlap, parallel, start earlier</td></tr>
+<tr><td>Đánh đổi</td><td>Direct cost thường tăng</td><td>Có thể giữ nguyên nguồn lực, tăng nguy cơ rework (làm lại)</td></tr></table>
+<h3>Resources are not constrained · Có thể huy động thêm</h3>
+<ul><li><b>Add resources</b> · Thêm người, máy hoặc thiết bị. Chỉ hiệu quả nếu công việc chia được.</li><li><b>Outsource project work</b> · Thuê ngoài một phần việc để có thêm năng lực.</li><li><b>Schedule overtime</b> · Lên lịch tăng ca. Dùng kéo dài dễ gây mệt mỏi và sai sót.</li><li><b>Establish a core project team</b> · Lập nhóm nòng cốt chuyên trách để giảm việc chuyển qua lại giữa dự án.</li><li><b>Do it twice — fast and correctly</b> · Làm giải pháp tạm đáp ứng nhu cầu cấp bách, rồi hoàn thiện giải pháp lâu dài. Cần tính đủ công sức cho cả hai lượt.</li></ul>
+<h3>Resources are constrained · Nguồn lực bị giới hạn</h3>
+<ul><li><b>Improve project team efficiency</b> · Gỡ nút thắt phối hợp để cùng nhóm làm hiệu quả hơn.</li><li><b>Fast tracking</b> · Chồng lấn các phần việc có thể bắt đầu sớm. Nếu đầu vào thay đổi, phần đã làm có thể phải sửa.</li><li><b>Critical-chain management</b> · Xét cả phụ thuộc công việc lẫn giới hạn nguồn lực, quản lý khoảng đệm thời gian.</li><li><b>Reduce project scope</b> · Cắt hoặc dời deliverable ít ưu tiên theo thỏa thuận, ví dụ hoãn bộ sticker mới.</li><li><b>Compromise quality</b> · Hạ tiêu chuẩn của đầu ra còn giữ lại khi được phép. Phân biệt với cắt tính năng. Không tự hạ tiêu chuẩn bắt buộc.</li></ul></article>
+<article><small>9.3–9.5 · COSTS, ASSUMPTIONS & PRACTICAL CONSIDERATIONS</small><h2>Phân biệt chi phí và giả định</h2>
+<p><b>Direct cost · Chi phí trực tiếp</b> gắn với activity hoặc work package cụ thể. Ví dụ tiền công của đội lắp đặt, vật liệu, thiết bị và nhà thầu phụ cho hạng mục đó.</p>
+<p><b>Indirect cost · Chi phí gián tiếp</b> phục vụ toàn dự án, khó quy về một activity. Ví dụ giám sát chung, hành chính, lãi vay. Trong mô hình slide, thời gian kéo dài thì chi phí này tăng.</p>
+<h3>Five assumptions · Năm giả định ở slide 8</h3>
+<ol><li><b>Linear relationship</b> · Mỗi đơn vị rút thêm của cùng activity có cùng slope.</li><li><b>Normal time</b> · Dùng phương pháp hiệu quả với chi phí thấp trong điều kiện thường.</li><li><b>Crash time</b> · Giới hạn ngắn nhất khả thi trong thực tế.</li><li><b>Slope</b> · Chi phí tăng thêm cho một đơn vị thời gian rút được.</li><li><b>Feasible range</b> · Luôn giữ CT ≤ duration ≤ NT.</li></ol>
+<p><b>Practical considerations · Slide 16.</b> Kiểm tra crash time có thực tế không, chi phí có tăng đều không và việc được chọn có thật sự làm dự án ngắn hơn không. Nếu chi phí nhảy theo ca thuê máy, cần so sánh chi phí từng mức khả thi.</p>
+<aside><b>Network sensitivity · Độ nhạy của mạng.</b> Nhánh gần găng có thể bắt kịp khi rút nhánh dài nhất. Tại mốc 24, D còn rút được 4 nhưng ACFG chỉ kém ADFG một đơn vị. Vì vậy phải kiểm tra lại ngay sau khi rút D một đơn vị.</aside>
+<p><b>Common activity · Công việc chung.</b> Dù có thể rút một việc chung, vẫn phải so chi phí. Ví dụ tự luyện, việc chung tốn $70 còn hai việc riêng tốn $20 và $30. Nếu cả hai cách cùng giảm dự án đúng một đơn vị, chọn cặp $50.</p></article>
+<article><small>9.6 · WHAT IF COST, NOT TIME, IS THE ISSUE?</small><h2>Khi mục tiêu là cắt chi phí</h2>
+<p>Slide 17 đưa ra bốn lựa chọn. Chú ý động cơ trong câu hỏi vì thuê ngoài có thể phục vụ cả mục tiêu tiến độ lẫn chi phí.</p>
+<ul><li><b>Reduce project scope</b> · Giảm phạm vi có thỏa thuận.</li><li><b>Have the owner take on more responsibility</b> · Để chủ dự án đảm nhận thêm việc như đào tạo người dùng.</li><li><b>Outsource activities or the entire project</b> · Thuê ngoài nếu tổng chi phí phù hợp.</li><li><b>Brainstorm cost savings</b> · Cùng tìm cách tiết kiệm vật tư, nhân lực hoặc quy trình.</li></ul></article>
+<article><small>EXAM ENGLISH</small><h2>Khoanh đúng đại lượng đề hỏi</h2>
+<table><tr><th>Đề tiếng Anh</th><th>Cần tìm</th></tr>
+<tr><td>Crash by 2</td><td>Giảm đi 2 đơn vị</td></tr><tr><td>Crash to 2</td><td>Giảm còn 2 đơn vị</td></tr>
+<tr><td>Maximum possible reduction</td><td>NT − CT đối với một việc. Với toàn dự án, lấy thời gian gốc trừ thời gian tối thiểu.</td></tr>
+<tr><td>Least additional cost</td><td>Chi phí tăng tối thiểu so với mốc xuất phát</td></tr>
+<tr><td>Total direct cost</td><td>Direct cost gốc cộng phần tăng tích lũy</td></tr>
+<tr><td>Fully crashed activity</td><td>Activity đã chạm CT</td></tr>
+<tr><td>Shortest feasible duration</td><td>Thời gian ngắn nhất có thể đạt</td></tr>
+<tr><td>Optimum cost-time point</td><td>Mốc tổng chi phí thấp nhất trên đồ thị</td></tr></table>
+<p>Quiz có 24 câu concept và 6 câu tính nhanh, tiếng Anh kèm giải thích tiếng Việt. Không cần tính indirect cost.</p><a class="btn" href="quiz/">Làm 30 câu Chapter 7 →</a></article></section></main>
+<script>
+const el=id=>document.getElementById(id);
+function unit(){let d=+el('dur').value,x=70+62*(d-5),y=24+22*(d-5);el('dot').setAttribute('cx',x);el('dot').setAttribute('cy',y);el('guide').setAttribute('d','M57 '+y+'H'+x+'V151');el('durVal').textContent=d;el('unit').textContent='Rút '+(10-d)+' đơn vị · Chi thêm $'+(10-d)*80+' · Chi phí mới $'+(400+80*(10-d))}
+el('dur').oninput=unit;unit();
+const ids='ABCDEFG',nt=[3,6,10,11,8,5,6],limit=[1,2,1,4,2,1,0],slope=[20,40,30,25,30,30,0],paths=['ABEG','ACFG','ADFG'],best={};
+function solve(x){
+ let d=nt.map((n,i)=>n-x[i]),cost=x.reduce((s,v,i)=>s+v*slope[i],450),lengths=paths.map(path=>[...path].reduce((s,k)=>s+d[ids.indexOf(k)],0)),t=Math.max(...lengths);
+ return {d,cost,lengths,t,cp:paths.filter((_,i)=>lengths[i]===t)}
+}
+function enumerate(x){let i=x.length;if(i===7){let {t,cost}=solve(x);if(!best[t]||best[t].cost>cost)best[t]={cost,x};return}for(let v=0;v<=limit[i];v++)enumerate([...x,v])}
+enumerate([]);
+let current=25;
+const why=['Ban đầu chỉ ADFG dài nhất. So sánh A, D và F.','A giảm 1. Cả ba nhánh ngắn hơn nhưng ADFG vẫn dài nhất.','D giảm 1. Hai đường ACFG và ADFG cùng dài 23.','F giảm 1. Cả ba đường đều dài 22.','C, D, E mỗi việc giảm thêm 1. ACFG đã đạt giới hạn 21.'];
+el('steps').innerHTML=why.map((_,i)=>'<button onclick="preset('+i+')">'+(25-i)+'</button>').join('');
+el('edits').innerHTML=limit.slice(0,6).map((v,i)=>'<label>'+ids[i]+' <span>$'+slope[i]+' / đơn vị</span><select id="x'+i+'">'+Array.from({length:v+1},(_,j)=>'<option value="'+j+'">Rút '+j+' · còn '+(nt[i]-j)+'</option>').join('')+'</select></label>').join('');
+function preset(i){best[25-i].x.slice(0,6).forEach((v,k)=>el('x'+k).value=v);render()}
+function render(){
+ let x=limit.map((v,i)=>v?+el('x'+i).value:0),{d,cost,lengths,t,cp}=solve(x),gap=cost-best[t].cost;
+ current=t;el('time').textContent=t;el('delta').textContent='$'+(cost-450);el('total').textContent='$'+cost;
+ [...el('steps').children].forEach((b,i)=>{b.className=25-i===t&&!gap?'active':'';b.setAttribute('aria-pressed',b.className?'true':'false')});
+ el('paths').innerHTML=paths.map((p,i)=>'<div class="pathline '+(lengths[i]===t?'hot':'')+'"><span>'+[...p].join('–')+'</span><div class="track"><div style="width:'+lengths[i]*4+'%"></div></div><b>'+lengths[i]+'</b></div>').join('');
+ el('answer').textContent=gap?'Đường găng hiện tại: '+cp.join(', ')+'. Thử kiểm tra xem có khoản chi nào chưa giúp dự án hoàn thành sớm hơn.':why[25-t];
+ el('audit').textContent=gap?'Cùng thời lượng '+t+', có phương án $'+best[t].cost+'. Bạn đang chi dư $'+gap+'.':'Đã đạt direct cost thấp nhất ở mốc '+t+' với $'+cost+'.';
+ const xy=[[40,117],[155,33],[155,117],[155,201],[283,33],[283,161],[399,117]];
+ let svg='<defs>'+['#94a2bf','#08755f'].map((c,i)=>'<marker id="arr'+i+'" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="'+c+'"/></marker>').join('')+'</defs>';
+ for(let e of ['AB','AC','AD','BE','CF','DF','EG','FG']){
+ let [a,b]=[...e].map(k=>xy[ids.indexOf(k)]),hot=cp.some(p=>p.includes(e)),dx=b[0]-a[0],dy=b[1]-a[1],f=1/Math.max(dx/32,Math.abs(dy)/24);
+ svg+='<line x1="'+(a[0]+dx*f)+'" y1="'+(a[1]+dy*f)+'" x2="'+(b[0]-dx*f)+'" y2="'+(b[1]-dy*f)+'" stroke="'+(hot?'#08755f':'#94a2bf')+'" stroke-width="'+(hot?3:1.6)+'" marker-end="url(#arr'+Number(hot)+')"/>'}
+ xy.forEach(([u,v],i)=>{let h=cp.some(p=>p.includes(ids[i]));svg+='<rect x="'+(u-31)+'" y="'+(v-23)+'" width="62" height="46" rx="9" stroke="'+(h?'#08755f':'#a3afc9')+'" fill="'+(h?'#d5f4ec':'white')+'"/><text x="'+u+'" y="'+(v+6)+'" text-anchor="middle" font-size="16" font-weight="bold" fill="#142647">'+ids[i]+' · '+d[i]+'</text>'});
+ el('net').innerHTML=svg
+}
+el('edits').onchange=render;preset(0)
+</script></body></html>

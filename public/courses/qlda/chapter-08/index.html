@@ -1,0 +1,110 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IM1025 · Performance Evaluation</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:78px}body{margin:0;background:#f4f6fb;color:#1a2846;font:16px/1.65 system-ui,sans-serif}header{background:#162442;color:white}header div,main,nav{max-width:940px;margin:auto;padding:18px 24px}header div,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}a{color:#4347b0;text-decoration:none;font-weight:650}header a{color:white}nav{position:sticky;top:0;background:#f4f6fbf7;z-index:1;padding-block:10px;border-bottom:1px solid #d4dbee}button,select,.btn{font:600 15px system-ui;cursor:pointer;border:1px solid #c7d0e8;border-radius:10px;padding:11px;background:white;color:#26396c}.btn,.active{background:#474bc0;color:white;border:0}h1,h2,h3{line-height:1.28;letter-spacing:-.5px;margin:9px 0}h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(21px,3vw,27px)}h3{font-size:19px;margin-top:22px}small{color:#4e5890;letter-spacing:.7px;font-weight:700}article{background:white;border-radius:18px;border:1px solid #dde3ef;padding:clamp(16px,3vw,30px);margin:19px 0}p{margin:12px 0}aside,.eq{padding:14px 17px;margin:15px 0;border-radius:10px;background:#eef0ff}.eq{color:#115745;background:#e4f7f1;font-weight:650;font-variant-numeric:tabular-nums}.wrap{overflow-x:auto;margin:15px 0}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:9px;border-bottom:1px solid #dfe4f0}th{background:#eef1f9}td:first-child{font-weight:650}tr.crit{background:#e4f7f1}summary{cursor:pointer;color:#4146ae;font-weight:650}details{padding:14px 0;border-bottom:1px solid #dfe4f0}li{margin:7px 0}ul,ol{padding-left:22px}input{accent-color:#474bc0;max-width:100%}input[type=range]{width:100%;height:24px}input[type=number]{width:98px;font:inherit;padding:6px;border-radius:7px;border:1px solid #bac5de}.box{background:#f6f8fd;padding:16px;border-radius:12px;margin:16px 0}.box svg{display:block;width:100%;max-width:600px;margin:auto}#matrix td,#matrix th{text-align:center;padding:6px}#matrix td{border:2px solid white}.m0{background:#cef3df}.m1{background:#ffeaac}.m2{background:#fec9ca}.hit{outline:3px solid #26396c;outline-offset:-4px}.sub{color:#526282;font-size:14px}.jump{display:flex;gap:8px;flex-wrap:wrap}.jump a{padding:6px 10px;background:#e6eaf9;border-radius:9px;font-size:14px}.num td,.num th{text-align:center;white-space:nowrap}.col{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-weight:600}section{scroll-margin-top:6px}@media(max-width:600px){main,header div,nav{padding:12px}nav{font-size:14px;gap:4px}body{font-size:15px}td,th{padding:7px 5px}table{font-size:13px}article{padding:15px}.col{grid-template-columns:1fr}.btn,button,select{font-size:14px;padding:9px}.box{padding:11px}}@media print{nav,button,header,.jump{display:none}article{break-inside:auto}body{background:white}}
+#work input{width:70px} .bad{color:#a63725}.good{color:#12664b} .num input{font-size:16px} #work summary{padding:6px} .wrap{padding-bottom:5px} @media(max-width:390px){nav a,nav .btn{font-size:12px}}</style>
+<header><div><a href="../">← IM1025</a><b>Project Management for Engineers</b></div></header>
+<nav><a href="#calc">01 · Bài tính</a><a href="#theory">02 · Concept</a><a class="btn" href="quiz/">03 · Quiz 30 câu</a></nav>
+<main><small>CHAPTER 08 · FINAL REVIEW</small><h1>Performance Evaluation</h1>
+<p>Đo lường tiến độ và hiệu quả dự án. Ghi chú ở slide 1 nhấn mạnh việc lập báo cáo cho <b>một kỳ</b> và nhận xét từng công việc. Các mục 13.x là số mục theo giáo trình.</p>
+<div class="jump"><a href="#graph">Đọc đồ thị</a><a href="#camera">Digital Camera</a><a href="#work">Tự giải 7 kỳ</a><a href="#index">Các chỉ số</a><a href="#forecast">Dự báo</a><a href="#red">Red Octopus</a></div>
+<section id="calc"><article id="graph"><small>01 · SLIDES 11–19</small><h2>Đọc ba đường trên đồ thị Earned Value</h2>
+<p>Đến hôm nay, kế hoạch yêu cầu làm được khối lượng trị giá 100. Nhóm mới làm được 90 nhưng đã chi 120. Đặt cả ba con số tại cùng một <b>status date</b> (ngày chốt báo cáo).</p>
+<ul><li><b>PV · Planned Value</b> = 100. Theo kế hoạch, đáng lẽ làm được bao nhiêu tính theo đơn giá ngân sách?</li><li><b>EV · Earned Value</b> = 90. Khối lượng thực sự hoàn thành đáng giá bao nhiêu theo chính đơn giá đó?</li><li><b>AC · Actual Cost</b> = 120. Thực chi cho phần đã làm là bao nhiêu?</li></ul>
+<div class="eq">Cost variance · CV = EV − AC = 90 − 120 = −30<br>Schedule variance · SV = EV − PV = 90 − 100 = −10</div>
+<p>Luôn đặt EV trước. So với tiền đã chi thì thiếu 30, tức vượt chi phí cho phần đã làm. So với kế hoạch thì thiếu khối lượng trị giá 10. SV tính bằng tiền nên chưa suy ra trễ bao nhiêu ngày.</p>
+<h3>Bốn hình ở slide 19</h3><p>Nhìn từ cao xuống thấp ở vạch thời điểm báo cáo. Thử chọn dấu trước khi mở từng hình.</p>
+<details><summary>Trên trái · AC &gt; PV &gt; EV</summary>EV thấp nhất ⇒ CV âm, SV âm. Over budget and behind schedule · vượt chi phí và chậm tiến độ.</details>
+<details><summary>Trên phải · AC &gt; EV &gt; PV</summary>CV âm, SV dương. Over budget but ahead of schedule · tốn hơn nhưng làm vượt kế hoạch.</details>
+<details><summary>Dưới trái · EV &gt; AC &gt; PV</summary>CV dương, SV dương. Under budget and ahead of schedule · tiết kiệm và vượt tiến độ.</details>
+<details><summary>Dưới phải · PV &gt; EV &gt; AC</summary>CV dương, SV âm. Under budget but behind schedule · tiết kiệm trên phần đã làm nhưng đang chậm.</details></article>
+<article id="camera"><small>02 · SLIDES 20–29 · DIGITAL CAMERA PROTOTYPE</small><h2>Ending Period 7 · Lập báo cáo một kỳ</h2>
+<p>Đơn vị $000, tức 30 là $30,000. Mỗi task có một work package. <b>BAC · Budget at Completion</b> là ngân sách toàn bộ công việc. Bảng slide 23 phân bổ ngân sách theo lịch bắt đầu sớm.</p>
+<h3>Bước 1 · Cộng PV đến hết kỳ 7</h3><div id="base" class="wrap"></div>
+<p>Đọc hàng C từ kỳ 1 tới 7 được 0 + 0 + 20 + 30 + 30 + 20 + 0 = <b>100</b>. Riêng kỳ 7, C không có ngân sách mới nhưng vẫn giữ 100 đã lên kế hoạch. E mới đến phần 30 trong tổng 120. F tới kỳ 10 mới bắt đầu.</p>
+<aside><b>During period 7</b> chỉ lấy cột 7 là 30. <b>Through / ending period 7</b> lấy lũy kế 170 + 30 = 200. BAC của dự án là 320. Đừng cộng các dòng lũy kế của nhiều kỳ với nhau.</aside>
+<h3>Bước 2 · Tính EV, lấy AC từ đề</h3>
+<div class="eq">EV(C) = % complete × BAC(C) = 90% × 100 = 90<br>AC(C) = 120 theo báo cáo lũy kế</div>
+<p>Nếu đề cho chi phí từng kỳ, cộng đến ngày chốt. C đã chi 110 đến kỳ 6 và chi thêm 10 ở kỳ 7. Task hoàn tất giữ nguyên EV bằng BAC, kể cả khi AC cao hơn BAC.</p>
+<h3>Bước 3 · Trừ và nhận xét từng task</h3>
+<p>C có CV = 90 − 120 = −30 và SV = 90 − 100 = −10. Viết trong bài thi bằng tiếng Anh như sau.</p>
+<aside lang="en">Task C is 90% complete. It is $30,000 over budget for the work performed and $10,000 behind schedule in earned value terms.</aside>
+<div class="wrap"><table><tr><th>Task</th><th>EV</th><th>AC</th><th>PV</th><th>CV</th><th>SV</th><th>Comment</th></tr>
+<tr><td>A</td><td>20</td><td>30</td><td>20</td><td>−10</td><td>0</td><td>Finished, over budget</td></tr>
+<tr><td>B</td><td>15</td><td>20</td><td>15</td><td>−5</td><td>0</td><td>Finished, over budget</td></tr>
+<tr><td>C</td><td>90</td><td>120</td><td>100</td><td>−30</td><td>−10</td><td>Over budget, behind schedule</td></tr>
+<tr><td>D</td><td>35</td><td>60</td><td>35</td><td>−25</td><td>0</td><td>Finished, over budget</td></tr>
+<tr><td>E</td><td>0</td><td>0</td><td>30</td><td>0</td><td>−30</td><td>Not started, behind schedule</td></tr>
+<tr><td>F</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>Not due yet</td></tr>
+<tr class="crit"><td>Total</td><td>160</td><td>230</td><td>200</td><td>−70</td><td>−40</td><td>Over budget, behind schedule</td></tr></table></div>
+<p><b>E và F</b> đều có CV = 0 vì chưa làm, chưa chi. E đáng lẽ đã làm 30 nên bị chậm. F chưa tới hạn bắt đầu. Với D, SV trở về 0 khi đã hoàn tất dù kỳ 5 từng chậm. Muốn biết ngày kết thúc thực tế có trễ hay không, kiểm tra tracking Gantt.</p>
+<h3>Bước 4 · Rollup — tổng hợp lên cấp dự án</h3>
+<p>EV = 20 + 15 + 90 + 35 = 160. AC = 30 + 20 + 120 + 60 = 230. PV = 20 + 15 + 100 + 35 + 30 = 200.</p><div class="eq">CV = 160 − 230 = −70 &nbsp; · &nbsp; SV = 160 − 200 = −40</div>
+<p>Kiểm tra chéo theo slide 29. C và E đóng góp −10 và −30 vào SV. C vượt chi nhiều nhất, còn E thiếu nhiều khối lượng nhất so với kế hoạch. Kiểm tra nguyên nhân E chưa bắt đầu và các công việc tiền nhiệm trước khi đề xuất tăng người.</p></article>
+<article id="work"><small>THỰC HÀNH · SLIDES 23–26</small><h2>Tự lập một status report</h2><p>Chọn kỳ, tra <a href="#base">bảng PV</a> rồi điền ba ô cho task đang chọn. Dùng đơn vị nghìn USD. Kỳ 3 ghi B hoàn thành 33% làm tròn từ ⅓, nên dùng EV = 5 như slide.</p>
+<div class="row"><label>Kỳ <select id="period" onchange="setup()"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label><label>Task <select id="task" onchange="render()"></select></label></div>
+<div id="practice"></div></article>
+<article id="index"><small>03 · SLIDES 30–33</small><h2>Phân biệt hiệu suất và tỷ lệ hoàn thành</h2>
+<p>Vẫn dùng kỳ 7. Tính chỉ số từ tổng dự án, tránh lấy trung bình các tỷ số của task. Mẫu bằng 0 thì ghi N/A.</p>
+<div class="eq">CPI = EV / AC = 160 / 230 ≈ 0.696<br>SPI = EV / PV = 160 / 200 = 0.80<br>PCIB = EV / BAC = 160 / 320 = 0.50</div>
+<ul><li><b>Cost Performance Index</b> · Mỗi $1 chi ra tạo khoảng $0.70 giá trị theo ngân sách. CPI &lt; 1 là over budget.</li><li><b>Schedule Performance Index</b> · Đã làm được 80% phần đáng lẽ phải làm tới nay. SPI &lt; 1 là behind schedule.</li><li><b>Percent Complete Index, budget basis</b> · Mới hoàn thành 50% toàn dự án tính theo trọng số ngân sách. Cùng tử EV, khác mẫu số.</li></ul>
+<p>CPI và SPI bằng 1 là đạt kế hoạch, lớn hơn 1 là thuận lợi. Đối với CV và SV, mốc so sánh là 0. Kỳ 3 có CPI = 66/90 ≈ 0.73 nhưng SPI = 66/60 = 1.10, tức vượt chi nhưng đi trước kế hoạch.</p>
+<details><summary>Management Reserve Index · MRI = CV / MR</summary>Ví dụ bổ sung theo công thức slide 30. Nếu management reserve (dự phòng quản lý) là 100, MRI = −70/100 = −0.70. Mức vượt chi tương đương 70% quỹ. Giữ dấu âm theo slide, cần kiểm tra sổ quỹ để biết số đã thực rút.</details>
+<details><summary>Quy tắc ghi nhận EV · Một gói trị giá 40 đã bắt đầu, mới làm 30%</summary><p><b>0/100</b> ghi 0 đến khi xong, rồi ghi đủ 40. <b>50/50</b> ghi 20 khi bắt đầu, thêm 20 khi xong. Hai cách này tiện cho gói ngắn, nhỏ.</p><p><b>Percent complete</b> cho 0.3 × 40 = 12. Nếu dùng <b>weighted monitoring gates</b> (mốc kiểm chứng có trọng số), phải xét bằng chứng nghiệm thu. Ví dụ quy định chỉ ghi nhận theo mốc 25%, 75%, 100% thì vừa qua mốc đầu chỉ được 10.</p></details></article>
+<article id="forecast"><small>04 · SLIDES 34–36</small><h2>Dự báo chi phí khi hoàn thành</h2>
+<p><b>Estimate to Complete (ETC)</b> là chi phí cần thêm. <b>Estimate at Completion (EAC)</b> gồm cả phần đã chi. Đọc giả thiết trước khi chọn công thức.</p>
+<h3>Current efficiency continues · Giữ hiệu suất hiện tại</h3><ol><li>Giá trị còn phải làm = BAC − EV = 320 − 160 = 160.</li><li>Đổi giá trị thành chi phí bằng cách chia cho CPI. ETC = 160 / (160/230) = 230.</li><li>EAC<sub>f</sub> = AC + ETC = 230 + 230 = <b>460</b>. Có thể rút gọn thành BAC / CPI khi dùng CPI lũy kế chưa làm tròn.</li><li><b>Variance at Completion</b> · VAC = BAC − EAC = 320 − 460 = −140. Nếu hiệu suất giữ nguyên, dự báo vượt $140,000 khi xong. Hiện tại mới vượt $70,000 theo CV.</li></ol>
+<h3>Revised estimate · Có dự toán mới cho phần còn lại</h3>
+<p>Ví dụ bổ sung, chuyên gia ước tính cần thêm 180. EAC<sub>re</sub> = AC + ETC<sub>re</sub> = 230 + 180 = <b>410</b>. Khi đó VAC = −90. <b>PCIC</b> (percent complete index based on actual costs) = AC / EAC = 230/410 ≈ 56.10% chi phí dự kiến đã dùng. Nếu chọn dự báo 460 thì PCIC = 50%.</p>
+<h3>To stay within budget · Muốn giữ BAC ban đầu</h3>
+<div class="eq">TCPI = (BAC − EV) / (BAC − AC)<br>= (320 − 160) / (320 − 230) = 160 / 90 ≈ 1.78</div>
+<p><b>To Complete Performance Index</b> là hiệu suất cần đạt từ giờ. Chỉ còn 90 để tạo 160 giá trị, tức mỗi $1 phải tạo $1.78 so với $0.70 hiện tại. Nếu còn ngân sách và TCPI &lt; 1, làm với hiệu suất 1 sẽ còn dư. Nếu AC ≥ BAC mà vẫn còn việc, ngân sách đã hết hoặc bị vượt.</p></article>
+<article id="red"><small>05 · SLIDE 37 · MONTHLY STATUS REPORT</small><h2>Red Octopus · Đọc báo cáo tháng</h2><p>Đơn vị USD. PV = 588,240, EV = 566,064, AC = 596,800, BAC = 1,051,200 và EAC ghi trong báo cáo là 1,090,640.</p>
+<ol><li>SV = 566,064 − 588,240 = <b>−22,176</b>. CV = 566,064 − 596,800 = <b>−30,736</b>. Dự án chậm và vượt chi. Mốc trễ khoảng 25 ngày đến từ thông tin lịch trong báo cáo.</li><li>CPI = 566,064 / 596,800 ≈ 0.9485. SPI = 566,064 / 588,240 ≈ 0.9623.</li><li>PCIB = 566,064 / 1,051,200 ≈ 53.85%. PCIC = 596,800 / 1,090,640 ≈ 54.72%.</li><li>VAC theo EAC đã cho = 1,051,200 − 1,090,640 = <b>−39,440</b>.</li></ol>
+<aside><b>Vì sao slide còn có EAC<sub>f</sub> khác?</b> Dùng CPI hiển thị 0.95 vào công thức đầy đủ được 596,800 + 485,136 / 0.95 ≈ 1,107,469, dự báo vượt 56,269. Giữ CPI chính xác đến cuối được khoảng 1,108,278. Khi đề cho sẵn CPI, dùng đúng số đề cho. Khi tự tính, giữ số trong máy đến bước cuối.</aside></article></section>
+<section id="theory"><small>CONCEPT REVIEW · 13.1–13.8</small><h2>Lý thuyết Anh – Việt</h2>
+<article><h3>Monitoring & control · Theo dõi và kiểm soát (3–10)</h3>
+<p><b>Monitoring information system</b> xác định dữ liệu cần thu, người phụ trách, cách thu, tần suất, phương pháp phân tích và người nhận báo cáo. Thu dữ liệu quá thường xuyên cũng tốn thời gian và chi phí.</p>
+<p><b>Progress report</b> nêu việc đã làm từ lần trước, tình trạng schedule / cost / scope, xu hướng lũy kế, vấn đề cũ đã giải quyết, vấn đề mới và corrective actions (hành động khắc phục) dự kiến.</p>
+<div class="eq">Set a baseline → Measure → Compare → Take action</div><p>Chốt kế hoạch chuẩn → đo thực tế → so sánh và tìm nguyên nhân lệch → chọn biện pháp điều chỉnh. Ví dụ E chưa khởi động, cần kiểm tra đầu vào C trước khi quyết định tăng nguồn lực.</p>
+<ul><li><b>Tracking Gantt chart</b> · Biểu đồ thanh so lịch gốc với tiến độ thực tế của từng việc, thường dùng nhất.</li><li><b>Schedule control chart</b> · Theo dõi độ lệch thời điểm kế hoạch và thực tế trên đường găng qua nhiều lần đo.</li><li><b>Milestone schedule</b> · Lịch các mốc chính cho bên liên quan cần cái nhìn tổng quan.</li></ul></article>
+<article><h3>Earned Value Management · Quản lý giá trị thu được (11–33)</h3>
+<p>EVM được Bộ Quốc phòng Mỹ phát triển từ thập niên 1960, kết hợp scope (phạm vi), schedule (tiến độ) và resources (nguồn lực). Chỉ nhìn AC thấp hơn PV có thể tưởng tiết kiệm, trong khi nhóm chưa làm đủ khối lượng.</p>
+<ol><li><b>Define work</b> · WBS chia sản phẩm bàn giao thành work packages, gắn trách nhiệm, nguồn lực và ngân sách.</li><li><b>Schedule work and resources</b> · Dùng mạng công việc để xếp lịch và phân bổ nguồn lực.</li><li><b>Time-phased budget</b> · Phân bổ chi phí lao động, thiết bị và vật liệu theo thời điểm dự kiến tạo giá trị. Cộng gói việc lên cost account rồi lên baseline để đo tiến độ và dự trù dòng tiền.</li><li><b>Collect AC and measure EV</b> · Thu thực chi và xác nhận khối lượng theo cùng ngày chốt.</li><li><b>Compute variances</b> · Tính CV, SV rồi tổng hợp theo sản phẩm (WBS) hoặc đơn vị phụ trách (OBS). Tránh cộng hai lần cùng chi phí.</li></ol>
+<p><b>Critical path</b> · SV gộp không cho biết việc nào nằm trên đường găng. Một việc có slack đi trước có thể che mất một việc găng bị chậm. Đọc thêm lịch mạng và tracking Gantt.</p></article>
+<article><h3>Forecasting & other control issues · Dự báo và kiểm soát thay đổi (34–40)</h3>
+<p><b>Revised estimate</b> dựa trên đánh giá mới của người phụ trách khi điều kiện thay đổi. <b>Trend forecast</b> ngoại suy CPI lũy kế khi phần việc còn lại tương tự. Đối chiếu với TCPI để đánh giá khả năng giữ ngân sách.</p>
+<p><b>Technical performance</b> · Đúng hạn và trong ngân sách vẫn có thể không đạt yêu cầu kỹ thuật. Theo dõi tiêu chí nghiệm thu song song với EVM.</p>
+<p><b>Scope creep</b> · Nhiều yêu cầu nhỏ chưa qua kiểm soát cộng dồn thành tăng phạm vi. Ghi nhận yêu cầu, đánh giá ảnh hưởng rồi xin phê duyệt.</p>
+<p><b>Baseline change</b> · Cân nhắc khi giữ kế hoạch cũ chắc chắn dẫn tới thất bại, thay đổi đem lại cải thiện đáng kể hoặc khách hàng yêu cầu và đồng ý trả phí. Lưu lịch sử, cập nhật baseline và communication plan sau phê duyệt. Tránh sửa chuẩn chỉ để xóa variance bất lợi.</p></article></section>
+<article><small>FINAL PRACTICE</small><h2>24 câu tình huống và 6 câu tính nhanh</h2><p>Đề tiếng Anh, giải thích tiếng Việt kèm số slide. Luyện tập để xem đáp án ngay hoặc thi thử rồi ôn lại câu sai.</p><a class="btn" href="quiz/">Bắt đầu MCQ →</a></article></main>
+<script>
+const el=id=>document.getElementById(id),names='ABCDEF',sum=a=>a.reduce((x,y)=>x+y,0)
+const plan=[[10,10],[0,0,5,10],[0,0,20,30,30,20],[0,0,15,10,10],[0,0,0,0,0,0,30,40,50],[0,0,0,0,0,0,0,0,0,10,20]]
+const reports=[
+[[50,10]],[[100,30]],[[100,30],[100/3,10],[20,30],[60,20]],
+[[100,30],[100,20],[50,70],[80,30]],[[100,30],[100,20],[60,100],[80,50]],
+[[100,30],[100,20],[80,110],[100,60]],[[100,30],[100,20],[90,120],[100,60],[0,0],[0,0]]]
+const series=Array.from({length:11},(_,i)=>sum(plan.map(p=>p[i]||0)))
+function table(head,rows){return '<table class="num"><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+el('base').innerHTML=table(['Task','BAC',...series.map((_,i)=>i+1)],[...plan.map((p,i)=>[names[i],sum(p),...series.map((_,j)=>p[j]||'·')]),['PV kỳ',320,...series],['Lũy kế','—',...series.map((_,i)=>sum(series.slice(0,i+1)))]])
+const signed=v=>'<b class="'+(v<0?'bad':v>0?'good':'')+'">'+(v>0?'+':'')+v+'</b>'
+function data(k){return reports[k-1].map(([pct,ac],i)=>{
+const bac=sum(plan[i]),pv=sum(plan[i].slice(0,k)),ev=Math.round(pct*bac/100)
+return [names[i],bac,Math.round(pct)+'%',ev,ac,pv,ev-ac,ev-pv]})}
+function setup(){
+let rows=data(+el('period').value)
+el('task').innerHTML=rows.map(r=>'<option>'+r[0]+'</option>').join('')
+el('task').value=rows[Math.min(2,rows.length-1)][0];render()}
+function comment(ev,ac,pv){
+if(!ev&&!ac)return pv?'Not started, behind schedule · Chưa bắt đầu, đã chậm.':'Not due yet · Chưa đến kỳ thực hiện.'
+return (ev<ac?'Over budget · Vượt chi':ev>ac?'Under budget · Tiết kiệm':'On budget · Đúng chi phí')+' / '+(ev<pv?'Behind schedule · Chậm':ev>pv?'Ahead of schedule · Vượt tiến độ':'On schedule · Đủ khối lượng kế hoạch')}
+function render(){
+const k=+el('period').value,rows=data(k),[name,b,p,v,a,l,c,s]=rows[names.indexOf(el('task').value)]
+const totals=[3,4,5,6,7].map(i=>sum(rows.map(r=>r[i])))
+const [V,A,L]=totals
+el('practice').innerHTML='<div class="box"><b>'+name+' · BAC '+b+' · Complete '+p+' · AC '+a+'</b><p>PV = '+plan[names.indexOf(name)].slice(0,k).filter(Boolean).join(' + ').concat(l?'':'0')+' = '+l+'</p><div class="row">'+['EV','CV','SV'].map(id=>'<label>'+id+' <input type="number" id="'+id+'"></label>').join('')+'<button class="btn" onclick="check('+[v,c,s].join(',')+')">Chấm</button></div><p role="status" id="feedback"></p></div>'+
+'<details><summary>Giải task '+name+' và xem toàn kỳ '+k+'</summary><p>EV = '+(k===3&&name==='B'?'⅓':p)+' × '+b+' = '+v+'<br>CV = '+v+' − '+a+' = '+signed(c)+'<br>SV = '+v+' − '+l+' = '+signed(s)+'</p><b>'+comment(v,a,l)+'</b><div class="wrap">'+table(['Task','BAC','Done','EV','AC','PV','CV','SV'],[...rows,['Tổng',320,'—',...totals]].map(r=>r.map((x,i)=>i>5?signed(x):x)))+'</div><p>BAC tổng tính cả công việc tương lai. '+comment(V,A,L)+'</p><div class="eq">CPI = '+V+'/'+A+' ≈ '+(V/A).toFixed(3)+' · SPI = '+V+'/'+L+' ≈ '+(V/L).toFixed(3)+' · PCIB = '+V+'/320 ≈ '+(V/320*100).toFixed(2)+'%</div></details>'}
+function check(...answers){
+el('feedback').textContent=['EV','CV','SV'].map((id,i)=>id+' '+(el(id).value===''?'chưa nhập':el(id).valueAsNumber===answers[i]?'✓':['xem lại % × BAC','xem lại EV − AC','xem lại EV − PV'][i])).join(' · ')}
+setup()
+</script></html>

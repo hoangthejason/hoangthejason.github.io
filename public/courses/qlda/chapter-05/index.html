@@ -1,0 +1,65 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IM1025 · Project Schedule</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#192544;font:16px/1.6 system-ui,sans-serif}header{background:#172444;color:white}header div,main{max-width:900px;margin:auto;padding:20px}header div,nav,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}header a{color:white}a{color:#4146b4;font-weight:650;text-decoration:none}article{background:white;padding:clamp(14px,4vw,32px);border-radius:18px;margin:20px 0;border:1px solid #dfe5f0}h1,h2{line-height:1.25;margin:8px 0 14px;letter-spacing:-.6px}small{color:#515990;font-weight:bold;letter-spacing:1px}button,.btn{cursor:pointer;background:#edf0fc;color:#303b8c;border:none;padding:11px 13px;border-radius:10px;font:600 14px system-ui}.btn,button.on{background:#484bc1;color:white}nav{justify-content:start}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}td,th{padding:7px 4px;text-align:center;border-bottom:1px solid #e1e6ee}th{background:#edf0fa}tr.cp{background:#e0f6ec;color:#105e46;font-weight:700}.wrap{overflow:auto}aside{background:#edf0ff;padding:15px;border-radius:12px;margin:18px 0}summary{cursor:pointer;color:#39439e;font-weight:bold}details{padding:12px 0;border-bottom:1px solid #e2e7ef}.g{display:grid;grid-template-columns:24px 1fr 56px;gap:5px;align-items:center;font-size:13px;margin:5px 0}.line{background:#f1f3fb;border-radius:4px}.bar{background:#808ad3;height:15px;border-radius:4px}.c{background:#108069}.end{text-align:right}input{max-width:100%;accent-color:#484bc1}@media(max-width:540px){main{padding:12px}table{font-size:12px}td,th{padding:6px 3px}h1{font-size:29px}h2{font-size:22px}}
+</style>
+<header><div><a href="../">← IM1025</a><a href="quiz/">Quiz lý thuyết →</a></div></header>
+<main><small>CHAPTER 05 · BÀI TÍNH</small><h1>Developing a Project Schedule</h1>
+<p>Học theo thứ tự từ Gantt đến AON, sau đó mới xử lý lag. Ghi chú slide 2 loại AOA và tính Slack trong AON. Slack của bài Gantt vẫn được giữ theo slide 8.</p>
+<article><small>01 · SLIDE 3–8</small><h2>Đặt thanh Gantt vào đúng tuần</h2>
+<p>Đọc từng dòng từ trên xuống. Nếu công việc cần nhiều đầu vào, đợi đầu vào cuối cùng. Một thanh từ mốc 0 đến 2 chiếm tuần 1 và 2. Việc kế tiếp bắt đầu ở mốc 2, tức đầu tuần 3.</p>
+<p>Ở slide 8, D chờ A và B nên bắt đầu tại max(5, 3) = 5. F chờ C, D và E nên bắt đầu tại max(13, 12, 7) = 13. F dài 4, G dài 5. Dự án kết thúc ở tuần 22.</p>
+<aside><b>Slack trên Gantt</b> là khoảng có thể dịch một công việc sang phải mà dự án vẫn kịp hạn, cho phép dịch cả các việc phụ thuộc. D phải xong trước khi F chạy ở mốc 13 nên được bắt đầu muộn nhất ở 13 − 7 = 6. B chỉ cần xong ở mốc 6, vì thế B có thể trễ 6 − 3 = 3 tuần. Nếu yêu cầu giữ nguyên ngày bắt đầu của D thì B chỉ trễ được 5 − 3 = 2 tuần.</aside>
+<p>Thử tăng thời lượng B từ 3 lên 6 rồi 7 tuần trong bảng dưới. Quan sát thời điểm đường găng thay đổi.</p></article>
+<article><small>02 · SLIDE 16–28, 42–43</small><h2>Tính hai lượt trên AON</h2>
+<p><b>Forward Pass</b> đi xuôi. ES là lúc sớm nhất có thể bắt đầu, EF là lúc sớm nhất có thể kết thúc. ES = max(EF của các việc ngay trước), EF = ES + thời lượng. Việc đầu có ES = 0.</p>
+<p><b>Backward Pass</b> đi ngược. LF là lúc muộn nhất được kết thúc, LS là lúc muộn nhất được bắt đầu. LF = min(LS của các việc ngay sau), LS = LF − thời lượng. Nếu đề không cho deadline riêng, mọi việc cuối dùng chung LF bằng thời gian dự án.</p>
+<p><b>Critical Path</b> tìm bằng cách lần ngược từ điểm kết thúc theo những nhánh quyết định mốc bắt đầu của công việc tiếp theo. Khi hai nhánh cùng quyết định, giữ cả hai. Các bài dưới dùng Finish-to-Start với lag 0.</p>
+<nav id="tabs"></nav><h3 id="title"></h3><div class="row"><label id="control">Thời lượng <b id="activity"></b> <input id="duration" type="range" min="1" max="20"> <output id="val"></output></label><button onclick="choose(ix)">Đặt lại số gốc</button></div>
+<p id="res"></p><div id="bars"></div><p><small>XANH LỤC · CRITICAL &nbsp; / &nbsp; TÍM · NONCRITICAL</small></p>
+<div class="wrap"><table id="tbl"></table></div><p id="hint"></p>
+<details><summary>Slide 26 · Automated Warehouse, H phải đợi ai?</summary><p>G xong tại 70, E tại 85 và F tại 50. H chờ đủ ba, nên ES = 85 và EF = 85 + 15 = 100. Khi đi ngược, C phải kịp cả E lẫn F. LS của E là 35, LS của F là 70 nên LF của C bằng 35.</p></details>
+<details><summary>Slide 42 · Tại sao D được phép kết thúc ở 16?</summary><p>D xong sớm ở 7, E ở 16. Cả hai nối tới Finish, nên Finish phải lấy max(7,16). Khi đi ngược, D và E cùng có LF = 16. Do D dài 1, LS của D là 15. Đường B → E quyết định thời gian dự án.</p></details>
+<details><summary>Slide 43 · Xử lý hai chỗ nhập nhánh</summary><p>D và E xong ở 8 và 9 nên G chạy từ 9 đến 15. F xong ở 10 nhưng H vẫn phải đợi G, rồi chạy từ 15 đến 18. Đi ngược từ H, LS của G là 9 và LS của F là 10. E dài 4 nên LS của E là 5. C phải xong trước cả E và F nên LF của C là min(5,10) = 5.</p></details>
+</article>
+<article><small>03 · SLIDE 34–39</small><h2>Laddering và bốn kiểu lag</h2>
+<p>Slide 35 chia việc đào rãnh, đặt ống và lấp đất thành ba đoạn. Đặt ống đoạn 1 có thể bắt đầu khi đào xong đoạn 1. Ví dụ tự luyện với ba đội riêng, mỗi đội mất một ngày cho một đoạn. Làm tuần tự mất 9 ngày. Làm gối đầu mất 3 ngày cho đoạn đầu và thêm 1 ngày cho mỗi đoạn sau, tổng 5 ngày.</p>
+<p>Gọi A là việc trước và B là việc sau. Chữ thứ nhất chọn mốc của A, chữ thứ hai chọn mốc của B. S là Start, F là Finish. L là khoảng cách tối thiểu.</p>
+<table><tr><th>Loại</th><th>Điều kiện</th><th>Ví dụ</th></tr>
+<tr><td>FS</td><td>Sᵦ ≥ Fₐ + L</td><td>Gửi đơn → nhận hàng</td></tr>
+<tr><td>SS</td><td>Sᵦ ≥ Sₐ + L</td><td>Code → Test</td></tr>
+<tr><td>FF</td><td>Fᵦ ≥ Fₐ + L</td><td>Prototype → Testing</td></tr>
+<tr><td>SF</td><td>Fᵦ ≥ Sₐ + L</td><td>Testing → Documentation</td></tr></table>
+<p>Slide 37 dùng hai quan hệ SS + 3. Nếu đào bắt đầu tại 0 thì đặt ống sớm nhất ở 3 và lấp đất ở 6. Mốc 6 chỉ là lúc bắt đầu lấp. Muốn tính lúc hoàn thành phải biết thời lượng lấp.</p></article>
+<article><small>04 · SLIDE 44–45</small><h2>Combination lags · Vì sao ra 43?</h2>
+<p>Với nhiều mũi tên, xét riêng ràng buộc đi vào Start và Finish. Slide 45 cho phép công việc có khoảng chờ giữa hai mốc.</p>
+<table><tr><th>Việc</th><th>Thời lượng</th><th>ES</th><th>EF</th><th>LS</th><th>LF</th></tr>
+<tr><td>A</td><td>15</td><td>0</td><td>15</td><td>0</td><td>15</td></tr>
+<tr><td>B</td><td>5</td><td>10</td><td>18</td><td>13</td><td>18</td></tr>
+<tr><td>C</td><td>2</td><td>18</td><td>20</td><td>18</td><td>20</td></tr>
+<tr><td>D</td><td>8</td><td>25</td><td>33</td><td>25</td><td>33</td></tr>
+<tr><td>E</td><td>5</td><td>24</td><td>29</td><td>25</td><td>30</td></tr>
+<tr><td>F</td><td>10</td><td>33</td><td>43</td><td>33</td><td>43</td></tr></table>
+<p><b>A → B.</b> SS + 10 cho ES của B bằng 10. FF + 3 yêu cầu B kết thúc từ 15 + 3 = 18 trở đi. Lấy EF = max(10 + 5, 18) = 18. Mốc 18 đã là Finish của B. Cộng 5 thêm lần nữa sẽ dẫn đến đáp án 48 ở phần ghi tay.</p>
+<p><b>B → C → D, E.</b> C chạy 18–20. D có FS + 5 nên bắt đầu 25. E có FS + 4 nên chạy 24–29. D phải kết thúc sau E ít nhất 3 đơn vị. EF của D = max(25 + 8, 29 + 3) = 33.</p>
+<p><b>D → F.</b> F chạy 33–43. Đi ngược, D phải xong ở 33 nên E phải xong trước hoặc đúng 33 − 3 = 30. C phải xong ở min(25 − 5, 25 − 4) = 20. B có thể bắt đầu muộn tới 18 − 5 = 13 nhưng bắt buộc xong ở 18.</p>
+<aside><b>A → B (finish only) → C → D → F.</b> Nếu đề bắt buộc B làm liên tục đúng 5 đơn vị thì xếp B từ 13 đến 18. Khi điền bảng theo slide 45 vẫn ghi ES = 10, EF = 18.</aside></article>
+<article><small>05 · SLIDE 40–41</small><h2>Hammock Activity</h2><p>Đo khoảng thời gian giữa hai mốc đã chọn trên network. Trong slide 41, G bao phủ từ lúc A xong ở 5 đến lúc F xong ở 13. Duration của G = 13 − 5 = <b>8</b>. Nếu F kết thúc ở 15 và A không đổi thì G dài 10. Đừng cộng thời lượng các nhánh song song.</p>
+<a class="btn" href="quiz/">Làm 25 câu lý thuyết →</a></article></main>
+<script>
+const sets=[
+['Slide 3–6','2 3 2 4 4 3 5 2','- - A B C C DE FG','F','tuần'],
+['Slide 8','5 3 8 7 7 4 5','- - A AB - CDE F','B','tuần'],
+['Warehouse','10 5 25 20 50 15 35 15','- A A B C C D GEF','F','ngày'],
+['Bài 1 · 42','2 4 2 1 12','- - AB C B','D','đơn vị'],
+['Bài 2 · 43','3 4 2 4 4 5 6 3','- - A B C C DE FG','D','đơn vị']];
+let ix=1;const el=k=>document.getElementById(k),r=el('duration');
+function choose(i){ix=i;let [name,d,p,key]=sets[i];el('tabs').innerHTML=sets.map((s,j)=>'<button class="'+(i===j?'on':'')+'" onclick="choose('+j+')">'+s[0]+'</button>').join('');el('activity').textContent=key;r.max=+d.split(' ')[key.charCodeAt(0)-65]+15;r.value=d.split(' ')[key.charCodeAt(0)-65];calc()}
+function calc(){let [name,d,p,key,u]=sets[ix],a={},paths=[];el('val').textContent=r.value+' '+u;
+d.split(' ').forEach((t,i)=>{let id='ABCDEFGH'[i],pre=[...p.split(' ')[i].replace('-','')],w=id===key?+r.value:+t,es=Math.max(0,...pre.map(k=>a[k].ef));a[id]={id,pre,w,es,ef:es+w}});
+let list=Object.values(a),T=Math.max(...list.map(x=>x.ef));for(let x of [...list].reverse()){x.lf=Math.min(T,...list.filter(y=>y.pre.includes(x.id)).map(y=>y.ls));x.ls=x.lf-x.w;x.cp=x.es===x.ls}
+function trace(x,s){let path=x.id+(s?' → '+s:'');if(!x.pre.length)paths.push(path);for(let k of x.pre)if(a[k].ef===x.es)trace(a[k],path)}
+list.filter(x=>x.ef===T).forEach(x=>trace(x,''));el('res').innerHTML='<b>'+T+' '+u+'</b> · '+paths.join(' / ');el('bars').innerHTML=list.map(x=>'<div class="g"><b>'+x.id+'</b><div class="line"><div class="bar '+(x.cp?'c':'')+'" style="margin-left:'+100*x.es/T+'%;width:'+100*x.w/T+'%"></div></div><span class="end">'+x.es+'–'+x.ef+'</span></div>').join('');
+el('tbl').innerHTML='<tr>'+['ID','Trước','Dur','ES','EF','LS','LF',...(ix<2?['Slack']:[])].map(t=>'<th>'+t+'</th>').join('')+'</tr>'+list.map(x=>'<tr class="'+(x.cp?'cp':'')+'">'+[x.id,x.pre.join(',')||'–',x.w,x.es,x.ef,x.ls,x.lf,...(ix<2?[x.ls-x.es]:[])].map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('');
+el('hint').textContent=list.filter(x=>x.pre.length>1).map(x=>'ES('+x.id+') = max('+x.pre.map(k=>a[k].ef).join(', ')+') = '+x.es).join(' · ')}
+r.oninput=calc;choose(1)
+</script></html>

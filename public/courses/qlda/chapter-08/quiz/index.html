@@ -1,0 +1,412 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IM1025 • Performance Evaluation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#192544;font:15px/1.5 system-ui,sans-serif}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #d6dce9;background:white;border-radius:11px;padding:10px 15px;font-weight:550}button:hover{border-color:#5662da}button:disabled{opacity:.42;cursor:default}header{background:#172444;color:white}header>div,main{max-width:1150px;margin:auto;padding:20px 28px}.row,header>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header b{letter-spacing:1px}header span{color:#cbd5ff;font-size:14px}i{display:inline-block;background:#b8f6d6;color:#182441;padding:4px 10px;border-radius:7px;font-style:normal;margin-right:12px}h1{font-size:clamp(26px,4vw,36px);letter-spacing:-1.3px;margin:3px 0 0}small,.muted{color:#596684;font-size:13px}small{font-weight:700;letter-spacing:1.3px}.top{margin:9px 0 23px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}article,aside{border:1px solid #e0e5ef;background:white;border-radius:20px;padding:27px;box-shadow:0 5px 18px #21325906}aside{padding:22px}h2{font-size:21px;line-height:1.45;margin:21px 0;font-weight:640;letter-spacing:-.3px}.tag{background:#eef0ff;color:#454bbb;padding:5px 10px;border-radius:7px;font-size:13px;font-weight:650}.hard{background:#fff1db;color:#99510a}.option{width:100%;text-align:left;display:flex;align-items:center;gap:14px;margin:10px 0;font-weight:480;padding:14px;line-height:1.45}.option b{flex:none;background:#edf0f7;width:32px;height:32px;display:grid;place-items:center;border-radius:8px}.primary,.chosen b,.grid .chosen{background:#4c50cb;color:white;border-color:#4c50cb}.chosen{background:#f1f2ff;border-color:#4c50cb}.good,.grid .good{background:#e0f6ec;color:#106146;border-color:#72c5a5}.bad,.grid .bad{background:#ffedec;color:#a12c34;border-color:#f39f9f}.option:disabled{opacity:1}.ex{padding:16px;border-radius:12px;margin:18px 0}.ex p{margin:7px 0}.nav{margin-top:24px;padding-top:18px;border-top:1px solid #e7eaf2}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:18px 0}.grid button{position:relative;font-size:13px;border-radius:8px;padding:7px 0}.grid .here{outline:2px solid #4c50cb;outline-offset:1px}.flag:after{content:"";position:absolute;right:2px;top:2px;border:4px solid #f5a623;border-radius:100%}.star{color:#9a5400;background:#fff6dc}.track{height:7px;background:#e8ebf5;margin:13px 0;border-radius:8px;overflow:hidden}.track div{background:#5357d4;height:100%}.full{width:100%;margin-top:13px}summary{cursor:pointer;font-weight:700}footer{padding:22px 0}.plain{background:transparent;border:0;color:#464cb5;padding:7px}.result{font-size:38px;font-weight:750;color:#494fc8}.stat{padding:10px 0;border-bottom:1px solid #eee}dialog{border:0;border-radius:18px;padding:26px;color:inherit;max-width:min(410px,92vw)}dialog::backdrop{background:#14244780}details{margin-top:12px}
+@media(max-width:840px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:repeat(10,1fr)}header>div,main{padding:15px}.top{margin:0 0 15px}article,aside{padding:17px}h2{font-size:18px}.option{padding:11px;gap:10px}header span{font-size:12px}.nav button{padding:10px}.grid button{min-height:36px}}
+@media(max-width:510px){.grid{grid-template-columns:repeat(5,1fr)}header span{display:none}.tag{font-size:12px}button,select{font-size:14px}}
+</style>
+<header><div><b><i>08</i> IM1025</b><a style="color:white" href="../">← Bài học</a><b id="clock">00:00</b></div></header>
+<main><div class="row top"><div><small>CHAPTER 08 &nbsp; / &nbsp; QUIZ</small><h1>Performance Evaluation</h1></div><div class="row"><select aria-label="Chế độ" id="mode"><option value="0">Luyện tập</option><option value="1">Thi thử</option></select><button onclick="reset()">Làm mới</button></div></div>
+<div class="layout"><article id="card"></article><aside id="side"></aside></div><footer class="muted" id="note"></footer></main>
+<dialog id="ask"><p id="promptText"></p><div class="row"><button onclick="ask.close()">Hủy</button><button class="primary" id="yes">Xác nhận</button></div></dialog>
+<script>
+const Q=[
+ {
+  "t": 1,
+  "q": "A dashboard receives weekly cost data and monthly progress estimates. What should the PM fix before interpreting CPI?",
+  "opts": [
+   "Align cost and progress to a common status date",
+   "Replace actual costs with approved budgets",
+   "Average the last four CPI readings",
+   "Use the latest cost with the oldest EV"
+  ],
+  "e": "EV và AC phải cùng phạm vi và ngày chốt. Nếu AC đã cập nhật còn EV chưa cập nhật, CPI dễ bị thấp giả tạo.",
+  "h": true
+ },
+ {
+  "t": 1,
+  "q": "A report shows current variances but the sponsor cannot tell whether recovery is working. What should be added?",
+  "opts": [
+   "Cumulative trends and the outcomes of prior corrective actions",
+   "A longer list of approved deliverables",
+   "The original organization chart",
+   "A new baseline for every reporting cycle"
+  ],
+  "e": "Một ảnh chụp hiện tại không nói được tình hình đã cải thiện chưa. Cần xu hướng và kết quả xử lý vấn đề kỳ trước.",
+  "h": false
+ },
+ {
+  "t": 1,
+  "q": "The team has measured actual progress against an established baseline but has not yet evaluated deviations. What comes next?",
+  "opts": [
+   "Compare actual results with the baseline",
+   "Approve a revised scope",
+   "Replace the baseline with actual results",
+   "Select a recovery action immediately"
+  ],
+  "e": "Sau khi đo phải so với chuẩn, đánh giá sai lệch rồi mới chọn hành động khắc phục.",
+  "h": false
+ },
+ {
+  "t": 1,
+  "q": "A supervisor wants original and actual task bars side by side. Which display best fits?",
+  "opts": [
+   "Tracking Gantt chart",
+   "Milestone-only schedule",
+   "Cost account matrix",
+   "Cumulative CPI curve"
+  ],
+  "e": "Tracking Gantt đặt lịch gốc và tình trạng thực hiện từng việc cạnh nhau. Milestone schedule chỉ tóm tắt mốc.",
+  "h": false
+ },
+ {
+  "t": 1,
+  "q": "Executives at a remote site need only key handoff dates. Which report minimizes detail while preserving their decision points?",
+  "opts": [
+   "Milestone schedule",
+   "Detailed work package register",
+   "Time-phased labor ledger",
+   "Activity-level cost variance chart"
+  ],
+  "e": "Các điểm bàn giao là milestones. Lịch mốc đủ cho người chỉ quan tâm những thời điểm quyết định.",
+  "h": false
+ },
+ {
+  "t": 1,
+  "q": "A planner wants a time series of differences between scheduled and actual dates on the critical path. Which tool directly addresses this?",
+  "opts": [
+   "Schedule control chart",
+   "Cost performance index",
+   "WBS dictionary",
+   "Management reserve log"
+  ],
+  "e": "Control chart trong phần theo dõi thời gian vẽ độ lệch lịch trên đường găng. CPI phản ánh chi phí.",
+  "h": false
+ },
+ {
+  "t": 2,
+  "q": "Actual spending is below planned value. Which missing figure determines whether the work performed is under budget?",
+  "opts": [
+   "Earned value",
+   "Remaining slack",
+   "Management reserve",
+   "Planned finish date"
+  ],
+  "e": "AC thấp hơn PV có thể do làm ít. Muốn biết chi phí cho phần đã làm có tốt không phải so EV với AC.",
+  "h": false
+ },
+ {
+  "t": 2,
+  "q": "A supplier is prepaid in March for work scheduled to earn value in May. Under the planned-work approach, when does its PV belong?",
+  "opts": [
+   "May, when the work is scheduled",
+   "March, when cash is transferred",
+   "The date the customer pays the project",
+   "The first date CPI is reported"
+  ],
+  "e": "PV gắn với thời điểm dự kiến tạo giá trị. Lịch thanh toán tiền có thể khác lịch thực hiện.",
+  "h": false
+ },
+ {
+  "t": 2,
+  "q": "A WBS and work package budgets exist. Which input is still needed to distribute those budgets across periods?",
+  "opts": [
+   "A schedule of work and resources",
+   "The final actual cost",
+   "A completed variance report",
+   "A list of historical CPI values"
+  ],
+  "e": "Cần lịch công việc và nguồn lực để biết ngân sách của mỗi gói phân bổ vào những kỳ nào.",
+  "h": false
+ },
+ {
+  "t": 2,
+  "q": "At the status line, AC is above EV and EV is above PV. Which diagnosis is correct?",
+  "opts": [
+   "Over budget and ahead of schedule",
+   "Under budget and behind schedule",
+   "Over budget and behind schedule",
+   "Under budget and ahead of schedule"
+  ],
+  "e": "EV − AC âm nhưng EV − PV dương. Có thể làm được nhiều hơn kế hoạch với chi phí cao hơn giá trị tạo ra.",
+  "h": true
+ },
+ {
+  "t": 2,
+  "q": "A critical task is late but aggregate SV is positive. How can both be true?",
+  "opts": [
+   "Early noncritical work can offset the missing value",
+   "Positive SV proves every critical task is early",
+   "SV excludes noncritical tasks",
+   "A positive SV measures unused critical-path days"
+  ],
+  "e": "SV cộng theo tiền của mọi task. Việc ngoài đường găng vượt kế hoạch có thể che độ trễ trên đường găng.",
+  "h": true
+ },
+ {
+  "t": 2,
+  "q": "An activity has a budget of $80,000, is 35% complete and has cost $34,000. Using percent complete, what is CV?",
+  "opts": [
+   "−$6,000",
+   "+$6,000",
+   "−$12,000",
+   "+$46,000"
+  ],
+  "e": "EV = 0.35 × 80,000 = 28,000. CV = 28,000 − 34,000 = −6,000. Không lấy toàn bộ BAC trừ AC.",
+  "h": false
+ },
+ {
+  "t": 3,
+  "q": "The schedule allocates 20, 30, 30 and 20 to C in periods 3–6. At the end of period 5, C has earned 60. What is SV?",
+  "opts": [
+   "−20",
+   "+30",
+   "−40",
+   "+20"
+  ],
+  "e": "Cộng đến hết kỳ 5 được PV = 20 + 30 + 30 = 80. SV = 60 − 80 = −20. Số 30 chỉ là PV riêng kỳ 5.",
+  "h": true
+ },
+ {
+  "t": 3,
+  "q": "A finished task has EV equal to cumulative PV at the review date. What can the reviewer safely conclude?",
+  "opts": [
+   "Its current SV is zero, but its actual finish date needs separate verification",
+   "It must have finished exactly on the original date",
+   "It necessarily finished under budget",
+   "It never had negative SV"
+  ],
+  "e": "Khi EV và PV cùng bằng BAC, SV trở về 0. Muốn xác nhận ngày hoàn tất phải xem lịch thực tế.",
+  "h": true
+ },
+ {
+  "t": 3,
+  "q": "Tasks E and F both have zero EV and AC. E has positive PV and F has no planned work yet. Which comment is defensible?",
+  "opts": [
+   "E is behind and F is not yet due",
+   "Both are cost-efficient because AC is zero",
+   "Both are on schedule because CV is zero",
+   "F is behind because its SPI is zero"
+  ],
+  "e": "E thiếu phần khối lượng đã lên lịch. Với F, SPI = 0/0 không xác định. Chưa có cơ sở kết luận hiệu suất chi phí của cả hai.",
+  "h": true
+ },
+ {
+  "t": 3,
+  "q": "The same cost accounts appear once by deliverable and once by department. How should the PM obtain project CV?",
+  "opts": [
+   "Sum each account once along either complete breakdown",
+   "Add both breakdown totals together",
+   "Average the departmental CPIs",
+   "Include only accounts with negative CV"
+  ],
+  "e": "WBS và OBS là hai góc nhìn cùng dữ liệu. Cộng cả hai làm sai lệch gấp đôi.",
+  "h": true
+ },
+ {
+  "t": 3,
+  "q": "Task X has EV 40 and AC 50. Task Y has EV 10 and AC 5. What is project CPI to two decimals?",
+  "opts": [
+   "0.91",
+   "1.40",
+   "1.10",
+   "0.80"
+  ],
+  "e": "Cộng EV được 50, AC được 55. CPI = 50/55 ≈ 0.91. Trung bình hai CPI riêng cho 1.40 là sai.",
+  "h": true
+ },
+ {
+  "t": 4,
+  "q": "SPI is 0.80 and PCIB is 0.50. What is the best interpretation?",
+  "opts": [
+   "Half of total budgeted work is earned and 80% of planned-to-date work is earned",
+   "80% of the full scope is finished and half the cash is spent",
+   "The project is 20 calendar days late",
+   "Half of planned-to-date work has been earned"
+  ],
+  "e": "SPI so EV với PV đến hiện tại. PCIB so EV với BAC toàn dự án. Hai mẫu số trả lời hai câu hỏi khác nhau.",
+  "h": true
+ },
+ {
+  "t": 4,
+  "q": "A package has started but has not passed final acceptance. Which rule grants half its budget solely because work began?",
+  "opts": [
+   "50/50 rule",
+   "0/100 rule",
+   "Weighted gates requiring acceptance evidence",
+   "Physical percent complete"
+  ],
+  "e": "50/50 ghi một nửa khi bắt đầu và nửa còn lại khi hoàn tất. Mức này không phải ước lượng tiến độ vật lý.",
+  "h": false
+ },
+ {
+  "t": 4,
+  "q": "A short inspection earns nothing until its signed report is delivered. Which rule matches this requirement?",
+  "opts": [
+   "0/100 rule",
+   "50/50 rule",
+   "Elapsed time allocation",
+   "Proportional cost allocation"
+  ],
+  "e": "0/100 chỉ ghi toàn bộ EV khi gói hoàn thành. Chi tiền hoặc dành thời gian chưa đủ để ghi EV.",
+  "h": false
+ },
+ {
+  "t": 4,
+  "q": "Engineers repeatedly report 95% completion without passing required tests. Which EV method best ties further credit to verified results?",
+  "opts": [
+   "Percent complete with weighted monitoring gates",
+   "Treat spending as physical progress",
+   "Grant full EV at the planned finish date",
+   "Increase PV when tests fail"
+  ],
+  "e": "Weighted gates gắn quyền ghi nhận giá trị với mốc có bằng chứng kỹ thuật, hạn chế đánh giá chủ quan.",
+  "h": true
+ },
+ {
+  "t": 4,
+  "q": "Management wants the fraction of the latest estimated final cost already spent. Which metric should it request?",
+  "opts": [
+   "PCIC = AC / EAC",
+   "PCIB = EV / BAC",
+   "CPI = EV / AC",
+   "SPI = EV / PV"
+  ],
+  "e": "Already spent chỉ AC. Latest estimated final cost là EAC. PCIB đo tỷ lệ giá trị đã làm trên ngân sách gốc.",
+  "h": false
+ },
+ {
+  "t": 4,
+  "q": "CV is −24 and management reserve is 80. Using the signed convention in the lecture, what is MRI?",
+  "opts": [
+   "−0.30",
+   "+0.30",
+   "−3.33",
+   "+0.70"
+  ],
+  "e": "MRI = CV/MR = −24/80 = −0.30. Mức vượt tương đương 30% dự phòng, công thức vẫn giữ dấu âm.",
+  "h": false
+ },
+ {
+  "t": 5,
+  "q": "A new production process makes past efficiency unrepresentative. Engineers provide a fresh estimate for all remaining work. Which forecast uses it directly?",
+  "opts": [
+   "AC + revised ETC",
+   "BAC divided by historical CPI",
+   "AC + BAC",
+   "EV + revised ETC"
+  ],
+  "e": "Dùng EACre khi chuyên gia đánh giá lại việc còn lại. Khoản đã chi là AC, không phải EV.",
+  "h": false
+ },
+ {
+  "t": 5,
+  "q": "BAC is 320, EV is 160 and AC is 230. If cumulative cost efficiency continues, what is forecast EAC?",
+  "opts": [
+   "460",
+   "390",
+   "230",
+   "320"
+  ],
+  "e": "CPI = 160/230. ETC = (320 − 160)/(160/230) = 230. Cộng thêm AC = 230 được 460. Phương án 390 giả sử phần còn lại đạt CPI bằng 1.",
+  "h": true
+ },
+ {
+  "t": 5,
+  "q": "A manager asks how much budgeted value each remaining dollar must earn to meet the original budget. Which index answers that question?",
+  "opts": [
+   "TCPI based on BAC",
+   "Cumulative CPI",
+   "Schedule performance index",
+   "Actual-cost percent complete index"
+  ],
+  "e": "TCPI hướng về phần còn lại. CPI lũy kế cho biết hiệu suất đã đạt trong quá khứ.",
+  "h": false
+ },
+ {
+  "t": 5,
+  "q": "The team has spent the entire BAC and still has unfinished scope. How should it interpret BAC-based TCPI?",
+  "opts": [
+   "The denominator is zero and the original budget allows no further spending",
+   "TCPI is zero so recovery is easy",
+   "TCPI equals the current CPI",
+   "TCPI is one because all funding is spent"
+  ],
+  "e": "BAC − AC bằng 0 trong khi BAC − EV dương. Không có tỷ số hữu hạn để hoàn thành phần còn lại bằng ngân sách còn lại.",
+  "h": true
+ },
+ {
+  "t": 5,
+  "q": "BAC is $500,000 and the latest EAC is $545,000. What is VAC?",
+  "opts": [
+   "−$45,000",
+   "+$45,000",
+   "−$545,000",
+   "+$500,000"
+  ],
+  "e": "VAC = BAC − EAC = −45,000. Đây là mức vượt dự báo lúc kết thúc, khác CV tại ngày chốt.",
+  "h": false
+ },
+ {
+  "t": 6,
+  "q": "A project has favorable cost and schedule indexes but its prototype fails a required load test. What should the PM examine first?",
+  "opts": [
+   "Technical performance against acceptance criteria",
+   "Whether positive SV can offset the failed test",
+   "Whether a higher BAC would certify compliance",
+   "Whether reporting less frequently raises quality"
+  ],
+  "e": "CPI và SPI không chứng minh sản phẩm đáp ứng yêu cầu kỹ thuật. Cần kiểm tra tiêu chí nghiệm thu và xử lý lỗi.",
+  "h": false
+ },
+ {
+  "t": 6,
+  "q": "Several small unapproved features have accumulated. A customer now offers to fund one more feature. What is the best response?",
+  "opts": [
+   "Assess cumulative impact and process the funded change through approval before revising the baseline",
+   "Rewrite past baseline values to erase all overruns",
+   "Automatically include every feature because one is funded",
+   "Ignore scope changes until final delivery"
+  ],
+  "e": "Nhiều yêu cầu nhỏ tích lũy là scope creep. Khách hàng trả phí là lý do xem xét thay đổi, vẫn cần đánh giá, phê duyệt và thông báo.",
+  "h": true
+ }
+];
+const topics=['','Monitoring & control','Earned value','Status reports','Indexes & EV rules','Forecasting','Other control issues'],slides=['','3–10','11–19','20–29','30–33','34–37','38–40'],letters='ABCD',all=Q.map((_,i)=>i),key='im1025ch8.v1';
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fresh(ids,m){return {ids,mode:m,i:0,a:{},f:{},order:Q.map(()=>shuffle([0,1,2,3])),sec:0,end:false,summary:false}}
+let s=fresh(all,0),persist=true;
+try{s=JSON.parse(localStorage.getItem(key))||s}catch{persist=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{persist=false}}
+const answered=id=>s.a[id]!=null,correct=id=>s.a[id]===0,wrong=()=>s.ids.filter(id=>!correct(id)),count=()=>s.ids.filter(answered).length;
+function confirmDo(t,cb){promptText.textContent=t;yes.onclick=()=>{ask.close();cb()};ask.showModal()}
+function start(ids,m){s=fresh(ids,m);draw(true)}
+function reset(){confirmDo('Bắt đầu lại 30 câu với thứ tự câu và đáp án mới? Tiến độ hiện tại sẽ được thay thế.',()=>start(shuffle([...all]),s.mode))}
+mode.onchange=()=>{let m=+mode.value;mode.value=s.mode;if(!count()&&!s.end){s.mode=m;draw()}else confirmDo('Đổi chế độ sẽ bắt đầu lại lượt hiện tại. Tiếp tục?',()=>start([...s.ids],m))}
+function go(i){s.i=i;s.summary=false;draw(true)}
+function pick(v){let id=s.ids[s.i];if(s.end||(!s.mode&&answered(id)))return;s.a[id]=v;draw()}
+function mark(){let k=s.ids[s.i];s.f[k]=!s.f[k];draw()}
+function finish(){confirmDo('Đã trả lời '+count()+'/'+s.ids.length+' câu. Câu bỏ trống tính là chưa đúng. Nộp bài?',()=>{s.end=s.summary=true;draw(true)})}
+function time(){clock.textContent=(s.end?'Đã nộp · ':'')+String(Math.floor(s.sec/60)).padStart(2,'0')+':'+String(s.sec%60).padStart(2,'0')}
+setInterval(()=>{if(!s.end&&!document.hidden){s.sec++;time();if(s.sec%5===0)save()}},1000)
+function draw(scroll=false){
+save();time();mode.value=s.mode;
+let n=s.ids.length,i=s.i,id=s.ids[i],q=Q[id],show=s.end||(!s.mode&&answered(id)),a=s.a[id],o=s.order[id],k=n-wrong().length,flags=s.ids.filter(j=>s.f[j]),left=n-count();
+if(s.summary){
+card.innerHTML=`<small>KẾT QUẢ · ${n} CÂU</small><div class="result">${k}/${n} · ${Math.round(k/n*100)}%</div><p>${k} đúng &nbsp; · &nbsp; ${count()-k} sai &nbsp; · &nbsp; ${left} bỏ trống</p>`+topics.map((name,t)=>{let ids=s.ids.filter(j=>Q[j].t===t);return ids.length?`<div class="row stat"><b>${name}</b><span>${ids.filter(correct).length} / ${ids.length}</span></div>`:''}).join('')+`<div class="row nav"><button onclick="go(0)">Xem lời giải</button>${k<n?'<button class="primary" onclick="start(wrong(),0)">Luyện lại '+(n-k)+' câu chưa đúng</button>':'<button class="primary" onclick="reset()">Luyện lượt mới</button>'}</div>`
+}else{
+card.innerHTML=`<div class="row"><div><b>Câu ${i+1} / ${n}</b> &nbsp; <span class="tag ${q.h?'hard':''}">Vận dụng${q.h?' cao':''}</span></div><button class="${s.f[id]?'star':'plain'}" onclick="mark()">${s.f[id]?'★ Đã ghim':'☆ Ghim'}</button></div>
+<h2 lang="en">${q.q}</h2>`+o.map((v,j)=>`<button lang="en" class="option ${show&&v===0?'good':a===v?show?'bad':'chosen':''}" aria-pressed="${a===v}" onclick="pick(${v})" ${show?'disabled':''}><b>${letters[j]}</b><span>${q.opts[v]}${show&&v===0?' ✓':show&&a===v?' ✕':''}</span></button>`).join('')+
+(show?`<div class="ex ${correct(id)?'good':'bad'}" role="status"><b>${correct(id)?'Chính xác':answered(id)?'Chưa đúng':'Bỏ trống'} · Đáp án ${letters[o.indexOf(0)]}</b><p>${q.e}</p><div class="muted">${topics[q.t]} · Slide ${slides[q.t]}</div></div>`:`<div class="muted">${s.mode?'Có thể đổi đáp án trước khi nộp.':'Chọn một đáp án để xem giải thích ngay.'}</div>`)+
+`<div class="row nav"><button onclick="go(${i-1})" ${i?'':'disabled'}>← Trước</button><a class="plain" href="#side">Danh sách</a>${i<n-1?'<button class="primary" onclick="go('+(i+1)+')">Tiếp →</button>':s.end?'<button class="primary" onclick="s.summary=true;draw(true)">Kết quả</button>':'<button class="primary" onclick="finish()">Nộp bài</button>'}</div>`
+}
+side.innerHTML=`<div class="row"><b>${s.end?'Đúng':'Đã trả lời'}</b><b>${s.end?k:count()} / ${n}</b></div><div class="track"><div style="width:${100*(s.end?k:count())/n}%"></div></div><div class="row muted"><span>${left} bỏ trống</span><span>★ ${flags.length} đã ghim</span></div><div class="grid">`+s.ids.map((j,l)=>`<button class="${s.end||(!s.mode&&answered(j))?correct(j)?'good':'bad':answered(j)?'chosen':''} ${s.f[j]?'flag':''} ${i===l&&!s.summary?'here':''}" onclick="go(${l})">${l+1}</button>`).join('')+'</div>'+
+(s.end?'<button class="full primary" onclick="s.summary=true;draw(true)">Xem kết quả</button>':(left?'<button class="full" onclick="go(s.ids.findIndex(j=>!answered(j)))">Đến câu bỏ trống</button>':'')+'<button class="primary full" onclick="finish()">Nộp bài</button>')+
+(flags.length?'<button class="full" onclick="nextFlag()">Đến câu đã ghim</button>':'')+
+'<details><summary>Phạm vi ôn tập</summary>'+topics.map((v,t)=>t?'<p class="muted">'+v+' ('+Q.filter(q=>q.t===t).length+')</p>':'').join('')+'</details>';
+note.textContent=(persist?'Tự lưu trên trình duyệt này. ':'Trình duyệt đang chặn lưu tiến độ. ')+'Đồng hồ đếm thời gian khi mở trang. Dùng A–D để chọn, ← → để chuyển câu.';
+if(scroll)window.scrollTo(0,0)
+}
+function nextFlag(){for(let d=1;d<=s.ids.length;d++){let j=(s.i+d)%s.ids.length;if(s.f[s.ids[j]])return go(j)}}
+document.onkeydown=e=>{if(ask.open||s.summary||e.target===mode||e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;let j=letters.indexOf(e.key.toUpperCase());if(j>=0)pick(s.order[s.ids[s.i]][j]);if(e.key==='ArrowRight'&&s.i<s.ids.length-1)go(s.i+1);if(e.key==='ArrowLeft'&&s.i)go(s.i-1)}
+draw()
+</script></html>

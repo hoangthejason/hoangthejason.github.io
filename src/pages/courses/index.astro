@@ -35,6 +35,14 @@ const courses = Object.entries(groups).sort(([left], [right]) =>
             meta="Ôn thi · Giáo trình 2021" />
         </div>
       </section>
+      <section>
+        <h2 class="text-2xl font-semibold">QLDA</h2>
+        <div class="mt-4" lang="vi">
+          <PostCard href="/courses/qlda/" title="Quản lý dự án cho kỹ sư"
+            description="Chương 4–8 · Bài tập tương tác, lý thuyết song ngữ và 165 câu trắc nghiệm tiếng Anh có giải thích tiếng Việt."
+            meta="IM1025 · Ôn thi cuối kỳ" />
+        </div>
+      </section>
       {courses.map(([course, entries]) => (
         <section>
           <h2 class="text-2xl font-semibold">{course}</h2>
