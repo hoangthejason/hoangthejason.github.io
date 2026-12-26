@@ -124,7 +124,7 @@ function review(ids){
  return ids.map(id=>{const x=questions[id];return `<hr><strong>${x.q}</strong><p>Bạn chọn · ${x.options[state.errors[id]]}<br>Đáp án · ${x.answer}</p>${x.why} <a href="#bai-${x.topic}">Bài ${chapter}.${x.topic}</a>`}).join('')
 }
 function render(){
- const hash=location.hash.slice(1),t=Math.max(0,routes.indexOf(hash.split('-')[0]));
+ const hash=location.hash.slice(1),t=Math.max(0,routes.indexOf(hash.replace(/^bai-[1-6]$/, 'bai')));
  nav.innerHTML=tags.map((s,i)=>`<button class="${i===(hash==='lam'?routes.indexOf('quiz'):t)?'active':''}" onclick="go('${routes[i]}')">${s}</button>`).join('');
  if(hash==='lam')question();
  else if(!t)lesson(/^bai-[1-6]$/.test(hash)?+hash.at(-1):state.last);
