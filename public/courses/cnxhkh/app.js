@@ -1,16 +1,16 @@
-const selected=Number(new URLSearchParams(location.search).get('chuong'));
-const chapter=[2,3,4,5,6,7].includes(selected)?selected:1;
+const selected=new URLSearchParams(location.search).get('chuong');
+const chapter=/^[0-7]$/.test(selected)?Number(selected):1;
 const content=updatedChapters[chapter] || phase2[chapter];
 const topics=content.lessons || lessons;
 const questions=content.questions?content.questions.split('\n').map((row,id)=>{
  const [topic,q,answer,b,c,d,why]=row.split('|');
  return {id,topic,q,answer,supplement:chapter===3&&[28,29,44].includes(id),options:[answer,b,c,d],why,level:id<15?1:id<35?2:3};
 }):bank;
-document.querySelectorAll('.chapters a')[chapter-1].setAttribute('aria-current','page');
+document.querySelectorAll('.chapters a')[chapter].setAttribute('aria-current','page');
 {
  document.title='CNXHKH · '+content.title;
  document.querySelector('h1').textContent=content.title;
- document.querySelector('.hero .label').textContent='Giai đoạn '+Math.ceil((chapter+1)/2)+' · Chương 0'+chapter+' / 07';
+ document.querySelector('.hero .label').textContent=chapter===0?'Chương 0 · Bổ trợ trước khi học': 'Giai đoạn '+Math.ceil((chapter+1)/2)+' · Chương 0'+chapter+' / 07';
 }
 function scopeButton(){
  return '<button class="go" onclick="start(\'miss\',[...content.scope])">Luyện phân biệt phạm vi · '+content.scope.length+' câu →</button>'
@@ -22,6 +22,7 @@ function scopeTable(){
  }).join('')+'</table></div><p>Đọc chủ thể, quốc gia, mốc thời gian và văn kiện trước khi chọn đáp án.</p>'+scopeButton()
 }
 function scopePage(){view.innerHTML='<article>'+scopeTable()+'</article>'}
+if(chapter===0)document.querySelector('.hero small').textContent='6 bài nền tảng · Chương bổ trợ ngoài 7 chương giáo trình';
 const view=document.querySelector('#view'), nav=document.querySelector('nav');
 const key=`cnxhkh.${chapter}.v1`;
 let state={read:[],errors:{},last:1,round:null}, card=0, flipped=false;
@@ -36,7 +37,9 @@ const cards=topics.flatMap(l=>{
 }).concat(content.extra ? content.extra.split('\n').map(line=>line.split('|')) : [
  ['1831 và 1834','Công nhân dệt Lyon, Pháp'],['1836–1848','Phong trào Hiến chương, Anh'],['1844','Thợ dệt Silesia, Đức'],['Tháng 2/1848','Công bố Tuyên ngôn của Đảng Cộng sản'],['1895','Ăngghen mất, kết thúc giai đoạn Mác và Ăngghen'],['1921','Chính sách kinh tế mới của Lênin'],['1924','Lênin mất'],['1986','Đại hội VI khởi xướng Đổi mới'],['1991 · Việt Nam','Sáu đặc trưng · do nhân dân lao động làm chủ'],['2011 · Việt Nam','Tám đặc trưng · do nhân dân làm chủ'],['Ba phát kiến','Duy vật lịch sử, giá trị thặng dư, sứ mệnh lịch sử toàn thế giới của giai cấp công nhân'],['Ba tiền đề khoa học tự nhiên','Tế bào, bảo toàn và chuyển hóa năng lượng, tiến hóa']
 ]);
+if(chapter===0)setupGlossary();
 function source(i){
+ if(chapter===0)return '<small class="muted">'+content.pages[i]+'</small>'
  return '<small class="muted">Giáo trình 2021 · Trang PDF '+content.pages[i]+' / 180</small>'
 }
 function questionSource(x){
@@ -67,7 +70,7 @@ function lesson(n){
  ${topics.map(([title],i)=>`<button class="${n===i+1?'here':''}" onclick="go('bai-${i+1}')"><b>${state.read.includes(i+1)?'✓':chapter+'.'+(i+1)}</b>${title}</button>`).join('')}</details>
  <button class="go" onclick="go('quiz')">Luyện 50 câu →</button></aside>
  <article><div class="label">Bài ${chapter}.${n} · ${l[0]}</div><h2>${l[1]}</h2>${source(n-1)}
- ${l.slice(2,-2).map(p=>'<p>'+p+'</p>').join('')}${pair(n-1)}${check(n-1)}
+ ${l.slice(2,-2).map(p=>'<p>'+p+'</p>').join('')}${chapter===0&&n===6?surplusDemo():""}${pair(n-1)}${check(n-1)}
  <div class="row"><button onclick="complete(${n})" class="go">${state.read.includes(n)?'Đã học ✓':'Đánh dấu đã học'}${n<6?' · Bài tiếp →':''}</button>
  <button onclick="start('topic',${n})">Luyện riêng bài này</button></div>
  ${n>1?`<p><a href="#bai-${n-1}">← Bài trước</a></p>`:''}</article></div>`
@@ -147,4 +150,3 @@ addEventListener('keydown',e=>{
  if(location.hash==='#lam'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!document.querySelector('dialog').open&&/^[abcd]$/i.test(e.key))pick('ABCD'.indexOf(e.key.toUpperCase()))
 });
 render();
-
