@@ -14,6 +14,8 @@ skills:
 links:
   - label: GitHub
     url: https://github.com/hoangthejason
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/nguyen-minh-hoang-955594358/
 ---
 
 I use this site as a **personal knowledge hub**.

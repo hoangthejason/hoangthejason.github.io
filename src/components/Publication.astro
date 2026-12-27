@@ -27,35 +27,24 @@ const equal = p.slug === 'beyond-frames';
       </a>)}
       {detail && <a href="#citation">BibTeX ↓</a>}
     </div>
-    {!detail && <details><summary>Abstract</summary><p>{p.abstract}</p></details>}
-    {detail && <div class="story">
+    {!detail && <details><summary>{equal?'Summary':'Abstract'}</summary><p>{p.abstract}</p></details>}
+    {detail && equal && <div class="story">
+      <p>{p.abstract}</p>
+      <PaperFigure {...p.figure} />
+    </div>}
+    {detail && !equal && <div class="story">
       <h2>{p.question}</h2><p>{p.motivation}</p>
       <h2>System overview</h2>
       <PaperFigure {...p.figure} />
-      <ol>{p.steps.map(step=><li>{step}</li>)}</ol>
-      <h2>{equal?'Deployment and examples':'Evaluation'}</h2>
+      <ol>{p.steps?.map(step=><li>{step}</li>)}</ol>
+      <h2>Evaluation</h2>
       <p>{p.result}</p>
-      {equal ? (
-        <div class="example">
-          <h3>Try an ordered search</h3>
-          <p>Illustrative example · Two simulated clips contain the same events. Change their order to see which clip matches.</p>
-          <label for="event-order">Find the clip where</label>
-          <select id="event-order">
-            <option value="a">A car stops before a van turns</option>
-            <option value="b">A van turns before a car stops</option>
-          </select>
-          <div class="clip" data-clip="a"><b>A</b> 00:04 Car stops → 00:09 Van turns</div>
-          <div class="clip" data-clip="b"><b>B</b> 00:03 Van turns → 00:12 Car stops</div>
-          <p role="status" id="match"></p>
-        </div>
-      ) : (
         <table>
           <caption>Table 4 · Accuracy on the study’s evaluation set</caption>
           <thead><tr><th>System</th><th>Word</th><th>Sentence</th></tr></thead>
           <tbody>{[['Input','90.85%','2.40%'],['mBART-cc25','92.55%','66.85%'],['mBART-50','94.01%','70.77%'],['BARTpho','96.91%','73.93%']].map(([model,w,s])=>
             <tr><th scope="row">{model}</th><td>{w}</td><td>{s}</td></tr>)}</tbody>
         </table>
-      )}
       <h2>Limitations</h2><p>{p.limit}</p>
       <h2>Authorship</h2><p>{p.credit}</p>
       <details><summary>Full abstract</summary><p>{p.abstract}</p></details>
@@ -69,15 +58,6 @@ const equal = p.slug === 'beyond-frames';
   </div>
 </article>
 <script>
-  const selector = document.querySelector<HTMLSelectElement>('#event-order');
-  if(selector){
-    const update=()=>{
-      document.querySelectorAll<HTMLElement>('[data-clip]').forEach(row=>row.classList.toggle('match',row.dataset.clip===selector.value));
-      document.querySelector('#match')!.textContent='Clip '+selector.value.toUpperCase()+' matches both events in the requested order.';
-    };
-    selector.addEventListener('change',update);
-    update();
-  }
   for(const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-bib]')){
     button.addEventListener('click', async ()=>{
       const code=button.parentElement!.querySelector('code')!;
@@ -117,17 +97,11 @@ const equal = p.slug === 'beyond-frames';
  .note{font-size:.93rem;color:var(--color-muted)}
  .actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
  .actions a{display:inline-flex;align-items:center;gap:.4rem}
- table,.example{width:100%;margin:1.4rem 0;background:var(--color-surface);font-size:.94rem}
+ table{width:100%;margin:1.4rem 0;background:var(--color-surface);font-size:.94rem}
  th,td{text-align:right;padding:.55rem .35rem;border-bottom:1px solid var(--color-border);font-variant-numeric:tabular-nums}
  th:first-child,caption{text-align:left}
  caption{padding-bottom:.5rem;color:var(--color-muted)}
- tbody tr:last-child,#match{font-weight:600;color:var(--green)}
- .example{padding:1rem;border-radius:.5rem}
- select,label{display:block;margin:.7rem 0;width:100%}
- select{padding:.45rem;border:1px solid var(--color-muted);background:var(--color-bg);border-radius:.3rem}
- .clip{padding:.6rem;border-left:3px solid transparent}
- .clip b{margin-right:.6rem}
- .clip.match{background:var(--color-bg);border-color:var(--green)}
+ tbody tr:last-child{font-weight:600;color:var(--green)}
  .actions a,button{font-size:.9rem;padding:.4rem .8rem;background:var(--color-surface);border:1px solid var(--color-border);border-radius:.45rem}
  .actions a:hover,button:hover{border-color:var(--green)}
  details{padding:.5rem 0;border-top:1px solid var(--color-border);scroll-margin-top:1rem}
