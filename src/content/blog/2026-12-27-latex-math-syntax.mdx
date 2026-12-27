@@ -1,0 +1,266 @@
+---
+title: "Gõ công thức LaTeX từ chỉ số đến ma trận"
+description: "Một cặp ngoặc nhọn có thể thay đổi cả phép tính. Học cách viết MSE, ma trận và gradient descent qua bảng tra ký hiệu và ví dụ có thể sao chép."
+date: 2026-12-27
+category: programming
+tags: [latex, mathematics, machine-learning]
+lang: vi-VN
+featured: true
+comments: true
+---
+
+import 'katex/dist/katex.min.css'
+
+<style>{`
+  .prose pre.astro-code {padding-top:3.1rem;}
+  .prose pre.astro-code span {color:var(--shiki-dark,#e1e4e8) !important;}
+  .prose .katex-display {overflow-x:auto; padding-block:.45rem;}
+  .prose td code {overflow-wrap:anywhere;}
+`}</style>
+
+Chỉ cần quên một cặp ngoặc nhọn, bạn có thể biến **phần tử tiếp theo** thành **phần tử hiện tại cộng một**.
+
+| Mã LaTeX | Kết quả | Cách đọc |
+| --- | --- | --- |
+| `x_i+1` | $x_i+1$ | Lấy giá trị thứ $i$, rồi cộng 1 |
+| `x_{i+1}` | $x_{i+1}$ | Lấy giá trị ở vị trí $i+1$ |
+
+Với dãy $x=(3,8,20)$ và $i=2$, dòng đầu cho ra $9$, dòng sau cho ra $20$. Cả hai đều biên dịch được. Vậy làm sao để gõ đúng công thức ngay từ đầu?
+
+Hãy đọc công thức **từ ngoài vào trong**. Tìm phép toán chính, xác định những gì thuộc về nó, rồi mới tra từng ký hiệu. Thử áp dụng cách này cho sai số bình phương trung bình (*mean squared error*, MSE).
+
+$$
+\mathrm{MSE}=\frac{1}{n}\sum_{i=1}^{n}\left(y_i-\hat{y}_i\right)^2
+$$
+
+## Đặt công thức vào đúng chỗ
+
+Trong tài liệu LaTeX, dùng `\( ... \)` để đặt công thức trong câu và `\[ ... \]` để đưa công thức ra một dòng riêng. Đây là một file tối thiểu có thể biên dịch ngay.
+
+~~~latex
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+For observation \(i\), the error is \(e_i=y_i-\hat{y}_i\).
+\[
+  \mathrm{MSE}=\frac{1}{n}\sum_{i=1}^{n}e_i^2
+\]
+\end{document}
+~~~
+
+Gói `amsmath` cung cấp các môi trường như `aligned` và `bmatrix`. Gói `amssymb` bổ sung nhiều ký hiệu, trong đó có `\varnothing`.
+
+Trên blog này, Markdown dùng `$...$` cho công thức trong câu và một cặp `$$` ở hai dòng riêng cho công thức dạng khối. KaTeX hiển thị phần toán. Khi lấy các ví dụ bên dưới sang file `.tex`, đặt nội dung toán vào giữa `\[` và `\]`.
+
+## Ghép công thức MSE từ bốn mảnh
+
+| Muốn viết | Cú pháp | Kết quả |
+| --- | --- | --- |
+| Dự đoán thứ $i$ | `\hat{y}_i` | $\hat{y}_i$ |
+| Bình phương sai số | `(y_i-\hat{y}_i)^2` | $(y_i-\hat{y}_i)^2$ |
+| Tổng từ 1 đến $n$ | `\sum_{i=1}^{n}` | $\sum_{i=1}^{n}$ |
+| Hệ số lấy trung bình | `\frac{1}{n}` | $\frac{1}{n}$ |
+
+Sau `_` hoặc `^`, LaTeX lấy một thành phần tiếp theo. Dùng `{...}` để gom nhiều thành phần thành một nhóm. Quy tắc này cũng giải thích vì sao `x^10` cho $x^10$, còn `x^{10}` mới cho $x^{10}$.
+
+~~~latex
+\mathrm{MSE} =
+\frac{1}{n} \sum_{i=1}^{n}
+\left(y_i-\hat{y}_i\right)^2
+~~~
+
+Ở đây, `\mathrm{MSE}` giữ ba chữ đứng thẳng. Dấu mũ trong `\hat{y}_i` chỉ phủ lên $y$, còn chỉ số $i$ nằm bên ngoài. Cặp `\left(` và `\right)` tự điều chỉnh chiều cao theo biểu thức bên trong.
+
+**Kiểm tra bằng số.** Nếu giá trị thật là $(3,5)$ và dự đoán là $(2,7)$, hai sai số lần lượt là $1$ và $-2$.
+
+$$
+\mathrm{MSE}=\frac{1^2+(-2)^2}{2}=\frac{5}{2}=2.5
+$$
+
+Nếu đặt bình phương **bên ngoài** dấu tổng, hai sai số trái dấu có thể triệt tiêu nhau. Cùng dữ liệu trên, $\frac{1}{2}(1-2)^2=0.5$. Vị trí của ngoặc thay đổi cả đại lượng đang đo.
+
+## Bảng tra ký hiệu theo cách dùng
+
+### Chữ Hy Lạp và kiểu chữ
+
+| Cú pháp | Kết quả |
+| --- | --- |
+| `\alpha \beta \gamma \delta` | $\alpha\ \beta\ \gamma\ \delta$ |
+| `\epsilon \varepsilon \eta \theta` | $\epsilon\ \varepsilon\ \eta\ \theta$ |
+| `\lambda \mu \pi \rho` | $\lambda\ \mu\ \pi\ \rho$ |
+| `\sigma \tau \phi \varphi \omega` | $\sigma\ \tau\ \phi\ \varphi\ \omega$ |
+| `\Gamma \Delta \Sigma \Omega` | $\Gamma\ \Delta\ \Sigma\ \Omega$ |
+| `\aleph_0` | $\aleph_0$ |
+| `\mathbf{x}`, `\boldsymbol{\theta}` | $\mathbf{x}$, $\boldsymbol{\theta}$ |
+| `\mathbb{R}^d`, `\mathcal{L}` | $\mathbb{R}^d$, $\mathcal{L}$ |
+
+Chú ý `\Sigma` là chữ cái $\Sigma$, thường được dùng để đặt tên ma trận hiệp phương sai. Để cộng nhiều số hạng, dùng toán tử `\sum` như trong MSE.
+
+### Quan hệ, tập hợp và logic
+
+| Cú pháp | Kết quả |
+| --- | --- |
+| `a \leq b \neq c` | $a \leq b \neq c$ |
+| `x \geq 0`, `a \approx b` | $x \geq 0$, $a \approx b$ |
+| `x \in A`, `y \notin A` | $x \in A$, $y \notin A$ |
+| `A \subseteq B` | $A \subseteq B$ |
+| `A \cap B = \varnothing` | $A \cap B = \varnothing$ |
+| `A \cup B`, `A \setminus B` | $A \cup B$, $A \setminus B$ |
+| `\forall x`, `\exists y` | $\forall x$, $\exists y$ |
+| `P \land Q`, `P \lor Q` | $P \land Q$, $P \lor Q$ |
+| `P \Rightarrow Q` | $P \Rightarrow Q$ |
+| `P \Leftrightarrow Q` | $P \Leftrightarrow Q$ |
+| `f:A \to B`, `x \mapsto x^2` | $f:A \to B$, $x \mapsto x^2$ |
+
+Để in dấu ngoặc nhọn của một tập hợp, gõ `\{` và `\}`. Trong ví dụ sau, `\mid` tạo vạch đứng mang nghĩa “sao cho”.
+
+~~~latex
+S = \{x \in \mathbb{R} \mid x^2 \leq 4\}
+~~~
+
+$$
+S = \{x \in \mathbb{R} \mid x^2 \leq 4\}
+$$
+
+### Dấu bao, căn và dấu trên biến
+
+| Cú pháp | Kết quả |
+| --- | --- |
+| `\sqrt{x}`, `\sqrt[3]{x}` | $\sqrt{x}$, $\sqrt[3]{x}$ |
+| `\lfloor x \rfloor`, `\lceil x \rceil` | $\lfloor x \rfloor$, $\lceil x \rceil$ |
+| `\langle u,v \rangle` | $\langle u,v \rangle$ |
+| `\lvert x \rvert` | $\lvert x \rvert$ |
+| `\lVert x \rVert_2` | $\lVert x \rVert_2$ |
+| `\bar{x}`, `\tilde{x}`, `\dot{x}` | $\bar{x}$, $\tilde{x}$, $\dot{x}$ |
+| `\vec{v}`, `\overrightarrow{AB}` | $\vec{v}$, $\overrightarrow{AB}$ |
+| `\underbrace{1+\cdots+1}_{n}` | $\underbrace{1+\cdots+1}_{n}$ |
+
+Ví dụ, để chuyển MSE thành RMSE, chỉ cần đặt toàn bộ vế phải vào một cặp ngoặc của `\sqrt`.
+
+~~~latex
+\mathrm{RMSE} =
+\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}
+~~~
+
+$$
+\mathrm{RMSE} =
+\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}
+$$
+
+### Hàm, đạo hàm và toán tử lớn
+
+| Cú pháp | Kết quả |
+| --- | --- |
+| `\sin x`, `\log_2 n`, `\exp(x)` | $\sin x$, $\log_2 n$, $\exp(x)$ |
+| `\lim_{x \to 0} f(x)` | $\lim_{x \to 0} f(x)$ |
+| `\prod_{i=1}^n p_i` | $\prod_{i=1}^n p_i$ |
+| `\int_0^1 x^2\,dx` | $\int_0^1 x^2\,dx$ |
+| `\frac{\partial L}{\partial w}` | $\frac{\partial L}{\partial w}$ |
+| `\nabla_\theta \mathcal{L}` | $\nabla_\theta \mathcal{L}$ |
+| `\bigcup_{i=1}^n A_i` | $\bigcup_{i=1}^n A_i$ |
+
+So sánh $sin(x)$ với $\sin(x)$. Ở biểu thức đầu, LaTeX xếp ba biến $s$, $i$, $n$ cạnh nhau. Lệnh `\sin` cho biết đây là tên hàm. Với tên tự đặt như ReLU, dùng `\operatorname{ReLU}(x)` để được $\operatorname{ReLU}(x)$.
+
+## Viết ma trận và hệ phương trình
+
+Trong một ma trận, `&` chuyển sang cột kế tiếp, còn `\\` kết thúc hàng. Ma trận ba cột cần hai dấu `&` trên mỗi hàng.
+
+~~~latex
+A = \begin{bmatrix}
+  1 & 2 & 3 \\
+  4 & 5 & 6
+\end{bmatrix}
+~~~
+
+$$
+A = \begin{bmatrix}
+  1 & 2 & 3 \\
+  4 & 5 & 6
+\end{bmatrix}
+$$
+
+Đổi `bmatrix` thành `pmatrix` ở cả hai đầu để dùng ngoặc tròn. Khi giải hệ bằng khử Gauss, môi trường `array` cho phép kẻ thêm một đường dọc trước cột vế phải. Đây là ví dụ ở mục 10 của bảng tra.
+
+~~~latex
+\left[
+\begin{array}{cc|r}
+  3 & 4 & 5 \\
+  1 & 3 & 729
+\end{array}
+\right]
+~~~
+
+$$
+\left[
+\begin{array}{cc|r}
+  3 & 4 & 5 \\
+  1 & 3 & 729
+\end{array}
+\right]
+$$
+
+Đọc `cc|r` từ trái sang phải. Hai cột đầu căn giữa (*center*), tiếp đến là đường kẻ dọc, cột cuối căn phải (*right*). Dấu `|` chỉ định vị trí đường kẻ, vì vậy số cột vẫn là ba.
+
+## Căn dấu bằng khi trình bày lời giải
+
+Với MSE ở đầu bài, đặt $e_i=y_i-\hat{y}_i$. Khi muốn người đọc theo dõi từng bước thay số, dùng `aligned` và đặt `&` ngay trước mỗi dấu bằng.
+
+~~~latex
+\begin{aligned}
+\mathrm{MSE} &= \frac{1}{2}(e_1^2+e_2^2) \\
+             &= \frac{1}{2}(1^2+(-2)^2) \\
+             &= 2.5
+\end{aligned}
+~~~
+
+$$
+\begin{aligned}
+\mathrm{MSE} &= \frac{1}{2}(e_1^2+e_2^2) \\
+             &= \frac{1}{2}(1^2+(-2)^2) \\
+             &= 2.5
+\end{aligned}
+$$
+
+Cũng với hai ký hiệu đó, `cases` giúp viết hàm từng đoạn. Ví dụ với ReLU, mỗi hàng gồm một giá trị và điều kiện áp dụng.
+
+~~~latex
+\operatorname{ReLU}(x) =
+\begin{cases}
+  0 & x < 0 \\
+  x & x \geq 0
+\end{cases}
+~~~
+
+$$
+\operatorname{ReLU}(x) =
+\begin{cases}
+  0 & x < 0 \\
+  x & x \geq 0
+\end{cases}
+$$
+
+## Tự thử với một bước gradient descent
+
+Hãy thử gõ công thức dưới đây trước khi xem mã. Có ba chỗ cần để ý là chỉ số ở bước tiếp theo, chữ Hy Lạp in đậm và điểm tính gradient.
+
+$$
+\boldsymbol{\theta}_{t+1}
+= \boldsymbol{\theta}_t
+- \eta\,\nabla L(\boldsymbol{\theta}_t)
+$$
+
+<details>
+<summary>Xem mã LaTeX và cách kiểm tra</summary>
+
+~~~latex
+\boldsymbol{\theta}_{t+1}
+= \boldsymbol{\theta}_t
+- \eta\,\nabla L(\boldsymbol{\theta}_t)
+~~~
+
+Chỉ số bên trái là `_{t+1}`. Cả hai vector bên phải đều ở bước $t$. Lệnh `\,` thêm một khoảng trắng nhỏ giữa learning rate $\eta$ và gradient. Nếu viết `\theta_t+1`, bạn lại gặp đúng lỗi ở đầu bài.
+
+</details>
+
+*Nguồn tham khảo: LaTeX Mathematical Symbols, bảng tra 4 trang, đặc biệt các mục 1–10. Các ví dụ MSE, ReLU và gradient descent minh họa cách ghép lệnh khi viết ghi chú Machine Learning.*
+
