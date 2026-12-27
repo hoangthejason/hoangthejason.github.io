@@ -12,6 +12,8 @@ comments: true
 import 'katex/dist/katex.min.css'
 
 <style>{`
+  .prose a.latex-download {display:inline-flex;align-items:center;gap:.55rem;padding:.7rem 1rem;border-radius:.45rem;background:#126354;color:white;font-weight:600;text-decoration:none;}
+  .prose a.latex-download:hover {background:#0c493e;}
   .prose pre.astro-code {padding-top:3.1rem;}
   .prose pre.astro-code span {color:var(--shiki-dark,#e1e4e8) !important;}
   .prose .katex-display {overflow-x:auto; padding-block:.45rem;}
@@ -264,3 +266,13 @@ Chỉ số bên trái là `_{t+1}`. Cả hai vector bên phải đều ở bư�
 
 *Nguồn tham khảo: LaTeX Mathematical Symbols, bảng tra 4 trang, đặc biệt các mục 1–10. Các ví dụ MSE, ReLU và gradient descent minh họa cách ghép lệnh khi viết ghi chú Machine Learning.*
 
+## Tải bảng tra ký hiệu LaTeX
+
+Bản PDF gốc gồm 4 trang với 13 nhóm ký hiệu và cú pháp. Bạn có thể lưu về máy để tra nhanh khi viết công thức.
+
+<a href="/downloads/latex-math-symbols.pdf" download="LATEX MATH SYMBOLS AND NOTATIONS LOOK-UP TABLE.pdf" class="latex-download">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />
+  </svg>
+  Tải PDF gốc (255 KB)
+</a>
