@@ -59,13 +59,26 @@ const journal = 'https://doi.org/10.25073/2588-1086/vnucsce.7020';
 
     <section id="projects">
       <h2>Selected Projects</h2>
-      <article id="gop">
-        <h3>góp. — Quỹ Nhóm Assistant</h3>
-        <p>Our team built a Vietnamese-language assistant for people managing shared funds. It calculates how much remains after commitments, drafts ledger entries from messages and flags suspicious deposit requests. The treasurer reviews each entry before it is recorded. The prototype uses simulated funds.</p>
+      <article id="gop" class="illustrated">
+        <PaperFigure src="/projects/fund.svg" width={600} height={380}
+          caption="Example fund allocation"
+          alt="A shared fund has five million đồng, of which two million are committed and three million remain available." />
+        <div>
+          <div class="eyebrow">MoMo Tech Contest 2026 · Top 30</div>
+          <h3>góp. — Quỹ Nhóm Assistant</h3>
+          <p>Our team built a Vietnamese-language assistant that helps group treasurers see how much they can spend after setting aside committed funds. It drafts entries from chat messages and flags suspicious deposit requests. The treasurer approves each entry before it reaches the ledger.</p>
+          <p class="muted">Prototype with simulated funds</p>
+        </div>
       </article>
-      <article>
-        <h3>Smart Parking System</h3>
-        <p>I built FastAPI modules for real-time parking availability, reservations and vehicle check-ins and check-outs, along with role-based access controls for administrators.</p>
+      <article class="illustrated">
+        <PaperFigure src="/projects/parking.svg" width={600} height={380}
+          caption="Example parking layout"
+          alt="A two-row parking plan with five available spaces, two reservations and seven parked cars." />
+        <div>
+          <div class="eyebrow">Backend development · FastAPI</div>
+          <h3>Smart Parking System</h3>
+          <p>I built FastAPI modules to track available parking spaces in real time, manage reservations and log vehicle arrivals and departures. I also implemented role-based access controls for the administration panel.</p>
+        </div>
       </article>
     </section>
 
@@ -142,17 +155,15 @@ const journal = 'https://doi.org/10.25073/2588-1086/vnucsce.7020';
   @media(min-width:48rem) {
     .illustrated {grid-template-columns:31% minmax(0,1fr);gap:clamp(1.3rem,3vw,2.2rem);}
   }
-  #research h3 {font-size:1.45rem;}
-  #research article+article {border-top:1px dashed var(--color-border);padding-top:1.5rem;}
+  .illustrated h3 {font-size:1.45rem;}
+  .illustrated + .illustrated {border-top:1px dashed var(--color-border);padding-top:1.5rem;}
   #research strong {color:var(--green);}
-  #projects,.awards {display:grid;gap:1.4rem;}
-  #projects h2 {grid-column:1/-1;margin:0;}
-  #projects article {margin:0;border-left:3px solid #6fa89e;padding-left:1rem;}
+  .awards {display:grid;gap:1.4rem;}
   .certificate {display:flex;align-items:start;flex-direction:column;text-decoration:none;color:inherit;}
   .certificate img {width:100%;aspect-ratio:1.5;object-fit:contain;background:var(--color-surface);border:1px solid var(--color-border);border-radius:.45rem;margin-bottom:1rem;}
   .certificate:hover img {border-color:var(--green);}
   .certificate p {font-size:.92rem;color:var(--color-muted);margin-bottom:.6rem;}
   .certificate span {font-weight:600;color:var(--green);font-size:.9rem;text-decoration:underline;margin-top:auto;}
-  @media(min-width:44rem){#projects,.awards {grid-template-columns:1fr 1fr;}}
+  @media(min-width:44rem){.awards {grid-template-columns:1fr 1fr;}}
   @media(max-width:400px){h1 {font-size:2rem;}}
 </style>
