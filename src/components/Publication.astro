@@ -1,0 +1,144 @@
+---
+import PaperFigure from './PaperFigure.astro';
+import type publications from '../data/publications.json';
+interface Props { paper: (typeof publications)[number]; detail?: boolean; }
+const {paper:p,detail=false}=Astro.props;
+const url = '/research/publications/' + p.slug + '/';
+const icons:Record<string,string> = {
+  'Conference program':'M3 5h18v16H3z M7 3v4m10-4v4M3 10h18M7 14h2m4 0h3M7 17h2',
+  PDF:'M5 2h9l5 5v15H5z M14 2v6h5 M12 11v7m-3-3 3 3 3-3',
+  DOI:'M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2 M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2'
+};
+const equal = p.slug === 'beyond-frames';
+---
+<article class:list={['publication',{detail}]} id={p.slug}>
+  {!detail && <PaperFigure {...p.figure} />}
+  <div class="body">
+    <div class="venue">{p.label}</div>
+    {detail ? <h1>{p.title}</h1> : <h3><a href={url}>{p.title}</a></h3>}
+    <p>{p.authors.map((author,i)=><Fragment>{i > 0 && ', '}{['Minh-Hoang Nguyen','Hoang M. Nguyen'].includes(author)? <strong>{author}</strong>:author}{equal && i<2 && <sup>⋆</sup>}</Fragment>)}</p>
+    {equal && <p class="note">⋆ Equal contribution</p>}
+    {(detail || !equal) && <p class="note">{p.venue}</p>}
+    {!detail && <p>{p.summary}</p>}
+    <div class="actions">
+      {!detail && <a href={url}>Project page ↗</a>}
+      {p.links.map(([label,href])=><a href={href}>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={icons[label]} /></svg>{label}
+      </a>)}
+      {detail && <a href="#citation">BibTeX ↓</a>}
+    </div>
+    {!detail && <details><summary>Abstract</summary><p>{p.abstract}</p></details>}
+    {detail && <div class="story">
+      <h2>{p.question}</h2><p>{p.motivation}</p>
+      <h2>System overview</h2>
+      <PaperFigure {...p.figure} />
+      <ol>{p.steps.map(step=><li>{step}</li>)}</ol>
+      <h2>{equal?'Deployment and examples':'Evaluation'}</h2>
+      <p>{p.result}</p>
+      {equal ? (
+        <div class="example">
+          <h3>Try an ordered search</h3>
+          <p>Illustrative example · Two simulated clips contain the same events. Change their order to see which clip matches.</p>
+          <label for="event-order">Find the clip where</label>
+          <select id="event-order">
+            <option value="a">A car stops before a van turns</option>
+            <option value="b">A van turns before a car stops</option>
+          </select>
+          <div class="clip" data-clip="a"><b>A</b> 00:04 Car stops → 00:09 Van turns</div>
+          <div class="clip" data-clip="b"><b>B</b> 00:03 Van turns → 00:12 Car stops</div>
+          <p role="status" id="match"></p>
+        </div>
+      ) : (
+        <table>
+          <caption>Table 4 · Accuracy on the study’s evaluation set</caption>
+          <thead><tr><th>System</th><th>Word</th><th>Sentence</th></tr></thead>
+          <tbody>{[['Input','90.85%','2.40%'],['mBART-cc25','92.55%','66.85%'],['mBART-50','94.01%','70.77%'],['BARTpho','96.91%','73.93%']].map(([model,w,s])=>
+            <tr><th scope="row">{model}</th><td>{w}</td><td>{s}</td></tr>)}</tbody>
+        </table>
+      )}
+      <h2>Limitations</h2><p>{p.limit}</p>
+      <h2>Authorship</h2><p>{p.credit}</p>
+      <details><summary>Full abstract</summary><p>{p.abstract}</p></details>
+    </div>}
+    <details id={detail?'citation':undefined} open={detail} class="citation">
+      <summary>BibTeX{equal?' · Conference presentation':''}</summary>
+      <pre><code>{p.bib}</code></pre>
+      <button type="button" data-copy-bib>Copy BibTeX</button>
+      <span role="status"></span>
+    </details>
+  </div>
+</article>
+<script>
+  const selector = document.querySelector<HTMLSelectElement>('#event-order');
+  if(selector){
+    const update=()=>{
+      document.querySelectorAll<HTMLElement>('[data-clip]').forEach(row=>row.classList.toggle('match',row.dataset.clip===selector.value));
+      document.querySelector('#match')!.textContent='Clip '+selector.value.toUpperCase()+' matches both events in the requested order.';
+    };
+    selector.addEventListener('change',update);
+    update();
+  }
+  for(const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-bib]')){
+    button.addEventListener('click', async ()=>{
+      const code=button.parentElement!.querySelector('code')!;
+      const status=button.nextElementSibling!;
+      try {
+        await navigator.clipboard.writeText(code.textContent || '');
+        status.textContent='Copied';
+      } catch {
+        const range=document.createRange();
+        range.selectNodeContents(code);
+        const selection=window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        status.textContent='Select Copy to finish.';
+      }
+    });
+  }
+  document.querySelector('a[href="#citation"]')?.addEventListener('click',()=>{
+    document.querySelector<HTMLDetailsElement>('#citation')!.open=true;
+  });
+</script>
+<style>
+ .publication{--green:#126354;--ink:#143251;display:grid;gap:1.2rem;line-height:1.68;scroll-margin-top:2rem;}
+ :global(.dark) .publication{--green:#83decb;--ink:#e0eeff;}
+ .publication ~ .publication{border-top:1px dashed var(--color-border);margin-top:2rem;padding-top:2rem}
+ @media(min-width:48rem){.publication:not(.detail){grid-template-columns:31% minmax(0,1fr);gap:clamp(1.3rem,3vw,2.2rem)}}
+ .body{min-width:0}
+ .publication :global(figure){align-self:start;margin-top:.25rem}
+ .venue{color:var(--green);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+ h1,h2,h3{font-weight:600;color:var(--ink);line-height:1.23;margin-top:.5rem;text-wrap:balance}
+ h1{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:1rem}
+ h2{font-size:1.65rem;margin-top:1.6rem}
+ h3{font-size:1.45rem}
+ h3 a:hover{text-decoration:underline}
+ p{margin-top:.55rem}
+ strong,summary,button,.actions a{color:var(--green);font-weight:600}
+ .note{font-size:.93rem;color:var(--color-muted)}
+ .actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+ .actions a{display:inline-flex;align-items:center;gap:.4rem}
+ table,.example{width:100%;margin:1.4rem 0;background:var(--color-surface);font-size:.94rem}
+ th,td{text-align:right;padding:.55rem .35rem;border-bottom:1px solid var(--color-border);font-variant-numeric:tabular-nums}
+ th:first-child,caption{text-align:left}
+ caption{padding-bottom:.5rem;color:var(--color-muted)}
+ tbody tr:last-child,#match{font-weight:600;color:var(--green)}
+ .example{padding:1rem;border-radius:.5rem}
+ select,label{display:block;margin:.7rem 0;width:100%}
+ select{padding:.45rem;border:1px solid var(--color-muted);background:var(--color-bg);border-radius:.3rem}
+ .clip{padding:.6rem;border-left:3px solid transparent}
+ .clip b{margin-right:.6rem}
+ .clip.match{background:var(--color-bg);border-color:var(--green)}
+ .actions a,button{font-size:.9rem;padding:.4rem .8rem;background:var(--color-surface);border:1px solid var(--color-border);border-radius:.45rem}
+ .actions a:hover,button:hover{border-color:var(--green)}
+ details{padding:.5rem 0;border-top:1px solid var(--color-border);scroll-margin-top:1rem}
+ summary,button{cursor:pointer;font-size:.925rem}
+ summary:hover{text-decoration:underline}
+ pre{font-size:.83rem;background:var(--color-surface);margin:.6rem 0;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+ [role=status]{margin-left:.5rem;font-size:.9rem}
+ .story :global(figure){max-width:100%;margin:1.2rem auto;}
+ .story :global(figure img){max-height:30rem;object-fit:contain}
+ .story details{margin-top:1.8rem}
+ ol{padding-left:1.4rem;list-style:decimal}
+ li{margin:.55rem 0;padding-left:.3rem}
+ li::marker{color:var(--green);font-weight:600}
+</style>

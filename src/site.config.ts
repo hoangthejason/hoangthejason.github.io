@@ -1,6 +1,6 @@
 export const SITE = {
   title: 'Minh-Hoang Nguyen',
-  description: 'Personal academic blog and knowledge hub for research notes, papers, datasets, and technical writing.',
+  description: 'Minh-Hoang Nguyen · Computer Science at HCMUT. Research, projects and writing on Vietnamese NLP, multimodal retrieval and machine learning.',
   url: 'https://hoangthejason.github.io',
   author: 'Minh-Hoang Nguyen',
   locale: 'en-US',
@@ -28,7 +28,7 @@ export const COLLECTION_LABELS = {
 
 export const NAV_ITEMS = [
   { href: '/', label: 'Home' },
-  { href: '/#research', label: 'Research' },
+  { href: '/research', label: 'Research' },
   { href: '/#projects', label: 'Projects' },
   { href: '/blog', label: 'Blog' },
   { href: '/courses', label: 'Courses' },

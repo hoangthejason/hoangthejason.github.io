@@ -1,8 +1,8 @@
 ---
 import PaperFigure from '../components/PaperFigure.astro';
 import BaseLayout from '../components/BaseLayout.astro';
-const program = 'https://easychair.org/smart-program/SOICT2026/index.html';
-const journal = 'https://doi.org/10.25073/2588-1086/vnucsce.7020';
+import Publication from '../components/Publication.astro';
+import papers from '../data/publications.json';
 ---
 <BaseLayout title="Minh-Hoang Nguyen" description="Computer Science undergraduate at HCMUT working on Vietnamese NLP, multimodal video retrieval and independent research in mechanistic interpretability.">
   <div class="profile">
@@ -28,33 +28,8 @@ const journal = 'https://doi.org/10.25073/2588-1086/vnucsce.7020';
 
     <section id="research">
       <h2>Selected Publications</h2>
-      <article class="illustrated" id="beyond-frames">
-        <PaperFigure src="/figures/beyond-frames.png" width={1396} height={1024}
-          caption="Fig. 1 · Video retrieval pipeline"
-          alt="Offline indexing combines keyframe features and object tracking. Online retrieval uses text or image queries to rank video matches." />
-        <div>
-        <div class="eyebrow">SOICT 2026 · Co-first author · Oral presentation</div>
-        <h3><a href={program}>Beyond Frames: A Unified System for Multimodal Video and CCTV Event Retrieval</a></h3>
-        <p><strong>Minh-Hoang Nguyen</strong><sup>⋆</sup>, Bao-Huy Le<sup>⋆</sup>, Huy-Hoang Vu, Quoc-Huy Duong, Khanh-Vy Ho-Lam</p>
-
-        <p class="muted">⋆ Equal contribution</p>
-        <p>Our system lets users search edited video and traffic footage with text or images, then inspect the sequence of events in the original clips.</p>
-        <div class="links"><a href={program}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3z M7 3v4m10-4v4M3 10h18M7 14h2m4 0h3M7 17h2" /></svg>Conference program</a></div>
-        </div>
-      </article>
-      <article class="illustrated">
-        <PaperFigure src="/figures/vnu-spelling.png" width={1576} height={1024}
-          caption="Fig. 1 · Spelling correction pipeline"
-          alt="Underthesea identifies potential errors, BARTpho corrects them and the pipeline checks for remaining errors before restoring protected text." />
-        <div>
-        <div class="eyebrow">Journal article · 2026</div>
-        <h3><a href={journal}>A Two-Stage Vietnamese Spelling Correction Pipeline Combining Underthesea and BARTpho</a></h3>
-        <p>Hao T. N. Huynh, Long S. T. Nguyen, Nam H. Nguyen, <strong>Hoang M. Nguyen</strong>, Tho T. Quan</p>
-        <p class="muted">VNU Journal of Science: Computer Science and Communication Engineering · 2026</p>
-        <p>We use Underthesea to identify potential spelling errors in Vietnamese text before BARTpho corrects them in context.</p>
-        <div class="links"><a href="https://jcsce.vnu.edu.vn/index.php/jcsce/article/download/7020/222"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M12 11v7m-3-3 3 3 3-3" /></svg>PDF</a><a href={journal}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2 M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2" /></svg>DOI</a></div>
-        </div>
-      </article>
+      {papers.map(paper=><Publication {paper} />)}
+      <a class="research-link" href="/research/">All research →</a>
     </section>
 
     <section id="projects">
@@ -177,7 +152,7 @@ const journal = 'https://doi.org/10.25073/2588-1086/vnucsce.7020';
   }
   .illustrated h3 {font-size:1.45rem;}
   .illustrated + .illustrated {border-top:1px dashed var(--color-border);padding-top:1.5rem;}
-  #research strong {color:var(--green);}
+  .research-link {display:inline-block;margin-top:1.5rem;font-weight:600;}
   .awards {display:grid;gap:1.4rem;}
   .certificate {display:flex;align-items:start;flex-direction:column;text-decoration:none;color:inherit;}
   .certificate img {width:100%;aspect-ratio:1.5;object-fit:contain;background:var(--color-surface);border:1px solid var(--color-border);border-radius:.45rem;margin-bottom:1rem;}

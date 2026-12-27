@@ -1,0 +1,84 @@
+[
+  {
+    "slug": "beyond-frames",
+    "title": "Beyond Frames: A Unified System for Multimodal Video and CCTV Event Retrieval",
+    "authors": [
+      "Minh-Hoang Nguyen",
+      "Bao-Huy Le",
+      "Huy-Hoang Vu",
+      "Quoc-Huy Duong",
+      "Khanh-Vy Ho-Lam"
+    ],
+    "label": "SOICT 2026 · Co-first author · Oral presentation",
+    "venue": "SOICT 2026 · December 4, 2026",
+    "summary": "Search for a sequence of events across edited video and traffic footage, then inspect the source clips to check what happened.",
+    "abstract": "We present an interactive multimodal video retrieval system for edited media and traffic surveillance footage. Offline processing performs shot segmentation, adaptive keyframe selection, and redundancy removal before multimodal feature extraction and evidence indexing. The system combines independent visual embeddings from SigLIP 2, BEiT-3, and Perception Encoder with generated captions, OCR, ASR, and object attributes through weighted reciprocal rank fusion. For CCTV retrieval, persistent tracks and smoothed trajectories support camera-local motion events and multi-object relations. Temporal scene graphs link these observations to video intervals and representative frames, allowing structured temporal evidence to complement semantic search. Online retrieval integrates LLM query planning, multimodal reranking, relevance feedback, and collaborative verification. Users can search with text or images, inspect ordered events, apply explicit filters, and verify the source video intervals. The system was deployed in the Ho Chi Minh City AI Challenge 2026. Its architecture connects heterogeneous retrieval channels with track-based temporal evidence in a unified interactive workflow.",
+    "figure": {
+      "src": "/figures/beyond-frames.png",
+      "width": 1396,
+      "height": 1024,
+      "caption": "Fig. 1 · Video retrieval pipeline",
+      "alt": "Offline indexing combines keyframes and object tracks. Online retrieval ranks the matches for a text or image query."
+    },
+    "links": [
+      [
+        "Conference program",
+        "https://easychair.org/smart-program/SOICT2026/2026-12-04.html"
+      ]
+    ],
+    "question": "How do you search for an event that unfolds across several frames?",
+    "motivation": "A still image can show two vehicles at an intersection. To tell whether one stopped before the other turned, a search system needs the order of observations and a way to trace them back to the video.",
+    "steps": [
+      "Segment edited video into shots and select keyframes. Index visual embeddings alongside captions, on-screen text and speech transcripts.",
+      "For traffic footage, track objects within a camera view. Link motion events and object relationships to time intervals in a temporal scene graph.",
+      "Plan the query, combine ranked lists and rerank candidates. Reviewers can inspect the original clips and refine the results with feedback."
+    ],
+    "result": "The team deployed the system at the 2026 Ho Chi Minh City AI Challenge. Figure 6 in the paper shows four example searches, including a query combining text with OCR and speech and a search for an ordered sequence of events.",
+    "limit": "The traffic analysis follows objects within a camera view. A match alone cannot establish that two different cameras recorded the same vehicle.",
+    "credit": "Minh-Hoang Nguyen and Bao-Huy Le contributed equally. Minh-Hoang presented the work in Session 5E at SOICT 2026.",
+    "bib": "@misc{nguyen2026beyond,\n  author = {Nguyen, Minh-Hoang and Le, Bao-Huy and Vu, Huy-Hoang and Duong, Quoc-Huy and Ho-Lam, Khanh-Vy},\n  title = {Beyond Frames: A Unified System for Multimodal Video and {CCTV} Event Retrieval},\n  year = {2026},\n  howpublished = {Oral presentation at {SOICT} 2026, Session 5E},\n  url = {https://easychair.org/smart-program/SOICT2026/2026-12-04.html}\n}"
+  },
+  {
+    "slug": "vietnamese-spelling-correction",
+    "title": "A Two-Stage Vietnamese Spelling Correction Pipeline Combining Underthesea and BARTpho",
+    "authors": [
+      "Hao T. N. Huynh",
+      "Long S. T. Nguyen",
+      "Nam H. Nguyen",
+      "Hoang M. Nguyen",
+      "Tho T. Quan"
+    ],
+    "label": "VNU Journal of Science · 2026",
+    "venue": "VNU Journal of Science: Computer Science and Communication Engineering, 42(3), 87–99 (2026)",
+    "summary": "Flag likely spelling errors with Underthesea, then use BARTpho to correct them in context while protecting identifiers in Vietnamese administrative documents.",
+    "abstract": "Vietnamese spelling correction is challenging due to the language’s rich diacritic system, syllable-based tokenization, and the frequent presence of strict entities in administrative and legal texts. While sequence-to-sequence models achieve strong correction accuracy, they are prone to over-correction and unintended rewriting under domain shift, which limits their reliability in high-stakes applications. In this paper, we propose a deployment-oriented two-stage Vietnamese spelling correction pipeline. The first stage performs text normalization and conservative error detection using Underthesea, combined with entity masking to preserve rigid identifiers and formatting. The second stage applies context-aware correction with a BARTpho sequence-to-sequence model, followed by detector-guided post-processing and iterative masked refinement to control unnecessary edits. To support realistic evaluation, we construct a hybrid dataset that mixes synthetic spelling noise with real-world errors collected from administrative documents. Experiments against strong multilingual and Vietnamese-specific baselines show that the proposed pipeline achieves high correction accuracy while significantly reducing over-correction. Beyond standard end-to-end metrics, we introduce detection-oriented analyses that explicitly quantify correction behavior at flagged positions, providing clearer evidence of practical safety for real-world deployment.",
+    "figure": {
+      "src": "/figures/vnu-spelling.png",
+      "width": 1576,
+      "height": 1024,
+      "caption": "Fig. 1 · Spelling correction pipeline",
+      "alt": "The system masks protected entities, checks for spelling errors, corrects them and restores the original identifiers."
+    },
+    "links": [
+      [
+        "PDF",
+        "https://jcsce.vnu.edu.vn/index.php/jcsce/article/download/7020/222"
+      ],
+      [
+        "DOI",
+        "https://doi.org/10.25073/2588-1086/vnucsce.7020"
+      ]
+    ],
+    "question": "How can a spelling corrector leave valid text alone?",
+    "motivation": "In an administrative document, a rare identifier can look like a spelling mistake. Changing one character could alter the record. The system first decides where a correction is warranted.",
+    "steps": [
+      "Normalize the input and mask sensitive text spans such as document identifiers.",
+      "Use Underthesea to flag potential errors. A fine-tuned BARTpho model proposes corrections in context.",
+      "Check the proposed edits against the detector, refine remaining errors and restore the protected spans."
+    ],
+    "result": "On the evaluation set, word accuracy rose from 90.85% for uncorrected text to 96.91% for the BARTpho pipeline. Sentence accuracy reached 73.93% (Table 4).",
+    "limit": "Errors can accumulate within a sentence. In the noise experiment, word accuracy fell from 97.07% with one injected error to 93.97% with two (Table 7).",
+    "credit": "Minh-Hoang Nguyen is credited as Hoang M. Nguyen in the journal article, with the URA Research Group at HCMUT.",
+    "bib": "@article{huynh2026spelling,\n  author = {Huynh, Hao T. N. and Nguyen, Long S. T. and Nguyen, Nam H. and Nguyen, Hoang M. and Quan, Tho T.},\n  title = {A Two-Stage {Vietnamese} Spelling Correction Pipeline Combining {Underthesea} and {BARTpho}},\n  journal = {VNU Journal of Science: Computer Science and Communication Engineering},\n  year = {2026},\n  volume = {42},\n  number = {3},\n  pages = {87--99},\n  doi = {10.25073/2588-1086/vnucsce.7020}\n}"
+  }
+]

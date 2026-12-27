@@ -14,10 +14,6 @@ skills:
 links:
   - label: GitHub
     url: https://github.com/hoangthejason
-  - label: Google Scholar
-    url: https://scholar.google.com/
-  - label: LinkedIn
-    url: https://www.linkedin.com/
 ---
 
 I use this site as a **personal knowledge hub**.

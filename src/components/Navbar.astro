@@ -25,7 +25,7 @@ const { currentPath } = Astro.props;
   function markSection() {
     if (location.pathname !== '/') return;
     const links = document.querySelectorAll('header nav a');
-    const key = ['#research','#projects'].includes(location.hash) ? '/' + location.hash : '/';
+    const key = location.hash === '#projects' ? '/' + location.hash : '/';
     links.forEach(link => {
       if(link.getAttribute('href') === key) link.setAttribute('aria-current', key === '/' ? 'page' : 'location');
       else link.removeAttribute('aria-current');
