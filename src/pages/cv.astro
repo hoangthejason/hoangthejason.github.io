@@ -9,11 +9,16 @@ const address = 'hoang.nguyen2701@hcmut.edu.vn';
     <p>I share my academic CV by email. I review each request personally before sending a copy.</p>
     <form id="cv-request" action={'https://formsubmit.co/' + address} method="post">
       <input type="hidden" name="_subject" value="CV request — Minh-Hoang Nguyen" />
-      <input type="hidden" name="message" value="Please send me a copy of your academic CV." />
       <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" />
-      <label for="reply">Your email address</label>
-      <input type="email" id="reply" name="email" required autocomplete="email" maxlength="254" placeholder="you@university.edu" aria-describedby="help" />
-      <p id="help">FormSubmit forwards your email address to me so I can reply to your request.</p>
+      <label for="full-name">Full name</label>
+      <input id="full-name" name="Full name" type="text" autocomplete="name" maxlength="120" required />
+      <label for="reply">Email address</label>
+      <input type="email" id="reply" name="email" required autocomplete="email" maxlength="254" placeholder="you@university.edu" />
+      <label for="organization">University or company</label>
+      <input id="organization" name="University or company" type="text" autocomplete="organization" maxlength="160" required placeholder="Your institution or “Independent”" />
+      <label for="reason">Why are you requesting my CV?</label>
+      <textarea id="reason" name="Reason for request" rows="4" maxlength="1500" required placeholder="Please describe the opportunity or how you plan to use my CV."></textarea>
+      <p id="help">All fields are required. FormSubmit forwards these details to me by email for review.</p>
       <button type="submit">Request CV</button>
       <p role="status" id="status"></p>
     </form>
@@ -22,16 +27,24 @@ const address = 'hoang.nguyen2701@hcmut.edu.vn';
 </BaseLayout>
 <script>
   const form = document.querySelector<HTMLFormElement>('#cv-request');
+  const fields = form?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]');
+  fields?.forEach(field => {
+    field.addEventListener('input', () => field.setCustomValidity(''));
+  });
   form?.addEventListener('submit', async event => {
     event.preventDefault();
     const button = form.querySelector('button')!;
-    const input = form.querySelector<HTMLInputElement>('#reply')!;
     const status = form.querySelector<HTMLElement>('#status')!;
-    if (button.disabled || !form.reportValidity()) return;
+    if (button.disabled || !fields) return;
+    fields.forEach(field => {
+      field.value = field.value.trim();
+      field.setCustomValidity(field.value ? '' : 'Please fill in this field.');
+    });
+    if (!form.reportValidity()) return;
     const data = new FormData(form);
     if (data.get('_honey')) return;
     button.disabled = true;
-    input.readOnly = true;
+    fields.forEach(field => field.readOnly = true);
     button.textContent = 'Sending…';
     status.textContent = '';
     const controller = new AbortController();
@@ -51,14 +64,15 @@ const address = 'hoang.nguyen2701@hcmut.edu.vn';
         throw new Error('Request not accepted');
       }
       form.reset();
+      fields.forEach(field => field.disabled = true);
       status.textContent = 'Thank you. I’ll review your request and reply by email.';
       button.textContent = 'Request sent';
     } catch {
       status.textContent = 'Could not confirm your request. Please try again later or contact me at the address below.';
       button.textContent = 'Request CV';
       button.disabled = false;
-      input.readOnly = false;
     } finally {
+      fields.forEach(field => field.readOnly = false);
       window.clearTimeout(timer);
     }
   });
@@ -70,8 +84,9 @@ const address = 'hoang.nguyen2701@hcmut.edu.vn';
   h1 {font-size:clamp(2rem,6vw,2.8rem);line-height:1.15;font-weight:700;margin:.4rem 0 1rem;}
   form {margin:1.6rem 0 1.2rem;padding:clamp(1rem,4vw,1.6rem);background:var(--color-surface);border:1px solid var(--color-border);border-radius:.75rem;}
   label {display:block;font-weight:600;}
-  input {display:block;width:100%;min-height:3rem;border:1px solid var(--color-muted);background:var(--color-bg);border-radius:.4rem;padding:.6rem .8rem;margin:.5rem 0;}
-  input:focus, button:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
+  textarea {resize:vertical;}
+  input,textarea {display:block;width:100%;min-height:3rem;border:1px solid var(--color-muted);background:var(--color-bg);border-radius:.4rem;padding:.6rem .8rem;margin:.35rem 0 1rem;}
+  input:focus, textarea:focus, button:focus-visible {outline:2px solid var(--accent);outline-offset:3px;}
   #help,.direct,#status {font-size:.92rem;color:var(--color-muted);}
   button {margin-top:1rem;background:#126354;color:white;padding:.65rem 1rem;border-radius:.45rem;font-weight:600;cursor:pointer;}
   button:hover {background:#0c493e;}
