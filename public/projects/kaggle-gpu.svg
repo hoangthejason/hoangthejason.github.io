@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Arial, sans-serif" fill="#173555">
+  <title>Two ways to run GPU workloads on Kaggle from Windows</title>
+  <rect width="600" height="380" fill="#edf6ff"/>
+  <rect x="32" y="26" width="536" height="92" rx="14" fill="#143251"/>
+  <g fill="none" stroke="#71d6ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="58" y="49" width="58" height="46" rx="6"/>
+    <path d="m70 62 10 10-10 10m18 0h14"/>
+  </g>
+  <text x="140" y="68" fill="white" font-weight="bold" font-size="27">kgsh · Windows</text>
+  <text x="140" y="95" fill="#bfdef5" font-size="21">PowerShell / Codex MCP</text>
+  <path d="M300 118v26H162v24m138-24h138v24" fill="none" stroke="#2678a7" stroke-width="3"/>
+  <path d="M154 164h16l-8 10zm276 0h16l-8 10z" fill="#2678a7"/>
+  <g fill="white" stroke="#aacde6" stroke-width="2">
+    <rect x="32" y="178" width="260" height="173" rx="14"/>
+    <rect x="308" y="178" width="260" height="173" rx="14"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="20" font-weight="bold" fill="#14648d" letter-spacing="2">
+      <text x="162" y="217">BATCH</text>
+      <text x="438" y="217">INTERACTIVE</text>
+    </g>
+    <g font-size="25" font-weight="bold">
+      <text x="162" y="256">Kaggle API</text>
+      <text x="438" y="256">Jupyter</text>
+    </g>
+    <g font-size="21" fill="#38556d">
+      <text x="162" y="294">Run a versioned</text><text x="162" y="321">notebook</text>
+      <text x="438" y="294">Reuse a live</text><text x="438" y="321">CUDA kernel</text>
+    </g>
+  </g>
+</svg>

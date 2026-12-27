@@ -59,6 +59,16 @@ const journal = 'https://doi.org/10.25073/2588-1086/vnucsce.7020';
 
     <section id="projects">
       <h2>Selected Projects</h2>
+      <article id="kaggle-gpu-toolkit" class="illustrated">
+        <PaperFigure src="/projects/kaggle-gpu.svg" width={600} height={380}
+          caption="Batch and interactive workflows"
+          alt="On Windows, kgsh runs versioned notebooks through the Kaggle API or sends commands to a live Jupyter kernel." />
+        <div>
+          <div class="eyebrow">ML infrastructure · Python · PowerShell</div>
+          <h3>Kaggle GPU Toolkit</h3>
+          <p>This Windows toolkit runs GPU experiments on Kaggle from PowerShell or Codex. Batch runs link checkpoints and metrics to a specific notebook version. Interactive sessions keep the model and optimizer in GPU memory across commands, so you can test a change without reloading them.</p>
+        </div>
+      </article>
       <article id="gop" class="illustrated">
         <PaperFigure src="/projects/fund.svg" width={600} height={380}
           caption="Example fund allocation"
@@ -68,6 +78,16 @@ const journal = 'https://doi.org/10.25073/2588-1086/vnucsce.7020';
           <h3>góp. — Quỹ Nhóm Assistant</h3>
           <p>Our team built a Vietnamese-language assistant that helps group treasurers see how much they can spend after setting aside committed funds. It drafts entries from chat messages and flags suspicious deposit requests. The treasurer approves each entry before it reaches the ledger.</p>
           <p class="muted">Prototype with simulated funds</p>
+        </div>
+      </article>
+      <article id="photobooth" class="illustrated">
+        <PaperFigure src="/projects/photobooth.jpg" width={1320} height={836}
+          caption="PhotoBooth · Home screen"
+          alt="PhotoBooth’s English landing page with illustrated holiday photo strips and a Start a session button." />
+        <div>
+          <div class="eyebrow">Web application · TypeScript · Vite</div>
+          <h3>PhotoBooth</h3>
+          <p>A bilingual browser studio for making photo strips from camera shots and uploads. You can swap templates without losing photos, adjust each crop and drag stickers or text into place. Save an editable <code>.booth</code> file to resume later or export the finished strip as a PNG or JPEG.</p>
         </div>
       </article>
       <article class="illustrated">
