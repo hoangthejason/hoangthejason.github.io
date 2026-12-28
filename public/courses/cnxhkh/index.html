@@ -41,6 +41,44 @@ footer{margin-top:26px}dialog{width:min(94%,600px);color:inherit}dialog::backdro
 dialog{max-height:88vh;overflow:auto}
 @media(max-width:600px){.chapters{display:grid;grid-template-columns:1fr 1fr}nav button{flex:1 0 auto}.hero h1{font-size:25px}.scope table{min-width:0;overflow-wrap:anywhere}}
 .mock{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#ffedc9;border-radius:14px;padding:13px 20px;text-decoration:none;margin-top:14px}.mock:hover{background:#ffe3a9}.mock span{font-size:14px}#glossary details{background:#fff;padding:12px 16px;border:1px solid var(--line);border-radius:14px;margin-bottom:14px}#glossary input{width:100%;font:inherit;padding:9px;border:1px solid #83a699;border-radius:10px;margin:12px 0}#terms{max-height:310px;overflow:auto}#terms a{display:block;padding:8px;border-bottom:1px solid var(--line);text-decoration:none}#terms a:hover{background:#eff7f3}#terms small{display:block}.demo{background:#f4f7f1;padding:18px;border-radius:16px;margin:16px 0}.demo input{width:100%;accent-color:#14614e}.timebar{height:15px;border-radius:10px;background:#efbd6f;overflow:hidden}.timebar div{height:100%;background:#14614e}.demo output{display:block;margin-top:12px}
+#view>article.concepts{max-width:none;background:none;border:0;padding:0}
+.concepts{font-size:15px;line-height:1.45}
+.concepts .intro{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0}
+.concepts .intro h2{margin:4px 0}
+.concepts .intro button{font-size:14px}
+.concepts .guide{display:flex;flex-wrap:wrap;gap:8px 24px;color:#425e56;font-size:14px}
+.concepts section{--ink:#484d90;--tint:#eff0fb;--stroke:#bec2e7;background:var(--tint);border:1px solid var(--stroke);border-radius:20px;padding:clamp(12px,2vw,23px);margin:17px 0;break-inside:avoid}
+.concepts .production{--ink:#086457;--tint:#e5f5ef;--stroke:#9bcec2}
+.concepts .society{--ink:#805319;--tint:#fff4d9;--stroke:#e4c483}
+.concepts .value{--ink:#993e2b;--tint:#ffede6;--stroke:#e9b39f}
+.concepts h3{color:var(--ink);display:flex;align-items:center;gap:11px;margin:0 0 16px;font-size:clamp(18px,2vw,22px)}
+.concepts h3 span{padding:7px 10px;background:var(--ink);color:white;border-radius:10px;font-size:15px}
+.concepts .node{display:flex;flex-direction:column;justify-content:center;background:white;border:1px solid var(--stroke);border-radius:12px;padding:12px 14px;text-align:center;min-width:0}
+.concepts .node b{color:var(--ink);font-size:16px}
+.concepts .node small{font-size:14px;margin-top:4px;color:#344944}
+.concepts .key{background:var(--ink);border-color:var(--ink)}
+.concepts .key b,.concepts .key small{color:white}
+.concepts .flow{display:flex;align-items:stretch;margin:9px 0}
+.concepts .flow>.node{flex:1}
+.concepts .rel{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:4px 9px;min-width:17%;color:var(--ink);font-size:13px;font-weight:700;text-align:center}
+.concepts .rel span{display:block;width:100%}
+.concepts .rel span:after{display:block;content:"";height:10px;margin-top:2px;background:var(--ink);clip-path:polygon(0 40%,93% 40%,93% 0,100% 50%,93% 100%,93% 60%,0 60%)}
+.concepts .rel span+span:after{transform:rotate(180deg)}
+.concepts .op{align-self:center;color:var(--ink);font-size:24px;font-weight:bold;padding:0 10px}
+.concepts .subhead{font-size:14px;font-weight:750;color:var(--ink);border-top:1px solid var(--stroke);padding-top:12px;margin-top:16px}
+.concepts .links{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.concepts .links a,.concepts summary{color:var(--ink);font-weight:650;font-size:14px}
+.concepts details{margin-top:14px;border-left:3px solid var(--ink);padding:6px 12px}
+.concepts details p{margin:6px 0;line-height:1.6}
+.concepts .bridge{display:flex;justify-content:center;align-items:center;gap:8px;color:#435e55;font-size:14px;text-align:center}
+.concepts .bridge:before,.concepts .bridge:after{content:"";height:1px;flex:1;background:#becbc5}
+.concepts .hint{margin:10px 0 0;color:var(--ink);font-size:14px;line-height:1.5}
+@media(max-width:740px){
+.concepts .flow{flex-direction:column}.concepts .rel{flex-direction:row;gap:16px;padding:6px 0}
+.concepts .rel span{width:auto}.concepts .rel span:after,.concepts .rel span+span:after{content:" ↓";display:inline;background:none;clip-path:none;font-size:18px;transform:none}
+.concepts .rel span+span:after{content:" ↑"}.concepts .node{padding:10px}.concepts .op{line-height:1.25}.concepts .guide{gap:4px 12px}
+}
+@media print{.concepts .intro button,.concepts .links{display:none}.concepts section{print-color-adjust:exact}.concepts .key b,.concepts .key small{color:var(--ink)}.concepts .key{background:white}}
 </style>
 <main>
 <header><a href="/courses/">← Courses</a><strong>CNXHKH</strong><button onclick="document.querySelector('dialog').showModal()">Lộ trình ☰</button></header>
@@ -86,5 +124,5 @@ dialog{max-height:88vh;overflow:auto}
 <script src="phase3.js"></script>
 <script src="phase4.js"></script>
 <script src="foundation.js"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </html>
