@@ -14,7 +14,7 @@ header,.row{display:flex;align-items:center;justify-content:space-between;gap:10
 .reason small{color:#48665e;letter-spacing:0;font-size:14px}
 .reason a{font-weight:650;text-underline-offset:3px}
 .reason .hint{border-top:1px solid #d4e1db;padding-top:9px}
-.keygrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.keygrid span{background:#eef5f0;text-align:center;padding:6px 0;border-radius:6px}.answerkey{margin:12px 0}#de-8{border:2px solid #196853;scroll-margin:16px}#de-8 p{margin:4px 0}@media(max-width:720px){.keygrid{grid-template-columns:repeat(5,1fr)}}
+.keygrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.keygrid span{background:#eef5f0;text-align:center;padding:6px 0;border-radius:6px}.answerkey{margin:12px 0}#de-8,#de-9{border:2px solid #196853;scroll-margin:16px}#de-8 p,#de-9 p{margin:4px 0}@media(max-width:720px){.keygrid{grid-template-columns:repeat(5,1fr)}}
 </style>
 <main><header><a href="./">← Ôn lý thuyết</a><strong>SP1035 · CNXHKH</strong></header><div id="notice" role="alert"></div><div id="app"></div></main>
 <dialog id="confirmBox"><h2 id="ask"></h2><p id="detail"></p><div class="row"><button onclick="box.close()">Quay lại</button><button class="go" id="yes">Xác nhận</button></div></dialog>
@@ -42,9 +42,9 @@ function topPage(){window.scrollTo(0,0)}
 function ask(q,d,yes){$('ask').textContent=q;$('detail').textContent=d;$('yes').onclick=()=>{box.close();yes()};box.showModal()}
 function home(){
  active=false
- app.innerHTML='<div class="hero"><small>LUYỆN THI · 08 ĐỀ</small><h1>Chủ nghĩa xã hội khoa học</h1><p>Đề 01–07 · 50 câu trong 50 phút<br>Đề 08 · 40 câu trong 40 phút · Phỏng theo mã 1714</p><p>Chọn chế độ rồi chọn đề. Mỗi chế độ lưu bài riêng. Tạm dừng để nghỉ, hết giờ bài tự nộp.</p><div class="modes" role="group" aria-label="Chế độ làm bài"><button aria-pressed="'+!practice+'" onclick="selectMode(false)">Thi thử<span>Được đổi đáp án, chấm khi nộp.</span></button><button aria-pressed="'+practice+'" onclick="selectMode(true)">Luyện tập<span>Chọn một lần, xem ngay lời giải và trang sách.</span></button></div></div><div class="list">'+bank.map((_,i)=>{
+ app.innerHTML='<div class="hero"><small>LUYỆN THI · 09 ĐỀ</small><h1>Chủ nghĩa xã hội khoa học</h1><p>Đề 01–07 · 50 câu trong 50 phút<br>Đề 08–09 · 40 câu trong 40 phút · Đề 09 nâng cao</p><p>Chọn chế độ rồi chọn đề. Mỗi chế độ lưu bài riêng. Tạm dừng để nghỉ, hết giờ bài tự nộp.</p><div class="modes" role="group" aria-label="Chế độ làm bài"><button aria-pressed="'+!practice+'" onclick="selectMode(false)">Thi thử<span>Được đổi đáp án, chấm khi nộp.</span></button><button aria-pressed="'+practice+'" onclick="selectMode(true)">Luyện tập<span>Chọn một lần, xem ngay lời giải và trang sách.</span></button></div></div><div class="list">'+bank.map((_,i)=>{
  let r=read(i);if(r&&!r.end&&!r.pausedAt&&Date.now()>=r.until){id=i;run=r;finish(false);r=run}
- return '<article id="de-'+(i+1)+'"><div class="row"><h2>'+label(i)+'</h2><small class="soft">MÃ '+code(i)+'</small></div>'+(i===7?'<p><b>40 câu · 40 phút</b><br>Phỏng theo đề 1714 · Giải thích từng lựa chọn sau khi nộp hoặc khi luyện.</p>':'')+(r?r.end?'<div><strong>'+score(r)+' / 10</strong> · '+r.correct+' đúng · '+fmt(elapsed(r))+'</div>':'<div>Đã chọn '+r.answers.filter(x=>x!==null).length+'/'+bank[i].length+' · '+(r.pausedAt?'<b>Đã dừng · '+remaining(r.until-r.pausedAt)+'</b>':'Còn <b data-until="'+r.until+'">'+remaining(r.until-Date.now())+'</b>')+'</div>':'<span class="soft">Chưa làm · '+bank[i].length+' câu</span>')+'<div class="row">'+(r&&r.end?'<button onclick="openExam('+i+')">Xem bài</button><button class="go" onclick="retry('+i+')">Làm lại</button>':'<button class="go" onclick="openExam('+i+')">'+(r?.pausedAt?'Mở bài đang dừng':r?'Tiếp tục':'Bắt đầu')+' →</button>')+'</div></article>'
+ return '<article id="de-'+(i+1)+'"><div class="row"><h2>'+label(i)+'</h2><small class="soft">MÃ '+code(i)+'</small></div>'+(i===8?'<p><b>Nâng cao · 40 câu · 40 phút</b><br>Phỏng theo đề 1714 · Phân biệt các khái niệm gần nghĩa. Có lời giải A–D và trang giáo trình.</p>':i===7?'<p><b>40 câu · 40 phút</b><br>Phỏng theo đề 1714 · Giải thích từng lựa chọn sau khi nộp hoặc khi luyện.</p>':'')+(r?r.end?'<div><strong>'+score(r)+' / 10</strong> · '+r.correct+' đúng · '+fmt(elapsed(r))+'</div>':'<div>Đã chọn '+r.answers.filter(x=>x!==null).length+'/'+bank[i].length+' · '+(r.pausedAt?'<b>Đã dừng · '+remaining(r.until-r.pausedAt)+'</b>':'Còn <b data-until="'+r.until+'">'+remaining(r.until-Date.now())+'</b>')+'</div>':'<span class="soft">Chưa làm · '+bank[i].length+' câu</span>')+'<div class="row">'+(r&&r.end?'<button onclick="openExam('+i+')">Xem bài</button><button class="go" onclick="retry('+i+')">Làm lại</button>':'<button class="go" onclick="openExam('+i+')">'+(r?.pausedAt?'Mở bài đang dừng':r?'Tiếp tục':'Bắt đầu')+' →</button>')+'</div></article>'
  }).join('')+'</div>';topPage()
 }
 function retry(i){ask('Làm lại '+label(i)+'?','Lượt mới sẽ thay kết quả gần nhất của đề này.',()=>openExam(i,true))}
@@ -848,9 +848,773 @@ reasons.push([
   ]
  ]
 ])
+bank.push([
+ [
+  "Khi phân tích cuộc đấu tranh giai cấp trong thời kỳ quá độ, giáo trình phân biệt điều kiện mới, nội dung mới và hình thức mới. Nhận định nào chỉ đúng hình thức cơ bản của cuộc đấu tranh ấy?",
+  "Xây dựng toàn diện xã hội mới",
+  "Hòa bình tổ chức xây dựng",
+  "Giai cấp công nhân trở thành giai cấp cầm quyền",
+  "Xây dựng nhà nước có tính kinh tế",
+  1,
+  "1.1"
+ ],
+ [
+  "Trong một quốc gia đa tộc người, sự thống nhất của ngôn ngữ chung được biểu hiện trước hết ở hai yếu tố nào theo giáo trình?",
+  "Vốn từ vựng cơ bản và cách phát âm địa phương",
+  "Cấu trúc ngữ pháp và hệ thống chữ viết",
+  "Tiếng nói giao tiếp và chữ viết hành chính",
+  "Cấu trúc ngữ pháp và vốn từ vựng cơ bản",
+  3,
+  "1.1"
+ ],
+ [
+  "Khi khái quát bản chất chính trị của dân chủ xã hội chủ nghĩa, giáo trình dùng ba thuộc tính nào theo đúng quan hệ giữa giai cấp, nhân dân và dân tộc?",
+  "Bản chất giai cấp công nhân, tính nhân dân rộng rãi, tính dân tộc sâu sắc",
+  "Bản chất giai cấp công nhân, tính dân tộc rộng rãi, tính nhân dân sâu sắc",
+  "Bản chất dân tộc, tính nhân dân rộng rãi, tính giai cấp công nhân sâu sắc",
+  "Bản chất nhân dân lao động, tính giai cấp công nhân, tính dân tộc sâu sắc",
+  0,
+  "1.1"
+ ],
+ [
+  "Khi chuyển từ tiêu chí thành phần kinh tế sang tiêu chí trình độ và sự rèn luyện, giáo trình xác định bộ phận nào giữ vai trò chủ đạo trong cơ cấu công nhân, trong lao động và phong trào công đoàn Việt Nam?",
+  "Công nhân trực tiếp sản xuất và công nhân gián tiếp vận hành",
+  "Công nhân công nghiệp và công nhân trong các ngành dịch vụ",
+  "Công nhân tri thức và công nhân trẻ được đào tạo, rèn luyện",
+  "Công nhân khu vực nhà nước và công nhân khu vực tập thể",
+  2,
+  "1.1"
+ ],
+ [
+  "Khi so sánh giáo dục gia đình truyền thống với giáo dục gia đình trong xã hội mới, điểm nào được giáo trình xếp vào phần tiếp nối giữa hai thời kỳ?",
+  "Trang bị công cụ để con cái hội nhập thế giới",
+  "Giảm vai trò giáo dục của các thành viên gia đình",
+  "Đề cao sự hy sinh của cá nhân vì cộng đồng",
+  "Tăng đầu tư tài chính cho việc học của con",
+  2,
+  "1.1"
+ ],
+ [
+  "Một liên minh sản xuất đã bảo đảm đầu ra cho cả ba bên, nhưng sau khi giá biến động, mỗi bên đề nghị một cách chia chi phí khác nhau. Kết luận nào sát nhất với cơ sở kinh tế của liên minh?",
+  "Bất đồng về phân chia chứng tỏ trước đó chỉ có liên minh chính trị",
+  "Lợi ích chung tạo liên kết, lợi ích riêng vẫn cần được điều hòa",
+  "Lợi ích chung đã hình thành nên bất đồng chỉ còn thuộc về nhận thức",
+  "Thống nhất lợi ích đòi hỏi mỗi bên chịu cùng một tỷ lệ chi phí",
+  1,
+  "2.1"
+ ],
+ [
+  "Cử tri góp ý về năng lực của đại biểu, nhờ đó cơ quan dân cử phát hiện người không còn đáp ứng yêu cầu. Xét chiều tác động từ dân chủ đến nhà nước, kết quả trực tiếp nào được minh họa?",
+  "Kiểm soát quyền lực và sàng lọc người thực thi công vụ",
+  "Thể chế hóa yêu cầu dân chủ thành quy định có tính bắt buộc",
+  "Phân công quyền lực giữa các cơ quan trong bộ máy nhà nước",
+  "Tổ chức thi hành các quyền dân chủ đã được pháp luật ghi nhận",
+  0,
+  "2.1"
+ ],
+ [
+  "Trong cương lĩnh chính trị của các Đảng Cộng sản ở những nước tư bản, đâu là đích đấu tranh lâu dài của lực lượng lao động khi xét riêng vấn đề quyền lực?",
+  "Xây dựng đảng cầm quyền trong sạch, vững mạnh",
+  "Chống bất công và bất bình đẳng trong xã hội",
+  "Nâng cao năng suất và chất lượng sản xuất xã hội",
+  "Giành chính quyền về tay người lao động",
+  3,
+  "1.1"
+ ],
+ [
+  "Một tỉnh mở lớp đào tạo cán bộ văn hóa và tổ chức khám bệnh lưu động cho đồng bào dân tộc thiểu số. Nếu xếp theo nội dung chính sách dân tộc ở Việt Nam, hai việc này lần lượt thuộc lĩnh vực nào?",
+  "Chính trị và xã hội",
+  "Văn hóa và xã hội",
+  "Văn hóa và kinh tế",
+  "Xã hội và xã hội",
+  1,
+  "2.1"
+ ],
+ [
+  "Cụm nào hoàn chỉnh đúng đặc trưng về quan hệ giữa các dân tộc trong cộng đồng Việt Nam theo Cương lĩnh bổ sung, phát triển năm 2011?",
+  "Bình đẳng, đoàn kết, tôn trọng và giúp nhau cùng phát triển",
+  "Bình đẳng, đoàn kết và giúp đỡ lẫn nhau cùng phát triển",
+  "Bình đẳng, đoàn kết, tôn trọng và giúp nhau cùng tiến bộ",
+  "Bình đẳng, đoàn kết và giúp đỡ lẫn nhau cùng tiến bộ",
+  0,
+  "1.1"
+ ],
+ [
+  "Trong phần chức năng gia đình, giáo trình xếp việc bố trí quỹ thời gian nhàn rỗi để duy trì sở thích lành mạnh cùng nhóm với hoạt động nào?",
+  "Truyền cho trẻ những quy tắc ứng xử đầu đời",
+  "Động viên người thân vượt qua khủng hoảng tình cảm",
+  "Chăm sóc thành viên đau ốm để bảo đảm cân bằng tâm lý",
+  "Phân bổ khoản thu của các thành viên cho đời sống chung",
+  3,
+  "1.1"
+ ],
+ [
+  "Trong nhóm giải pháp phát huy dân chủ xã hội chủ nghĩa ở Việt Nam, xây dựng Nhà nước pháp quyền xã hội chủ nghĩa vững mạnh được nêu với tư cách nào?",
+  "Chủ thể thực hiện vai trò lãnh đạo chính trị đối với Nhà nước",
+  "Cơ sở kinh tế vững chắc để xây dựng nền dân chủ",
+  "Điều kiện để thực thi dân chủ xã hội chủ nghĩa",
+  "Hệ thống phản biện xã hội đối với hoạt động công quyền",
+  2,
+  "1.1"
+ ],
+ [
+  "Khi nói đến trách nhiệm xây dựng giai cấp công nhân Việt Nam, ngoài hệ thống chính trị và toàn xã hội, hai chủ thể nào được nhấn mạnh lần lượt bằng các cụm “nỗ lực vươn lên” và “tham gia đóng góp tích cực”?",
+  "Tổ chức công đoàn – người sử dụng lao động",
+  "Bản thân mỗi công nhân – tổ chức công đoàn",
+  "Bản thân mỗi công nhân – người sử dụng lao động",
+  "Người sử dụng lao động – bản thân mỗi công nhân",
+  2,
+  "1.1"
+ ],
+ [
+  "Một cộng đồng vẫn tự nhận cùng nguồn gốc và duy trì bản sắc riêng, dù thế hệ trẻ chuyển sang dùng ngôn ngữ của cộng đồng khác. Sai sót trong lập luận “đổi tiếng nói nên đã đổi tộc người” nằm ở đâu?",
+  "Lấy sự thay đổi một tiêu chí làm đủ căn cứ kết luận về cả cộng đồng",
+  "Chưa xác minh cộng đồng ấy còn sở hữu lãnh thổ riêng hay không",
+  "Đã dùng ngôn ngữ làm tiêu chí vốn chỉ áp dụng cho quốc gia",
+  "Chưa xét thế hệ trẻ có thay đổi quốc tịch cùng ngôn ngữ hay không",
+  0,
+  "2.1"
+ ],
+ [
+  "Trong nội dung kinh tế của liên minh công nhân, nông dân, trí thức ở Việt Nam, lực lượng nào được giáo trình đặc biệt nhấn mạnh khi nói đến mở rộng liên kết ngoài ba lực lượng nêu trên?",
+  "Đội ngũ công nhân kỹ thuật",
+  "Đội ngũ doanh nhân",
+  "Lực lượng nông dân sản xuất hàng hóa",
+  "Đội ngũ cán bộ khoa học",
+  1,
+  "1.1"
+ ],
+ [
+  "Trong tám mối quan hệ lớn nêu ở Cương lĩnh bổ sung, phát triển năm 2011, yếu tố nào đi cùng “độc lập, tự chủ” để tạo thành một cặp quan hệ?",
+  "Định hướng xã hội chủ nghĩa",
+  "Ổn định và phát triển",
+  "Bảo vệ Tổ quốc xã hội chủ nghĩa",
+  "Hội nhập quốc tế",
+  3,
+  "1.1"
+ ],
+ [
+  "Trong lịch sử dân chủ xã hội chủ nghĩa, cặp sự kiện nào được giáo trình dùng để phân biệt mốc phôi thai và mốc chính thức xác lập theo đúng thứ tự?",
+  "Công xã Paris – Cách mạng Tháng Mười Nga",
+  "Công xã Paris – Cách mạng Tháng Hai ở Nga",
+  "Cách mạng Tháng Mười Nga – thành lập Liên bang Xô viết",
+  "Cách mạng Pháp năm 1789 – Công xã Paris",
+  0,
+  "1.1"
+ ],
+ [
+  "Trong lập luận của Cương lĩnh dân tộc của V.I.Lênin, quyền nào vừa là cơ sở thực hiện quyền tự quyết, vừa là cơ sở xây dựng quan hệ hữu nghị giữa các dân tộc?",
+  "Quyền thành lập quốc gia dân tộc độc lập",
+  "Quyền tự nguyện liên hiệp với dân tộc khác",
+  "Quyền bình đẳng giữa các dân tộc",
+  "Quyền lựa chọn chế độ chính trị của dân tộc mình",
+  2,
+  "1.1"
+ ],
+ [
+  "Theo cách trình bày về các cơ sở xây dựng gia đình, hệ thống chính sách và pháp luật của Nhà nước tác động đến quá trình hình thành gia đình mới theo hai hướng nào?",
+  "Xác nhận sự tự nguyện và công nhận quan hệ vợ chồng",
+  "Định hướng và thúc đẩy quá trình hình thành gia đình mới",
+  "Hình thành tình yêu và duy trì sự tự nguyện của đôi bên",
+  "Xác lập chế độ sở hữu và trực tiếp phân công lao động gia đình",
+  1,
+  "1.1"
+ ],
+ [
+  "Theo giáo trình, bên cạnh bản chất giai cấp công nhân, sức mạnh của Đảng Cộng sản còn được biểu hiện ở mối quan hệ nào?",
+  "Sự kết hợp giữa lý luận khoa học và phong trào công nhân",
+  "Mối quan hệ giữa đội tiên phong và giai cấp sản sinh ra mình",
+  "Sự phân công giữa cơ quan lãnh đạo và cơ quan quản lý",
+  "Mối liên hệ mật thiết với nhân dân và đông đảo quần chúng lao động",
+  3,
+  "1.1"
+ ],
+ [
+  "Khi vận dụng quyền dân tộc tự quyết, V.I.Lênin đặc biệt lưu ý nhóm dân tộc nào, xét theo vị thế của họ trong quan hệ giữa các dân tộc?",
+  "Các dân tộc bị áp bức và các dân tộc phụ thuộc",
+  "Các dân tộc có trình độ kinh tế và kỹ thuật thấp",
+  "Các dân tộc cư trú phân tán và các dân tộc sống xen kẽ",
+  "Các dân tộc ít người và các dân tộc có dân số giảm",
+  0,
+  "1.1"
+ ],
+ [
+  "Đại hội VI nhận xét ở đâu nhân dân lao động có ý thức làm chủ và thực sự được làm chủ thì ở đó xuất hiện phong trào cách mạng. Xét quan hệ nhân quả trong nhận xét này, dân chủ giữ vai trò nào?",
+  "Nguyên tắc phân công giữa các cơ quan nhà nước",
+  "Hình thức tổ chức quyền lực của giai cấp cầm quyền",
+  "Động lực của sự phát triển đất nước",
+  "Mục tiêu mà sự phát triển đất nước hướng tới",
+  2,
+  "2.1"
+ ],
+ [
+  "Ba bên dự định xây một trung tâm chế biến. Họ có số liệu nhu cầu tiêu thụ, nhưng chưa biết công suất sẵn có của từng bên nên có nguy cơ đầu tư trùng lặp. Theo nội dung kinh tế của liên minh, khâu nào cần bổ sung trực tiếp nhất?",
+  "Xác lập cơ chế chuyển giao công nghệ giữa các bên tham gia",
+  "Xác định tỷ lệ phân phối lợi nhuận khi trung tâm đi vào hoạt động",
+  "Tính tỷ trọng từng ngành trong cơ cấu kinh tế địa phương",
+  "Đánh giá tiềm lực của các bên trước khi lập kế hoạch đầu tư",
+  3,
+  "2.1"
+ ],
+ [
+  "Khi trình bày biến đổi về vị thế chính trị ở một số nước xã hội chủ nghĩa, giáo trình phân biệt hai chủ thể nào tương ứng với “giai cấp giữ vai trò lãnh đạo” và “đội tiên phong giữ vai trò cầm quyền”?",
+  "Giai cấp công nhân – nhà nước xã hội chủ nghĩa",
+  "Giai cấp công nhân – Đảng Cộng sản",
+  "Đảng Cộng sản – giai cấp công nhân",
+  "Liên minh công nhân, nông dân, trí thức – Đảng Cộng sản",
+  1,
+  "1.1"
+ ],
+ [
+  "Theo giáo trình, với sự phát triển của hệ thống giáo dục xã hội và sự xuất hiện các hiện tượng tiêu cực trong nhà trường, hai xu hướng nào cùng xảy ra, tạo nên mâu thuẫn trong giáo dục gia đình Việt Nam?",
+  "Vai trò giáo dục của gia đình giảm, niềm tin vào trường trong rèn nhân cách tăng",
+  "Vai trò giáo dục của gia đình giảm, niềm tin vào trường trong rèn nhân cách giảm",
+  "Vai trò giáo dục của gia đình tăng, niềm tin vào trường trong rèn nhân cách giảm",
+  "Vai trò giáo dục của gia đình tăng, niềm tin vào trường trong rèn nhân cách tăng",
+  1,
+  "1.1"
+ ],
+ [
+  "So sánh hai Cương lĩnh năm 1991 và 2011, cụm chỉ đối tượng của quan hệ hữu nghị và hợp tác quốc tế đã thay đổi theo trình tự nào?",
+  "Từ “các nước xã hội chủ nghĩa” sang “các nước” trên thế giới",
+  "Từ “các nước” sang “nhân dân tất cả các nước” trên thế giới",
+  "Từ “nhân dân tất cả các nước” sang “các nước” trên thế giới",
+  "Từ “nhân dân tất cả các nước” sang “các dân tộc trong cộng đồng Việt Nam”",
+  2,
+  "1.1"
+ ],
+ [
+  "Khi làm rõ quyền làm chủ về kinh tế, ngoài tư liệu sản xuất chủ yếu, giáo trình còn nêu quyền làm chủ trong quá trình sản xuất kinh doanh, quản lý và khâu nào?",
+  "Phân phối",
+  "Tiêu dùng",
+  "Tích lũy",
+  "Trao đổi",
+  0,
+  "1.1"
+ ],
+ [
+  "Theo quan điểm của chủ nghĩa Mác – Lênin, trong quan hệ giữa con người và tôn giáo, sự đảo ngược giữa chủ thể sáng tạo và sản phẩm được biểu hiện thế nào?",
+  "Con người thay đổi sinh hoạt tôn giáo khi hoàn cảnh thay đổi",
+  "Con người gửi ước vọng của mình vào hình tượng tôn giáo",
+  "Con người phụ thuộc tự nhiên nên hình thành biểu tượng về thần linh",
+  "Con người sáng tạo ra tôn giáo rồi lại lệ thuộc vào sản phẩm ấy",
+  3,
+  "1.1"
+ ],
+ [
+  "Gia đình thay phiên chăm sóc bà sau một biến cố để bà bớt lo âu, giữ được cân bằng tâm lý. Nếu phân loại theo mục đích được nêu, vì sao giáo trình xếp hoạt động này vào chức năng thường xuyên của gia đình?",
+  "Vì trực tiếp truyền thụ chuẩn mực hiếu thảo cho trẻ em",
+  "Vì trực tiếp điều chỉnh chi tiêu và thời gian nhàn rỗi của hộ",
+  "Vì trực tiếp tái tạo sức lao động cho quá trình sản xuất",
+  "Vì trực tiếp đáp ứng nhu cầu tâm sinh lý và duy trì tình cảm",
+  3,
+  "2.1"
+ ],
+ [
+  "Một địa phương được phân cấp xử lý thêm một số công việc và cho rằng vì vậy mình có một phần quyền lực nhà nước độc lập với Trung ương. Nhận định ấy nhầm lẫn hai vấn đề nào?",
+  "Phân cấp thực hiện thẩm quyền với chia tách quyền lực nhà nước",
+  "Phân công lập pháp, hành pháp với phối hợp giữa các ngành",
+  "Phân cấp theo địa bàn với mở rộng hình thức dân chủ trực tiếp",
+  "Kiểm soát trong bộ máy với giám sát của nhân dân",
+  0,
+  "2.1"
+ ],
+ [
+  "Trong chương trình phối hợp do Mặt trận Tổ quốc kết nối, hai tổ chức nào được giáo trình nêu đích danh để chủ động hướng dẫn phong trào thi đua của thế hệ trẻ trong khối liên minh?",
+  "Mặt trận Tổ quốc Việt Nam và Đoàn Thanh niên Cộng sản Hồ Chí Minh",
+  "Hội Liên hiệp Thanh niên Việt Nam và Hội Nông dân Việt Nam",
+  "Đoàn Thanh niên Cộng sản Hồ Chí Minh và Hội Liên hiệp Thanh niên Việt Nam",
+  "Công đoàn và Liên hiệp các Hội Khoa học và Kỹ thuật Việt Nam",
+  2,
+  "2.1"
+ ],
+ [
+  "Khi so sánh công nhân hiện đại với công nhân thế kỷ XIX, giáo trình gắn việc làm rõ tương đồng và khác biệt với hai nhiệm vụ nhận thức nào?",
+  "Xác định lại bản chất giai cấp theo mức sống và giữ nguyên phương thức đấu tranh",
+  "Khẳng định giá trị lý luận đã có và bổ sung nhận thức về thực hiện sứ mệnh hiện nay",
+  "Khẳng định công nghệ lao động không đổi và cập nhật riêng cơ cấu thu nhập",
+  "Phân định lao động chân tay với trí óc và xác lập hai sứ mệnh riêng",
+  1,
+  "1.1"
+ ],
+ [
+  "Một tôn giáo ra đời ngoài Việt Nam, sau khi truyền vào đã tiếp nhận phong tục địa phương. Cặp nhận xét nào có thể đồng thời đúng theo hai tiêu chí nguồn gốc và văn hóa?",
+  "Du nhập xét về nơi hình thành, mang dấu ấn Việt Nam xét về văn hóa",
+  "Nội sinh xét về nguồn gốc, có liên hệ quốc tế xét về tổ chức",
+  "Du nhập xét về nguồn gốc, giữ nguyên văn hóa nơi phát sinh",
+  "Nội sinh xét về nơi hình thành, du nhập xét về hệ thống nghi lễ",
+  0,
+  "1.1"
+ ],
+ [
+  "Một hộ đã bán sản phẩm ra thị trường nhưng khó chuyển sang sản xuất hàng hóa chuyên sâu khi hội nhập. Nhóm yếu tố nào giải thích trực tiếp hạn chế nội tại này theo giáo trình?",
+  "Thu nhập bằng tiền tăng, chi tiêu tăng, cơ cấu tiêu dùng đổi",
+  "Thị trường mở rộng, cạnh tranh tăng, tiêu chuẩn sản phẩm cao",
+  "Quy mô nhỏ, ít lao động, chủ yếu sản xuất để tự tiêu dùng",
+  "Quy mô nhỏ, ít lao động, chủ yếu tự tổ chức sản xuất",
+  3,
+  "2.1"
+ ],
+ [
+  "Theo V.I.Lênin, để xây dựng văn hóa vô sản, sau khi hiểu chính xác nền văn hóa do nhân loại sáng tạo trong lịch sử, nhiệm vụ nào còn phải thực hiện đối với di sản đó?",
+  "Giới hạn việc kế thừa ở sản phẩm do công nhân sáng tạo",
+  "Cải tạo nền văn hóa đã được tiếp nhận",
+  "Chuyển trọng tâm sang phổ biến tri thức có sẵn trong xã hội",
+  "Khôi phục nguyên trạng các giá trị từng có trong lịch sử",
+  1,
+  "1.1"
+ ],
+ [
+  "Một cơ quan đã đăng toàn văn dự thảo liên quan trực tiếp đến lợi ích người dân, nhưng chưa có cách tiếp nhận và lắng nghe ý kiến. Để hoàn thiện giám sát, phản biện xã hội, biện pháp nào bổ sung đúng khâu còn thiếu?",
+  "Cụ thể hóa quy chế và hình thức lấy ý kiến nhân dân",
+  "Phân cấp thẩm quyền ban hành văn bản cho cơ quan gần dân",
+  "Mở rộng số kênh đưa dự thảo đến người dân",
+  "Tăng phối hợp giữa các đơn vị tham gia soạn thảo",
+  0,
+  "2.1"
+ ],
+ [
+  "Khi cách mạng chuyển sang giai đoạn xây dựng xã hội mới, tính tất yếu kinh tế của liên minh nổi lên. Theo giáo trình, sự thay đổi này phải được hiểu trong quan hệ nào với tính tất yếu chính trị – xã hội?",
+  "Yêu cầu kinh tế thay thế yêu cầu chính trị – xã hội sau khi đã giành chính quyền",
+  "Yêu cầu kinh tế mới bắt đầu phát sinh từ lúc các bên nắm chính quyền",
+  "Yêu cầu kinh tế trở nên quyết định trong khi yêu cầu chính trị – xã hội vẫn tồn tại",
+  "Yêu cầu chính trị – xã hội trở thành kết quả tự phát của các hợp đồng kinh tế",
+  2,
+  "1.1"
+ ],
+ [
+  "Hai nhóm cùng theo một tôn giáo nhưng khác nhau về mức độ tin và cách thực hành. Chưa có dữ kiện về xung đột lợi ích. Theo phân tích hai mặt của vấn đề tôn giáo, nhận xét nào được phép rút ra?",
+  "Khác biệt chỉ thuộc mặt tư tưởng khi một bên không có đạo",
+  "Có mâu thuẫn chính trị vì các nhóm đã khác cách thực hành",
+  "Có thể xác định tính đối kháng từ mức độ chênh lệch niềm tin",
+  "Có khác biệt về mặt tư tưởng ngay trong cộng đồng cùng đạo",
+  3,
+  "1.1"
+ ],
+ [
+  "Một chương trình đưa công nghệ công nghiệp về nông thôn giúp tăng năng suất nông nghiệp, đồng thời rèn đội ngũ công nhân trong môi trường sản xuất hiện đại. Nếu hỏi tác động trở lại đối với chính chủ thể thực hiện công nghiệp hóa, cần chọn kết quả nào?",
+  "Nâng khả năng hội nhập của sản phẩm nông nghiệp địa phương",
+  "Thắt chặt liên kết giữa công nghiệp với kinh tế nông thôn",
+  "Phát triển phẩm chất của công nhân hiện đại trong lao động",
+  "Tạo thêm động lực phát triển nông nghiệp theo hướng bền vững",
+  2,
+  "2.1"
+ ],
+ [
+  "Khi đề cập yêu cầu thay đổi quan niệm truyền thống về vai trò của con trai, giáo trình đặt trách nhiệm bình đẳng của con trai và con gái vào cặp công việc nào?",
+  "Tạo thu nhập cho gia đình và phân chia tài sản thừa kế",
+  "Chăm sóc cha mẹ già và thờ phụng tổ tiên",
+  "Thờ phụng tổ tiên và quyết định người làm chủ gia đình",
+  "Chăm sóc cha mẹ già và quyết định quy mô sinh con",
+  1,
+  "1.1"
+ ]
+])
+reasons.push([
+ [
+  3,
+  "69–70",
+  [
+   "Đây là nội dung mới. Chữ “xây dựng” cũng xuất hiện trong hình thức nên dễ gây nhầm.",
+   "“Hình thức” hỏi cách tiến hành cuộc đấu tranh sau khi đã có chính quyền.",
+   "Giành được quyền lực tạo ra điều kiện mới để tiến hành đấu tranh.",
+   "Giáo trình đặt nhiệm vụ này ở trọng tâm của nội dung mới."
+  ]
+ ],
+ [
+  6,
+  "130",
+  [
+   "Vế đầu đúng. Các địa phương vẫn có thể phát âm khác nhau trong cùng một ngôn ngữ.",
+   "Ngữ pháp phù hợp, còn chữ viết là phương tiện ghi lại ngôn ngữ. Đề cần thành phần từ vựng.",
+   "Cặp này mô tả hình thức sử dụng, chưa nêu hai yếu tố cấu trúc tạo nên tính thống nhất.",
+   "Đây là hai thành phần cốt lõi của hệ thống ngôn ngữ được giáo trình nêu cùng nhau."
+  ]
+ ],
+ [
+  4,
+  "89",
+  [
+   "Bản chất xác định lập trường giai cấp. Hai tính chất còn lại chỉ phạm vi nhân dân và chiều sâu dân tộc.",
+   "Ba danh từ đều quen thuộc nhưng “rộng rãi” đi với nhân dân, “sâu sắc” đi với dân tộc.",
+   "Tính dân tộc được nhấn mạnh song không thay thế bản chất giai cấp trong cách khái quát này.",
+   "Phương án đảo vị trí giữa chủ thể làm chủ và giai cấp quy định bản chất chính trị."
+  ]
+ ],
+ [
+  2,
+  "48",
+  [
+   "Cặp này mô tả cách tham gia sản xuất, không xác định hai bộ phận được nhấn mạnh.",
+   "Cách chia theo ngành chưa cho biết trình độ nghề và quá trình rèn luyện.",
+   "Cặp này gắn năng lực làm chủ công nghệ với đào tạo nghề và rèn luyện trong thực tiễn.",
+   "Đây là phân nhóm theo thành phần kinh tế, đúng vào tiêu chí mà đề đã chuyển khỏi."
+  ]
+ ],
+ [
+  7,
+  "173",
+  [
+   "Đây là hướng mở rộng nội dung giáo dục trong bối cảnh mới.",
+   "Đây là xu hướng gắn với sự phát triển của hệ thống giáo dục xã hội hiện đại.",
+   "Đây là giá trị được cả hai thời kỳ cùng nhấn mạnh. Câu hỏi giới hạn ở điểm tiếp nối.",
+   "Giáo trình nêu đây là xu hướng biến đổi về nguồn lực hiện nay."
+  ]
+ ],
+ [
+  5,
+  "115",
+  [
+   "Cam kết đầu ra đã thể hiện nhu cầu kinh tế chung, dù phân chia sau đó có tranh chấp.",
+   "Các bên cùng cần đầu ra nhưng chịu chi phí khác nhau. Chính sự khác biệt ấy đòi hỏi tiếp tục giải quyết mâu thuẫn.",
+   "Mỗi cách chia làm thay đổi thu nhập thực tế. Giảm vấn đề xuống nhận thức bỏ mất lợi ích vật chất.",
+   "Đồng thuận có thể dựa trên mức đóng góp và rủi ro khác nhau. Chia đều là một phương án cụ thể."
+  ]
+ ],
+ [
+  4,
+  "96–97",
+  [
+   "Thông tin từ dân giúp phát hiện người không đáp ứng yêu cầu, thể hiện chiều tác động của dân chủ lên bộ máy.",
+   "Đây là chiều ngược lại, từ nhà nước tới việc thực hiện dân chủ. Tình huống chưa có quy định mới.",
+   "Phân công xác định thẩm quyền của từng cơ quan. Tình huống đánh giá người thực hiện thẩm quyền.",
+   "Đây là vai trò bảo đảm của nhà nước. Câu hỏi nhấn kết quả đối với chất lượng bộ máy."
+  ]
+ ],
+ [
+  2,
+  "44",
+  [
+   "Nhiệm vụ này được đặt ra trong bối cảnh Đảng Cộng sản đã cầm quyền ở các nước xã hội chủ nghĩa.",
+   "Đây chính là mục tiêu trực tiếp được đặt cạnh mục tiêu lâu dài trong giáo trình.",
+   "Năng suất phản ánh nội dung kinh tế. Câu hỏi giới hạn ở đích chính trị.",
+   "Đích lâu dài liên quan đến chuyển giao quyền lực chính trị cho các lực lượng lao động."
+  ]
+ ],
+ [
+  6,
+  "140",
+  [
+   "Từ “cán bộ” dễ gợi xây dựng hệ thống chính trị. Chuyên môn văn hóa mới là chi tiết phân loại việc đầu.",
+   "Đào tạo nhân lực phục vụ thiết chế văn hóa thuộc chính sách văn hóa. Chăm sóc y tế thuộc an sinh xã hội.",
+   "Khám bệnh có thể làm giảm chi phí hộ gia đình, song giảm chi phí chỉ là hệ quả của dịch vụ y tế.",
+   "Đào tạo dễ gợi giáo dục nói chung, nhưng đối tượng ở đây là cán bộ văn hóa được giáo trình xếp riêng."
+  ]
+ ],
+ [
+  3,
+  "73–74",
+  [
+   "Hai dấu hiệu đi cùng nhau trong bản năm 2011 là “tôn trọng” và “cùng phát triển”.",
+   "Cụm cuối phù hợp với năm 2011, song còn thiếu yếu tố tôn trọng.",
+   "Có thêm “tôn trọng”, nhưng cụm cuối vẫn giữ cách kết của bản năm 1991.",
+   "Cách diễn đạt này thuộc bản năm 1991. Đề đã xác định mốc bổ sung, phát triển."
+  ]
+ ],
+ [
+  7,
+  "164",
+  [
+   "Hoạt động này thuộc nuôi dưỡng, giáo dục. Môi trường văn hóa lành mạnh có thể hỗ trợ giáo dục nhưng đề hỏi cách dùng thời gian.",
+   "Động viên trực tiếp đáp ứng nhu cầu tinh thần. Câu hỏi nhấn cách phân bổ nguồn lực sinh hoạt.",
+   "Hai việc đều giúp nâng cao sức khỏe, nhưng chăm sóc người ốm được nêu ở chức năng tình cảm, tâm sinh lý.",
+   "Tổ chức tiêu dùng gồm sử dụng cả thu nhập lẫn thời gian nhàn rỗi. Đây là điểm dễ bỏ sót khi chỉ nghĩ đến tiền."
+  ]
+ ],
+ [
+  4,
+  "104–105",
+  [
+   "Đây là vị trí của Đảng trong quan hệ với Nhà nước. Hai chủ thể đã bị đổi chỗ.",
+   "Vai trò này được gắn với hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa.",
+   "Nhà nước tạo khuôn khổ và tổ chức thực hiện để người dân sử dụng được quyền dân chủ.",
+   "Giám sát và phản biện là một giải pháp riêng, có đối tượng bao gồm chính hoạt động nhà nước."
+  ]
+ ],
+ [
+  2,
+  "54",
+  [
+   "Vế sau đúng. Công đoàn có vai trò quan trọng trực tiếp trong chăm lo, nhưng không thay chủ thể tự rèn luyện.",
+   "Công đoàn cũng tham gia xây dựng giai cấp. Tuy nhiên, cụm thứ hai nhấn vào trách nhiệm của phía sử dụng lao động.",
+   "Vươn lên là yêu cầu đối với chính người công nhân. Đóng góp tích cực được nêu riêng cho bên sử dụng lao động.",
+   "Hai chủ thể đều phù hợp với chủ đề chung nhưng bị đảo vị trí so với hai yêu cầu cụ thể."
+  ]
+ ],
+ [
+  6,
+  "130–132",
+  [
+   "Ngôn ngữ có giá trị nhận diện, nhưng giáo trình ghi nhận có cộng đồng thay tiếng mẹ đẻ mà vẫn giữ ý thức tộc người.",
+   "Lãnh thổ riêng thuộc bộ dấu hiệu của quốc gia. Đề đang xem xét bản sắc tộc người.",
+   "Cả quốc gia và tộc người đều có yếu tố ngôn ngữ. Sai ở mức kết luận rút ra từ tiêu chí này.",
+   "Quốc tịch thể hiện sự gắn bó pháp lý với quốc gia. Thay quốc tịch cũng chưa đủ để kết luận đổi tộc người."
+  ]
+ ],
+ [
+  5,
+  "120",
+  [
+   "Trình độ kỹ thuật cao không tự tách bộ phận này ra khỏi giai cấp công nhân.",
+   "Doanh nhân được nhấn mạnh ở phần mở rộng hợp tác kinh tế. Ba lực lượng được liệt kê ở đầu câu vẫn là nhóm xuất phát.",
+   "Chuyển sang sản xuất hàng hóa vẫn có thể diễn ra trong chính giai cấp nông dân.",
+   "Đội ngũ này thuộc lực lượng trí thức trong chính ba nhóm đã nêu."
+  ]
+ ],
+ [
+  3,
+  "76",
+  [
+   "Yếu tố này được đặt trong quan hệ với kinh tế thị trường. Gần về mục tiêu chưa đủ để ghép thành cặp.",
+   "Hai yếu tố này đi cùng đổi mới, dù ổn định cũng có thể hỗ trợ giữ vững độc lập.",
+   "Bảo vệ Tổ quốc được đặt cùng xây dựng chủ nghĩa xã hội trong một cặp khác.",
+   "Cặp này đặt yêu cầu giữ quyền tự quyết trong quá trình tham gia các quan hệ quốc tế."
+  ]
+ ],
+ [
+  4,
+  "86",
+  [
+   "Kinh nghiệm đấu tranh ở Pháp năm 1871 là mốc phôi thai. Nhà nước mới ở Nga năm 1917 đánh dấu sự xác lập.",
+   "Mốc đầu phù hợp. Cuộc cách mạng tháng Hai và tháng Mười cùng năm 1917 nhưng đem lại kết quả chính trị khác nhau.",
+   "Vế đầu đã là mốc xác lập. Việc tổ chức liên bang diễn ra sau khi nhà nước mới ra đời.",
+   "Hai sự kiện cùng gắn với Pháp nhưng năm 1871 mới là mốc phôi thai được hỏi."
+  ]
+ ],
+ [
+  6,
+  "134",
+  [
+   "Đây cũng là một cách thực hiện quyền tự quyết, chỉ bao quát hướng tách ra.",
+   "Đây là một khả năng nằm trong quyền tự quyết. Phương án lấy nội dung của quyền làm tiền đề của chính nó.",
+   "Có địa vị ngang nhau, các dân tộc mới có cơ sở lựa chọn vận mệnh và hợp tác mà không chịu đặc quyền của bên khác.",
+   "Lựa chọn con đường chính trị cụ thể hóa quyền tự quyết, trong khi đề hỏi cơ sở của quyền đó."
+  ]
+ ],
+ [
+  7,
+  "167",
+  [
+   "Hai ý tập trung vào kết hôn, hẹp hơn tác động của cả hệ thống chính sách tới gia đình.",
+   "Khung chính sách vừa nêu hướng phát triển vừa tạo điều kiện để gia đình biến đổi theo hướng ấy.",
+   "Pháp luật có thể bảo vệ tự nguyện, còn tình yêu xuất phát từ quan hệ cá nhân.",
+   "Vế đầu gợi cơ sở kinh tế, vế sau chuyển quyết định nội bộ gia đình sang Nhà nước."
+  ]
+ ],
+ [
+  2,
+  "40",
+  [
+   "Sự kết hợp này lý giải quy luật ra đời của Đảng. Đề hỏi biểu hiện sức mạnh khi hoạt động.",
+   "Phương án tiếp tục mô tả quan hệ giai cấp đã được đặt ở vế đầu.",
+   "Đây là quan hệ tổ chức trong hệ thống chính trị, chưa nêu sự gắn bó với quần chúng.",
+   "Cụm “bên cạnh” yêu cầu tìm chiều gắn bó xã hội rộng hơn quan hệ giữa Đảng và giai cấp mình."
+  ]
+ ],
+ [
+  6,
+  "134–135",
+  [
+   "Tiêu chí là quan hệ áp bức, lệ thuộc. Quyền có tính phổ quát nhưng có nhóm cần được đặc biệt chú trọng.",
+   "Trình độ phát triển có thể chênh lệch ngay giữa những dân tộc độc lập về chính trị.",
+   "Địa bàn cư trú là đặc điểm dân cư, khác vị thế phụ thuộc trong quan hệ giữa các dân tộc.",
+   "Quy mô và biến động dân số không tự xác định một dân tộc đang chịu sự áp bức."
+  ]
+ ],
+ [
+  4,
+  "98",
+  [
+   "Đổi mới có thể bao gồm cải cách bộ máy nhưng nhận định bao quát sự phát triển đất nước.",
+   "Đây là góc nhìn về chế độ chính trị, chưa giải thích tác dụng đối với phát triển.",
+   "Quyền làm chủ được thực hiện trước, phong trào hình thành từ đó. Chiều nhân quả cho thấy sức thúc đẩy của dân chủ.",
+   "Dân chủ cũng là mục tiêu. Nếu chọn cách hiểu này thì chiều tác động phải từ đổi mới đến mở rộng dân chủ."
+  ]
+ ],
+ [
+  5,
+  "120–121",
+  [
+   "Chuyển giao giúp vận hành công nghệ. Nó chưa trả lời có cần xây thêm dây chuyền hay không.",
+   "Chia lợi nhuận giải quyết lợi ích sau đầu tư. Đề cần tránh lãng phí ngay khi lựa chọn quy mô.",
+   "Tỷ trọng ngành hữu ích khi định hướng cơ cấu, song không cho biết từng đơn vị còn công suất bao nhiêu.",
+   "Nhu cầu đã được khảo sát. Thông tin thiếu là năng lực hiện có để xác định phần thực sự cần đầu tư."
+  ]
+ ],
+ [
+  2,
+  "43–44",
+  [
+   "Vế đầu đúng. Nhà nước là thiết chế thực hiện quyền lực, còn “đội tiên phong” chỉ chính đảng.",
+   "Phải ghép đúng cấp độ giai cấp với tổ chức chính trị tiên phong của giai cấp ấy.",
+   "Đảng thực hiện vai trò lãnh đạo nhưng bản thân Đảng là một tổ chức. Vế đầu hỏi cụ thể tên giai cấp.",
+   "Vế sau đúng. Khối liên minh bao gồm nhiều lực lượng nên không thể thay vào vị trí một giai cấp."
+  ]
+ ],
+ [
+  7,
+  "173",
+  [
+   "Đây là suy luận thông thường khi gia đình chuyển giao trách nhiệm, nhưng bỏ qua tác động của các hiện tượng tiêu cực.",
+   "Gia đình trực tiếp giáo dục ít hơn trong khi nơi được kỳ vọng chia sẻ nhiệm vụ ấy lại khiến phụ huynh kém tin tưởng.",
+   "Cha mẹ có thể muốn bù đắp, song giáo trình chưa coi mong muốn ấy là xu hướng tăng vai trò thực tế.",
+   "Tăng chi cho học tập dễ gợi hai kết luận này. Chi tiêu không đo trực tiếp vai trò giáo dục hay niềm tin."
+  ]
+ ],
+ [
+  3,
+  "73–74",
+  [
+   "Vế sau đúng. Ngay năm 1991, phạm vi đã bao gồm nhân dân tất cả các nước.",
+   "Hai cụm đều có trong văn kiện, nhưng bị đảo thứ tự thời gian.",
+   "Năm 1991 nêu nhân dân tất cả các nước. Năm 2011 mô tả quan hệ với các nước trên thế giới.",
+   "Vế đầu đúng, vế sau chuyển từ quan hệ quốc tế sang đặc trưng về dân tộc trong nước."
+  ]
+ ],
+ [
+  4,
+  "90",
+  [
+   "Phân phối xác định việc chia kết quả sản xuất, hoàn chỉnh các khâu được liệt kê trong nhận định.",
+   "Tiêu dùng đáp ứng nhu cầu sau khi có sản phẩm. Cụm còn thiếu nói đến cách chia kết quả.",
+   "Tích lũy là một hướng sử dụng phần kết quả có được, hẹp hơn phạm vi phân phối.",
+   "Sản xuất, phân phối, trao đổi, tiêu dùng là một cách phân chia quen thuộc khác. Đề đang liệt kê các mặt của quyền làm chủ."
+  ]
+ ],
+ [
+  6,
+  "141",
+  [
+   "Đây là biểu hiện tính lịch sử. Quan hệ đang xét là sáng tạo và lệ thuộc.",
+   "Đây là cách nội dung tinh thần được phản ánh, chưa có bước sản phẩm quay lại chi phối chủ thể.",
+   "Cách này giải thích một nguồn gốc hình thành niềm tin, mới đi đến lúc sản phẩm xuất hiện.",
+   "Điểm cần giải thích là từ vị trí chủ thể sáng tạo, con người lại phục tùng đối tượng do mình tạo ra."
+  ]
+ ],
+ [
+  7,
+  "164",
+  [
+   "Trẻ có thể học từ người lớn, song tình huống không đặt việc dạy trẻ làm mục đích.",
+   "Thay phiên đòi hỏi sắp xếp thời gian. Đây là cách thực hiện, còn đích cần đạt là cân bằng tâm lý.",
+   "Hồi phục sức khỏe có thể hỗ trợ lao động nhưng đề chưa nêu mục tiêu trở lại sản xuất.",
+   "Chi tiết “bớt lo âu” xác định mục tiêu trực tiếp. Chăm sóc người già được kể trong chức năng này."
+  ]
+ ],
+ [
+  4,
+  "103",
+  [
+   "Phân cấp thay đổi phạm vi việc được giải quyết, vẫn đặt trong quyền lực thống nhất và sự chỉ đạo thống nhất của Trung ương.",
+   "Đây là quan hệ giữa các chức năng và cơ quan. Tình huống đề cập quan hệ giữa các cấp.",
+   "Đề không thay đổi cách dân biểu quyết. Điểm sai nằm trong kết luận về quyền lực độc lập.",
+   "Hai cơ chế giám sát có thể cùng tồn tại. Chưa có dữ kiện nào cho thấy địa phương đánh đồng chúng."
+  ]
+ ],
+ [
+  5,
+  "127",
+  [
+   "Mặt trận giữ vai trò liên hệ, phối hợp chung. Lời dẫn dễ khiến người đọc đưa Mặt trận vào cặp hướng dẫn trực tiếp.",
+   "Hội Nông dân tham gia liên minh rộng hơn. Tên một tổ chức thanh niên đúng chưa đủ để cả cặp đúng.",
+   "Đối tượng cụ thể là thế hệ trẻ, vì vậy cả hai tổ chức được giao vai trò hướng dẫn đều là tổ chức thanh niên.",
+   "Cả hai là đầu mối phối hợp với Mặt trận theo lực lượng nghề nghiệp, khác cặp phụ trách phong trào tuổi trẻ."
+  ]
+ ],
+ [
+  2,
+  "41",
+  [
+   "Mức sống mô tả một mặt của đời sống, không đủ để định lại bản chất. Cách đấu tranh còn phụ thuộc hoàn cảnh.",
+   "Phần tương đồng giúp nhận diện giá trị còn đúng. Phần biến đổi buộc phải phát triển nhận thức trong điều kiện mới.",
+   "Phương thức công nghiệp vẫn có tính liên tục nhưng công nghệ thay đổi. Phạm vi cập nhật cũng rộng hơn thu nhập.",
+   "Phân công nghề nghiệp có thể biến đổi mà không làm xuất hiện hai sứ mệnh lịch sử độc lập."
+  ]
+ ],
+ [
+  6,
+  "147–148",
+  [
+   "Nơi ra đời là một dữ kiện lịch sử. Quá trình bản địa hóa sau đó giải thích đặc điểm sinh hoạt hiện tại.",
+   "Liên hệ quốc tế có thể có ở cả hai nhóm. Dữ kiện ra đời ngoài Việt Nam loại vế đầu.",
+   "Nguồn gốc đúng, còn vế sau trái với dữ kiện tiếp nhận phong tục địa phương.",
+   "Tiếp nhận phong tục địa phương không làm thay đổi nơi ra đời ban đầu của tôn giáo."
+  ]
+ ],
+ [
+  7,
+  "172",
+  [
+   "Nhóm này giải thích sự biến đổi vai trò tiêu dùng, chưa chỉ ra giới hạn năng lực sản xuất.",
+   "Đây là sức ép từ môi trường bên ngoài. Đề giới hạn ở đặc điểm bên trong hộ.",
+   "Hai ý đầu đúng. “Tự sản xuất” cho biết ai làm, còn “tự tiêu dùng” cho biết ai sử dụng. Hộ đã sản xuất để bán.",
+   "Đây là những giới hạn về nguồn lực và cách tổ chức của hộ khi phải chuyên môn hóa sâu hơn."
+  ]
+ ],
+ [
+  3,
+  "64",
+  [
+   "Chữ “vô sản” chỉ nền văn hóa cần xây dựng, không giới hạn nguồn di sản vào một giai cấp.",
+   "Hai thao tác đi cùng nhau là hiểu chính xác và cải tạo. Nắm được di sản mới hoàn thành một vế.",
+   "Phổ biến giúp mở rộng tiếp cận. Tăng số người tiếp nhận chưa làm biến đổi nội dung văn hóa.",
+   "Khôi phục có thể phục vụ bảo tồn, nhưng giữ nguyên cả nền văn hóa cũ loại mất khâu cải tạo."
+  ]
+ ],
+ [
+  4,
+  "105",
+  [
+   "Công khai đã có. Khâu còn thiếu là đường để ý kiến từ người dân quay trở lại cơ quan soạn thảo.",
+   "Phân cấp đổi nơi ra quyết định. Cơ quan gần dân cũng cần có quy chế lắng nghe.",
+   "Thêm kênh phát giúp tăng độ phủ của thông tin đi ra, vẫn thiếu cơ chế tiếp nhận thông tin đi vào.",
+   "Phối hợp trong bộ máy có thể cải thiện dự thảo, nhưng chưa mở kênh cho người chịu tác động."
+  ]
+ ],
+ [
+  5,
+  "115",
+  [
+   "Giành chính quyền chưa kết thúc nhiệm vụ củng cố chế độ và nền tảng chính trị của liên minh.",
+   "“Nổi lên” mô tả sự thay đổi vị trí. Các bên đã có nhu cầu và lợi ích kinh tế trước thời điểm ấy.",
+   "Từ “cùng với” giữ cả hai yêu cầu. Điểm mới nằm ở sức nặng của liên kết kinh tế đối với thắng lợi hoàn toàn.",
+   "Hợp tác sản xuất góp phần củng cố đoàn kết nhưng không tự thực hiện mọi nhiệm vụ chính trị."
+  ]
+ ],
+ [
+  6,
+  "146",
+  [
+   "So sánh người theo đạo với người không theo đạo chỉ là một trường hợp, chưa bao quát mọi mức độ tin.",
+   "Khác nghi lễ chưa cho thấy sự đối kháng về lợi ích kinh tế hay chính trị.",
+   "Cường độ niềm tin và tính chất quan hệ lợi ích là hai tiêu chí khác nhau.",
+   "Mặt tư tưởng bao gồm cả mức độ tin. Cùng tên tôn giáo vẫn có thể khác nhau ở phương diện này."
+  ]
+ ],
+ [
+  2,
+  "49–50",
+  [
+   "Kết quả thị trường thuộc về sản phẩm và ngành sản xuất được hỗ trợ.",
+   "Đây là kết quả đối với quan hệ giữa hai lĩnh vực, chưa nêu thay đổi bên trong đội ngũ công nhân.",
+   "Chủ thể được hỏi là công nhân. Môi trường công nghiệp cũng rèn luyện và biến đổi chính lực lượng thực hiện nó.",
+   "Đây là tác động đến lĩnh vực nhận công nghệ. Câu hỏi đã đổi đối tượng sang chính lực lượng công nhân."
+  ]
+ ],
+ [
+  7,
+  "174",
+  [
+   "Đây là hai vấn đề kinh tế có thể liên quan bình đẳng giới, nhưng không phải cặp trách nhiệm được nhấn mạnh.",
+   "Cặp này bao quát trách nhiệm chăm sóc thế hệ trước và việc duy trì sinh hoạt tưởng nhớ tổ tiên.",
+   "Thờ phụng là một trong hai việc. Xác định người chủ gia đình thuộc phân tích quan hệ quyền lực trong gia đình.",
+   "Vế đầu đúng. Quy mô sinh con thuộc biến đổi chức năng tái sản xuất, không phải trách nhiệm đối với thế hệ trước."
+  ]
+ ]
+])
 function explain(j){
  const [chapter,pages,body]=reasons[id][j]
- if(id===7)return `<div class="reason"><strong>Đáp án ${letters[bank[id][j][5]]} · Giải thích từng lựa chọn</strong>${body.map((why,k)=>`<p><b>${letters[k]} · ${k===bank[id][j][5]?"Đúng":"Sai"}</b> — ${why}</p>`).join("")}<small>Giáo trình CNXHKH 2021 · Chương ${chapter} · Trang PDF ${pages} (bản có bìa Studocu)</small><br><a href="./?chuong=${chapter}" target="_blank" rel="noopener">Ôn Chương ${chapter} ↗</a></div>`
+ if(id>=7)return `<div class="reason"><strong>Đáp án ${letters[bank[id][j][5]]} · Giải thích từng lựa chọn</strong>${body.map((why,k)=>`<p><b>${letters[k]} · ${k===bank[id][j][5]?"Đúng":"Sai"}</b> — ${why}</p>`).join("")}<small>Giáo trình CNXHKH 2021 · Chương ${chapter} · Trang PDF ${pages} (bản có bìa Studocu)</small><br><a href="./?chuong=${chapter}" target="_blank" rel="noopener">Ôn Chương ${chapter} ↗</a></div>`
  const hint=id===2&&j===4?'Đề hỏi nội dung cốt lõi nên chọn vận động quần chúng. Nếu đề hỏi ai chịu trách nhiệm thì chọn cả hệ thống chính trị.':id===4&&j===48?'Nhớ ba cặp từ đi cùng nhau trong đáp án A. Phân công rành mạch, phối hợp chặt chẽ và tăng cường kiểm soát. Phương án D sai ở cụm “độc lập tuyệt đối”.':''
  return `<div class="reason"><strong>Giải thích từ đề ${code(id)} · Câu ${j+1}</strong><p>${body}</p>${hint?`<p class="hint"><b>Gợi ý thêm</b> · ${hint}</p>`:''}<small>Giáo trình K-2021 · Chương ${chapter} · Trang in ${pages}</small><br><a href="./?chuong=${chapter}" target="_blank" rel="noopener">Ôn Chương ${chapter} ↗</a></div>`
 }
@@ -860,7 +1624,7 @@ function draw(scroll=true){
   topPage();return
  }
  let j=run.pos,q=bank[id][j],a=run.answers[j],f=run.flags[j],focus=document.activeElement.id,graded=practice&&a!==null,correct=q[5]
- app.innerHTML=`<div class="bar row"><button onclick="home()">← 8 đề</button><strong>${modeTitle()} · ${code(id)} · ${count()}/${size()}</strong><div class="timing"><span class="time" id="clock" role="timer"></span><button onclick="pauseExam()">Ⅱ Tạm dừng</button></div><button class="go" onclick="submitExam()">Nộp bài</button></div>
+ app.innerHTML=`<div class="bar row"><button onclick="home()">← 9 đề</button><strong>${modeTitle()} · ${code(id)} · ${count()}/${size()}</strong><div class="timing"><span class="time" id="clock" role="timer"></span><button onclick="pauseExam()">Ⅱ Tạm dừng</button></div><button class="go" onclick="submitExam()">Nộp bài</button></div>
  <div class="layout"><section><div class="row"><small>CÂU ${j+1} / ${size()}${q[6]?` · L.O.${q[6]} · 0,25 điểm`:""}</small><button id="flag" class="${f?'warn':''}" aria-pressed="${f}" onclick="act(()=>run.flags[run.pos]=!run.flags[run.pos])">${f?'★ Đã đánh dấu':'☆ Đánh dấu'}</button></div><progress value="${count()}" max="${size()}"></progress>
  <h2 style="margin-top:16px">${q[0]}</h2><div class="answers">${q.slice(1,5).map((v,k)=>`<button id="ans${k}" class="option ${graded?(k===correct?'pale':k===a?'bad':''):a===k?'pale':''}" ${graded?'disabled':''} aria-pressed="${a===k}" onclick="choose(${k})"><b>${letters[k]}</b><span>${v}${graded&&k===correct?' ✓':graded&&k===a?' ✕':''}</span></button>`).join('')}</div>
  ${graded?`<div role="status" class="feedback ${a===correct?'pale':'bad'}">${a===correct?'Chính xác · '+letters[a]:'Bạn chọn '+letters[a]+' · Đáp án đúng là '+letters[correct]}</div>${explain(j)}`:''}
@@ -872,11 +1636,11 @@ function draw(scroll=true){
 }
 function review(){
  active=false;let blank=size()-count()
- app.innerHTML=`<div class="hero"><small>${modeTitle()} · ${label(id).toUpperCase()} · MÃ ${code(id)} · ${run.end===run.until?'HẾT GIỜ':'ĐÃ NỘP'} · ${fmt(elapsed(run))}</small><h1>${score(run)} / 10</h1><p>${run.correct} đúng · ${count()-run.correct} sai · ${blank} bỏ trống</p><div class="row"><button onclick="home()">← Danh sách đề</button><button onclick="retry(${id})">Làm lại</button></div></div><div class="row"><h2>Đối chiếu đáp án</h2><button onclick="filter=!filter;review()">${filter?'Xem tất cả':'Chỉ câu sai và bỏ trống'}</button></div>${id===7?`<article class="answerkey"><h3>Bảng đáp án · Đề 08</h3><div class="keygrid">${bank[id].map((q,i)=>`<span>${i+1} <b>${letters[q[5]]}</b></span>`).join("")}</div></article>`:""}<div class="review">${bank[id].map((q,j)=>{
+ app.innerHTML=`<div class="hero"><small>${modeTitle()} · ${label(id).toUpperCase()} · MÃ ${code(id)} · ${run.end===run.until?'HẾT GIỜ':'ĐÃ NỘP'} · ${fmt(elapsed(run))}</small><h1>${score(run)} / 10</h1><p>${run.correct} đúng · ${count()-run.correct} sai · ${blank} bỏ trống</p><div class="row"><button onclick="home()">← Danh sách đề</button><button onclick="retry(${id})">Làm lại</button></div></div><div class="row"><h2>Đối chiếu đáp án</h2><button onclick="filter=!filter;review()">${filter?'Xem tất cả':'Chỉ câu sai và bỏ trống'}</button></div>${id>=7?`<article class="answerkey"><h3>Bảng đáp án · ${label(id)}</h3><div class="keygrid">${bank[id].map((q,i)=>`<span>${i+1} <b>${letters[q[5]]}</b></span>`).join("")}</div></article>`:""}<div class="review">${bank[id].map((q,j)=>{
  let a=run.answers[j],ok=a===q[5];if(filter&&ok)return ''
- return `<article><span class="tag ${ok?'pale':'bad'}">Câu ${j+1} · ${ok?'Đúng':a===null?'Bỏ trống':'Sai'}</span><h3>${q[0]}</h3>${q.slice(1,5).map((v,k)=>`<div class="option ${k===q[5]?'pale':k===a?'bad':''}"><b>${letters[k]}</b><span>${v}${k===q[5]?' <strong>✓ Đáp án đúng</strong>':''}${a===k?' · Bạn chọn':''}</span></div>`).join('')}${practice||id===7?explain(j):''}</article>`
+ return `<article><span class="tag ${ok?'pale':'bad'}">Câu ${j+1} · ${ok?'Đúng':a===null?'Bỏ trống':'Sai'}</span><h3>${q[0]}</h3>${q.slice(1,5).map((v,k)=>`<div class="option ${k===q[5]?'pale':k===a?'bad':''}"><b>${letters[k]}</b><span>${v}${k===q[5]?' <strong>✓ Đáp án đúng</strong>':''}${a===k?' · Bạn chọn':''}</span></div>`).join('')}${practice||id>=7?explain(j):''}</article>`
  }).join('')||'<article>Bạn đã trả lời đúng tất cả các câu.</article>'}</div><button onclick="topPage()">↑ Lên đầu trang</button>`;topPage()
 }
 addEventListener('storage',e=>{if(active&&e.key===key()+id&&e.newValue){run=JSON.parse(e.newValue);box.close();run.end?review():draw(false)}else if(!active&&!box.open&&document.querySelector('.list'))home()})
-document.addEventListener('visibilitychange',tick);setInterval(tick,300);home();if(location.hash==="#de-8")$("de-8").scrollIntoView()
+document.addEventListener('visibilitychange',tick);setInterval(tick,300);home();if(["#de-8","#de-9"].includes(location.hash))$(location.hash.slice(1)).scrollIntoView()
 </script></html>
