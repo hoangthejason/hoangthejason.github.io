@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" font-family="Arial, sans-serif" text-anchor="middle" font-size="23" font-weight="600" fill="#163652">
+  <title>One lesson with three accessible formats</title>
+  <rect width="600" height="380" fill="#eef6fb"/>
+  <path d="M300 115V200M110 200V157H490V200" stroke="#548398" stroke-width="5" fill="none"/>
+  <rect x="126" y="30" width="348" height="90" rx="17" fill="#163652"/>
+  <path d="M160 54q16-5 32 4 16-9 32-4v40q-16-5-32 4-16-9-32-4zM192 58v40" fill="none" stroke="#7fe0cf" stroke-width="4"/>
+  <text x="338" y="84" font-size="28" fill="white">Class lesson</text>
+  <g fill="white" stroke="#d0e3ec" stroke-width="2">
+    <rect x="22" y="194" width="176" height="157" rx="16"/>
+    <rect x="212" y="194" width="176" height="157" rx="16"/>
+    <rect x="402" y="194" width="176" height="157" rx="16"/>
+  </g>
+  <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="69" y="225" width="82" height="56" rx="9" stroke="#316eb0"/>
+    <path d="M263 243h15l20-17v54l-20-17h-15zM313 241q11 12 0 24M325 228q23 25 0 50" stroke="#087d72"/>
+    <path d="M458 231h64M458 253h64M458 275h39" stroke="#7656a7"/>
+  </g>
+  <text x="110" y="263" fill="#316eb0" font-size="29">CC</text>
+  <text x="110" y="323">Captions</text>
+  <text x="300" y="323">Read aloud</text>
+  <text x="490" y="323">Simpler text</text>
+</svg>
